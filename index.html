@@ -555,11 +555,11 @@ const NORWAY=[[11.43,58.99],[11.12,59.12],[10.95,59.2],[10.7,59.55],[10.75,59.9]
 /* ======================= state ======================= */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-const SEED_VERSION='2026-11-29-chictrip';
+const SEED_VERSION='2026-11-29-chictrip-b';
 /* Real trip seed: 去趣 chicTrip「尋找維京人- gemini」 export (2026-11-29) + Emirates booking.
    Booking reference is intentionally NOT included: this page is public on GitHub Pages. */
 function sample(){
-  const t=[{id:'t1',name:'易儒',color:'#b4483a'},{id:'t2',name:'子綺',color:'#5d9a9b'},{id:'t3',name:'彤',color:'#cfa053'}];
+  const t=[{id:'t1',name:'易儒',color:'#b4483a'},{id:'t2',name:'姝彤',color:'#cfa053'},{id:'t3',name:'子綺',color:'#5d9a9b'},{id:'t4',name:'沛豪',color:'#7d9a5a'}];
   const I=(time,cat,name,loc,lat,lon,note)=>({id:uid(),time,cat,name,loc,note:note||'',lat,lon});
   const day=(date,title,items)=>({id:uid(),date,title,items});
   const TPE=[25.077,121.233],OSL=[60.197,11.100],BGO=[60.293,5.218],PG8=[59.9105,10.7445];
@@ -570,7 +570,7 @@ function sample(){
     days:[
       day('2027-06-09','飛抵挪威・卑爾根',[
         I('00:30','transit','桃園機場出發（EK387）','Taiwan Taoyuan International Airport',...TPE,'第二航廈，經杜拜轉機'),
-        I('12:35','transit','抵達奧斯陸機場（EK159）','Oslo Gardermoen 機場 OSL',...OSL,'轉搭國內線前往卑爾根'),
+        I('12:35','transit','抵達奧斯陸機場（EK159）','Oslo Gardermoen 機場 OSL',...OSL,'轉搭國內線前往卑爾根（尚未訂位）'),
         I('17:15','transit','抵達卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'搭輕軌進市區約 1 小時'),
         I('19:16','transit','Byparken 輕軌站','Byparken, Bergen',60.3925,5.3255,'前往住宿'),
         I('20:23','sight','布呂根 Bryggen','Bryggen, Bergen',60.397,5.324,'世界文化遺產漢薩同盟木造建築群，傍晚漫步彩色木屋窄巷。'),
@@ -629,7 +629,7 @@ function sample(){
         I('14:43','sight','Fjellstua 觀景台','Fjellstua, Ålesund',62.475,6.161,'開車繞後山直達山頂停車場（免爬 418 階），拍老城加遠方雪山全景。'),
         I('23:18','stay','Citybox Bergen','Citybox Bergen',60.391,5.325,'奧勒松開回卑爾根約 7.5 小時')]),
       day('2027-06-17','飛回奧斯陸・桑拿船',[
-        I('08:00','transit','卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'國內線飛奧斯陸，航班與時間請再確認'),
+        I('08:00','transit','卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'國內線飛奧斯陸（尚未訂位）'),
         I('17:15','transit','抵達奧斯陸機場','Oslo Gardermoen 機場 OSL',...OSL,''),
         I('18:52','sight','奧斯陸歌劇院','Oslo Opera House 奧斯陸歌劇院',59.907,10.753,'走上斜坡屋頂俯瞰港區與峽灣。'),
         I('20:11','sight','KOK 桑拿船，阿克爾碼頭','KOK Oslo Aker Brygge',59.9095,10.726,'4 人包一艘漂浮桑拿船 2 小時，85°C 桑拿後跳進 15°C 峽灣海水，再上船頂喝啤酒看歌劇院。'),
@@ -650,8 +650,8 @@ function sample(){
     flights:[
       {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 387',fromCode:'TPE',fromName:'臺灣桃園國際機場',fromTerm:'第二航廈',dep:'2027-06-09T00:30',toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:'2027-06-09T05:15',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg。杜拜轉機 2 小時 15 分'},
       {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 159',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-09T07:30',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-09T12:35',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg'},
-      {id:uid(),type:'other',airline:'國內線（待確認）',no:'OSL→BGO',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-09T16:15',toCode:'BGO',toName:'卑爾根弗萊斯蘭機場',toTerm:'',arr:'2027-06-09T17:15',ref:'',seat:'',note:'依去趣行程推估的時間，請填入實際航班編號與時間'},
-      {id:uid(),type:'other',airline:'國內線（待確認）',no:'BGO→OSL',fromCode:'BGO',fromName:'卑爾根弗萊斯蘭機場',fromTerm:'',dep:'2027-06-17T08:00',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'',ref:'',seat:'',note:'依去趣行程推估的時間，請填入實際航班編號與時間'},
+      {id:uid(),type:'other',airline:'國內線（未訂）',no:'OSL→BGO',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-09T16:15',toCode:'BGO',toName:'卑爾根弗萊斯蘭機場',toTerm:'',arr:'2027-06-09T17:15',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
+      {id:uid(),type:'other',airline:'國內線（未訂）',no:'BGO→OSL',fromCode:'BGO',fromName:'卑爾根弗萊斯蘭機場',fromTerm:'',dep:'2027-06-17T08:00',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
       {id:uid(),type:'ret',airline:'阿聯酋航空 Emirates',no:'EK 160',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-19T14:35',toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:'2027-06-19T23:25',ref:'',seat:'',note:'A350-900，經濟艙，託運 30kg。杜拜轉機 4 小時 20 分'},
       {id:uid(),type:'ret',airline:'阿聯酋航空 Emirates',no:'EK 366',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-20T03:45',toCode:'TPE',toName:'臺灣桃園國際機場',toTerm:'第二航廈',arr:'2027-06-20T16:15',ref:'',seat:'',note:'A380-800，經濟艙，託運 30kg'}
     ],
@@ -659,7 +659,8 @@ function sample(){
     rates:{...DEFAULT_RATES}, ratesAt:null, ratesSrc:'default', settleCur:'TWD',
     todos:[
       {id:uid(),text:'填入阿聯酋航空訂位代號（公開網站不預先放入）',due:'',done:false},
-      {id:uid(),text:'確認奧斯陸⇄卑爾根國內線航班（6/9、6/17）',due:'',done:false},
+      {id:uid(),text:'訂國內線：6/9 奧斯陸→卑爾根（EK159 12:35 落地後）',due:'',done:false},
+      {id:uid(),text:'訂國內線：6/17 卑爾根→奧斯陸',due:'',done:false},
       {id:uid(),text:'EK 航班線上報到與選位（起飛前 48 小時）',due:'2027-06-07',done:false},
       {id:uid(),text:'申請國際駕照、預訂租車',due:'2027-05-15',done:false},
       {id:uid(),text:'預約尼加斯冰川健行嚮導（6/13）',due:'',done:false},
@@ -1014,6 +1015,7 @@ document.addEventListener('click',ev=>{
   switch(act){
     case 'dlg-close':closeDlg();break;
     case 'seed-merge':{const n=sample();state.trip=n.trip;state.days=n.days;state.flights=n.flights;
+      {const old=state.travelers.find(x=>x.name==='彤');if(old)old.name='姝彤';}
       n.travelers.forEach(t=>{if(!state.travelers.some(x=>x.name===t.name))state.travelers.push(t)});state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已套用最新行程與航班');break}
     case 'seed-replace':if(!armed(b))return;state=sample();ui.day=null;commit();toast('已換成最新版本');break;
     case 'seed-dismiss':state.seedVersion=SEED_VERSION;commit();break;
