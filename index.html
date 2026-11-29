@@ -319,8 +319,8 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 
 <main class="wrap">
   <div id="sampleBanner" class="banner" hidden>
-    <span>目前顯示的是<b>範例行程</b>（奧斯陸 → 峽灣 → 卑爾根 → 蓋朗厄爾），可直接修改，或清除後從頭規劃。</span>
-    <span class="row"><button class="btn sm" data-act="keep-sample">保留並開始修改</button><button class="btn sm danger" data-act="clear-sample">清除範例資料</button></span>
+    <span>有新版本的行程（去趣 6/9–6/20 行程與阿聯酋航班）。要套用到這個瀏覽器嗎？</span>
+    <span class="row"><button class="btn sm gold" data-act="seed-merge">套用行程與航班（保留分帳、備忘錄）</button><button class="btn sm danger" data-act="seed-replace">全部換成新版</button><button class="btn sm ghost" data-act="seed-dismiss">不用了</button></span>
   </div>
 
   <!-- ================= HOME ================= -->
@@ -381,7 +381,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
         <label class="btn" for="importFile">匯入備份</label>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
         <button class="btn danger" data-act="reset-all">清空全部資料</button>
-        <button class="btn ghost" data-act="load-sample">載入範例</button>
+        <button class="btn ghost" data-act="load-sample">重新載入原始行程</button>
       </div>
       <textarea id="exportBox" hidden readonly style="margin-top:10px;min-height:120px;font-family:monospace;font-size:12px"></textarea>
     </div>
@@ -555,60 +555,133 @@ const NORWAY=[[11.43,58.99],[11.12,59.12],[10.95,59.2],[10.7,59.55],[10.75,59.9]
 /* ======================= state ======================= */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+const SEED_VERSION='2026-11-29-chictrip';
+/* Real trip seed: 去趣 chicTrip「尋找維京人- gemini」 export (2026-11-29) + Emirates booking.
+   Booking reference is intentionally NOT included: this page is public on GitHub Pages. */
 function sample(){
-  const t=[{id:'t1',name:'艾瑞克',color:'#b4483a'},{id:'t2',name:'芙蕾雅',color:'#5d9a9b'},{id:'t3',name:'比約恩',color:'#cfa053'},{id:'t4',name:'拉格納',color:'#7d9a5a'}];
-  const s='2027-06-12', D=n=>addDays(s,n);
-  const day=(n,title,items)=>({id:uid(),date:D(n),title,items:items.map(a=>({id:uid(),time:a[0],cat:a[1],name:a[2],loc:a[3]||'',note:a[4]||'',lat:a[5]??null,lon:a[6]??null}))});
+  const t=[{id:'t1',name:'易儒',color:'#b4483a'},{id:'t2',name:'子綺',color:'#5d9a9b'},{id:'t3',name:'彤',color:'#cfa053'}];
+  const I=(time,cat,name,loc,lat,lon,note)=>({id:uid(),time,cat,name,loc,note:note||'',lat,lon});
+  const day=(date,title,items)=>({id:uid(),date,title,items});
+  const TPE=[25.077,121.233],OSL=[60.197,11.100],BGO=[60.293,5.218],PG8=[59.9105,10.7445];
   return {
-    sample:true,
-    trip:{name:'2027 夏・挪威峽灣尋維京之旅',start:s,end:D(8)},
+    sample:false, seedVersion:SEED_VERSION,
+    trip:{name:'尋找維京人',start:'2027-06-09',end:'2027-06-20'},
     travelers:t,
     days:[
-      day(0,'抵達奧斯陸',[['15:05','transit','抵達奧斯陸機場','Oslo Gardermoen 機場 OSL','搭機場快線約 20 分鐘到市區',60.197,11.100],['17:00','stay','市區飯店入住','Oslo','',59.913,10.752],['19:00','food','碼頭區晚餐','Aker Brygge','',59.910,10.727]]),
-      day(1,'奧斯陸維京巡禮',[['09:30','sight','比格迪半島博物館群','Bygdøy 比格迪半島','維京船、民俗博物館，出發前確認開放狀態',59.905,10.684],['13:00','food','午餐','Aker Brygge','',59.910,10.727],['15:00','sight','阿克斯胡斯城堡','Akershus Fortress 阿克斯胡斯城堡','',59.907,10.736],['17:30','sight','奧斯陸歌劇院屋頂散步','Oslo Opera House 奧斯陸歌劇院','',59.907,10.753],['19:30','shop','超市補給','Oslo','買隔天自駕的零食與水',59.913,10.752]]),
-      day(2,'自駕往峽灣',[['08:00','transit','取車出發','Oslo','租車公司：機場或市區取車',59.913,10.752],['09:20','fuel','加油','Hønefoss','',60.168,10.256],['11:30','rest','休息站午餐','Gol','',60.701,8.944],['14:30','sight','博爾貢木板教堂','Borgund Stave Church 博爾貢木板教堂','',61.047,7.812],['16:00','transit','穿越洛達爾隧道','Lærdal','全長 24.5 公里，中途有藍光洞窟',61.099,7.480],['17:30','stay','弗洛姆峽灣小屋','Flåm','',60.863,7.114]]),
-      day(3,'峽灣遊船到卑爾根',[['09:00','transit','峽灣遊船 Flåm → Gudvangen','Flåm','納柔依峽灣，聯合國世界遺產',60.863,7.114],['11:30','rest','沃斯休息','Voss','',60.628,6.418],['13:30','fuel','加油','Voss','',60.628,6.418],['15:00','stay','卑爾根入住','Bergen','',60.392,5.322],['16:30','sight','布呂根木屋群','Bergen Bryggen 布呂根','漢薩同盟碼頭',60.397,5.324],['19:00','food','魚市場海鮮晚餐','Bergen','',60.392,5.322]]),
-      day(4,'卑爾根 → 蓋朗厄爾',[['08:00','transit','出發北上','Bergen','',60.392,5.322],['12:30','rest','冰川旁午餐','Loen','',61.871,6.851],['14:00','fuel','加油','Stryn','',61.903,6.716],['16:30','sight','達爾斯尼巴觀景台','Dalsnibba','',62.046,7.270],['18:00','stay','峽灣旅館','Geiranger','',62.101,7.206]]),
-      day(5,'精靈之路與奧勒松',[['09:00','sight','精靈之路','Trollstigen 精靈之路','11 個髮夾彎，6 月初才開放',62.457,7.668],['11:30','rest','休息站','Åndalsnes','',62.567,7.687],['15:00','stay','奧勒松入住','Ålesund','',62.472,6.150],['18:00','sight','阿克斯拉山觀景台','Ålesund','418 級階梯',62.472,6.150]])
+      day('2027-06-09','飛抵挪威・卑爾根',[
+        I('00:30','transit','桃園機場出發（EK387）','Taiwan Taoyuan International Airport',...TPE,'第二航廈，經杜拜轉機'),
+        I('12:35','transit','抵達奧斯陸機場（EK159）','Oslo Gardermoen 機場 OSL',...OSL,'轉搭國內線前往卑爾根'),
+        I('17:15','transit','抵達卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'搭輕軌進市區約 1 小時'),
+        I('19:16','transit','Byparken 輕軌站','Byparken, Bergen',60.3925,5.3255,'前往住宿'),
+        I('20:23','sight','布呂根 Bryggen','Bryggen, Bergen',60.397,5.324,'世界文化遺產漢薩同盟木造建築群，傍晚漫步彩色木屋窄巷。'),
+        I('21:27','food','Trekroneren 熱狗攤','Trekroneren, Bergen',60.3945,5.3245,'必點馴鹿肉熱狗（Reinsdyrpølse）配越橘果醬、黃芥末與炸洋蔥，營業到深夜。')]),
+      day('2027-06-10','卑爾根漫遊',[
+        I('09:00','sight','漢薩博物館與舒特斯圖恩','Hanseatic Museum and Schøtstuene, Bergen',60.398,5.322,'趁早安靜時段拍彩色木屋與歪斜木造迴廊，逛手作設計小店。'),
+        I('10:09','food','卑爾根魚市場','Fish Market, Bergen',60.395,5.3255,'奶油海鮮濃湯、現煎帝王蟹腳、北極甜蝦三明治。'),
+        I('11:47','sight','凡托夫木板教堂','Fantoft Stave Church, Bergen',60.3392,5.3546,'穿過森林步道參觀維京傳統龍頭木造教堂。'),
+        I('13:22','shop','Kiwi 超市 Allehelgensgate','Kiwi Allehelgensgate, Bergen',60.3905,5.3265,''),
+        I('14:29','sight','弗洛伊恩山纜車','Fløibanen, Bergen',60.3962,5.3285,'6 月建議 20:30 後上山，避開郵輪人潮，看永晝粉紫色晚霞與港灣全景。')]),
+      day('2027-06-11','哈丹格峽灣自駕',[
+        I('08:00','sight','斯坦達爾瀑布','Steinsdalsfossen',60.373,6.122,'走進瀑布後方不會淋濕的水濂洞步道拍照。'),
+        I('09:59','sight','哈丹格峽灣果園公路（Fv7）','Øystese, Hardanger',60.386,6.205,'沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。'),
+        I('11:15','sight','哈丹格大橋觀景台','Hardanger Bridge',60.4777,6.8288,''),
+        I('12:49','sight','沃林格大瀑布','Vøringsfossen',60.4258,7.2502,'落差 182 公尺，峽谷上方的鋼鐵階梯步道；停車場緊鄰觀景台，約停留 1 小時。'),
+        I('15:57','food','Ægir BrewPub','Ægir BrewPub, Flåm',60.8625,7.1135,''),
+        I('17:12','stay','Wangen Apartments by Fjordresort','Wangen Apartments, Aurland',60.905,7.187,'')]),
+      day('2027-06-12','弗洛姆鐵路・納柔依峽灣',[
+        I('08:00','stay','Wangen Apartments 出發','Wangen Apartments, Aurland',60.905,7.187,''),
+        I('09:15','transit','弗洛姆鐵路','Flåm Station',60.863,7.113,'復古列車上山，沿途停靠喬斯福森瀑布。'),
+        I('10:47','sight','Kjosfossen 瀑布','Kjosfossen',60.7406,7.1373,''),
+        I('12:00','sight','米達爾車站','Myrdal Station',60.735,7.1225,''),
+        I('13:51','transit','弗洛姆鐵路（下山）','Flåm Station',60.863,7.113,''),
+        I('14:51','sight','納柔依峽灣 FjordSafari','Nærøyfjord',60.9,6.92,'於碼頭搭 FjordSafari RIB 快艇深入世界遺產納柔依峽灣追瀑布與海豹。https://www.fjordsafari.com/activities/summer/fjordsafari-extended'),
+        I('18:21','transit','弗洛姆鐵路','Flåm Station',60.863,7.113,''),
+        I('19:50','sight','Stegastein 觀景台','Stegastein viewpoint',60.907,7.209,'懸空 650 公尺的木造平台俯瞰艾於蘭峽灣。'),
+        I('21:12','rest','Aurlandsfjellet 雪路（Flotane 休息站）','Aurlandsfjellet',61.03,7.35,'在 Flotane 休息站下車，和 5 公尺高的雪牆、冰封湖泊合照。'),
+        I('23:18','transit','福德內斯渡輪碼頭','Fodnes ferjekai',61.153,7.382,''),
+        I('','stay','Sogndal 住宿（約 00:18 抵達）','61.2309, 7.1032',61.2309,7.1032,'住宿座標 61°13\'51.1"N 7°06\'11.5"E（去趣行程標為 Gjensidige Sogndal）。在鎮上大超市買隔天冰川健行的行動糧。')]),
+      day('2027-06-13','尼加斯冰川・羅恩',[
+        I('08:00','stay','Sogndal 出發','61.2309, 7.1032',61.2309,7.1032,''),
+        I('10:08','sight','尼加斯冰川健行','Nigardsbreen parking',61.675,7.235,'跟著專業嚮導穿冰爪走進蒂芬妮藍冰川裂隙，約 6 小時。'),
+        I('16:17','sight','Breheimsenteret 冰川中心','Breheimsenteret',61.6625,7.27,''),
+        I('18:56','rest','Bøyabreen 冰川觀景點','Bøyabreen',61.49,6.77,'途中於路邊休息站停 15 分鐘拍冰川支流。'),
+        I('21:23','stay','亞歷山德拉酒店','Hotel Alexandra, Loen',61.871,6.854,''),
+        I('22:33','sight','Loen Skylift 纜車','Loen Skylift',61.8725,6.853,'永晝夕陽金光中搭纜車上 1,011 公尺霍文山頂，走 Gjølmunnebrua 高空懸索橋俯瞰北峽灣。')]),
+      day('2027-06-14','布里克斯達爾冰川・景觀公路',[
+        I('12:09','stay','Hotel Alexandra 出發','Hotel Alexandra, Loen',61.871,6.854,''),
+        I('13:48','sight','布里克斯達爾冰川步道','Briksdalsbreen',61.664,6.815,''),
+        I('16:48','sight','Gamle Strynefjellsvegen 景觀公路','Gamle Strynefjellsvegen',61.958,7.4,'收費景觀路直達山頂，鐵網觀景台拍雪牆、冰湖與蓋朗厄爾峽灣郵輪。'),
+        I('18:45','sight','達爾斯尼巴觀景台','Dalsnibba',62.046,7.27,'可開車上山的 1,476 公尺觀景點。'),
+        I('20:13','stay','Grande Hytteutleige og Camping','Grande Hytteutleige og Camping, Geiranger',62.108,7.169,'')]),
+      day('2027-06-15','老鷹之路・精靈之路',[
+        I('08:00','stay','Grande Camping 出發','Grande Hytteutleige og Camping, Geiranger',62.108,7.169,''),
+        I('09:09','sight','老鷹之路觀景台','Ørnesvingen viewpoint',62.126,7.158,'11 個髮夾彎頂點，蓋朗厄爾 S 型峽灣與七姊妹瀑布同框。'),
+        I('10:29','shop','Coop Marked Eidsdal','Coop Marked Eidsdal',62.2125,7.165,''),
+        I('11:30','transit','艾茲達爾渡輪碼頭','Eidsdal ferjekai',62.215,7.155,'連人帶車搭 15 分鐘渡輪跨越峽灣。'),
+        I('13:08','food','Valldal 草莓','Valldal',62.298,7.262,'路邊誠實小木亭刷卡買新鮮草莓、吃草莓霜淇淋。'),
+        I('14:20','sight','Gudbrandsjuvet 峽谷步道','Gudbrandsjuvet',62.307,7.46,'走過蜿蜒於激流上的鋼鐵步道。'),
+        I('15:48','sight','精靈之路','Trollstigen 精靈之路',62.457,7.668,''),
+        I('18:42','stay','Scandic Seilet','Scandic Seilet, Molde',62.736,7.158,'')]),
+      day('2027-06-16','大西洋海濱公路・奧勒松',[
+        I('08:00','stay','Scandic Seilet 出發','Scandic Seilet, Molde',62.736,7.158,''),
+        I('09:52','sight','斯托爾塞桑德橋','Storseisundet Bridge',63.012,7.351,'車停 Eldhusøya 休息區，走礁石步道拍「衝向天際斷橋」，再開車來回 8 座跨海橋。'),
+        I('13:25','food','奧勒松運河邊午餐','Ålesund',62.4723,6.1549,'新藝術風格港都，運河邊吃炸鱈魚或海鮮午餐（去趣行程標為 Ålesund first-aid station）。'),
+        I('14:43','sight','Fjellstua 觀景台','Fjellstua, Ålesund',62.475,6.161,'開車繞後山直達山頂停車場（免爬 418 階），拍老城加遠方雪山全景。'),
+        I('23:18','stay','Citybox Bergen','Citybox Bergen',60.391,5.325,'奧勒松開回卑爾根約 7.5 小時')]),
+      day('2027-06-17','飛回奧斯陸・桑拿船',[
+        I('08:00','transit','卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'國內線飛奧斯陸，航班與時間請再確認'),
+        I('17:15','transit','抵達奧斯陸機場','Oslo Gardermoen 機場 OSL',...OSL,''),
+        I('18:52','sight','奧斯陸歌劇院','Oslo Opera House 奧斯陸歌劇院',59.907,10.753,'走上斜坡屋頂俯瞰港區與峽灣。'),
+        I('20:11','sight','KOK 桑拿船，阿克爾碼頭','KOK Oslo Aker Brygge',59.9095,10.726,'4 人包一艘漂浮桑拿船 2 小時，85°C 桑拿後跳進 15°C 峽灣海水，再上船頂喝啤酒看歌劇院。'),
+        I('21:38','food','比約維卡海港晚餐','Bjørvika, Oslo',59.906,10.757,''),
+        I('22:50','stay','Prinsens gate 8 住宿','Prinsens gate 8, Oslo',...PG8,'')]),
+      day('2027-06-18','奧斯陸藝術與購物',[
+        I('08:00','sight','維格蘭雕塑公園','Vigeland Park 維格蘭雕塑公園',59.927,10.701,'搭電車前往，欣賞「憤怒的小男孩」與生命之柱（免費）。'),
+        I('09:27','food','Fiskeriet Youngstorget','Fiskeriet Youngstorget, Oslo',59.915,10.7495,'奶油海鮮濃湯、生蠔、炸魚薯條。'),
+        I('10:40','sight','孟克美術館','MUNCH, Oslo',59.906,10.755,'看《吶喊》真跡，上頂樓觀景台俯瞰奧斯陸。'),
+        I('11:54','shop','卡爾約翰大道','Karl Johans gate, Oslo',59.913,10.74,'Norrøna、Helly Hansen（記得索取退稅單 Tax Free Form），超市買棕起司 Brunost、魚子醬抹醬、Möller\'s 鱈魚肝油。'),
+        I('13:04','shop','阿克爾碼頭','Aker Brygge',59.91,10.727,''),
+        I('14:14','stay','Prinsens gate 8 住宿','Prinsens gate 8, Oslo',...PG8,'')]),
+      day('2027-06-19','返程',[
+        I('11:05','transit','奧斯陸機場報到（EK160）','Oslo Gardermoen 機場 OSL',...OSL,'11:05 開櫃，託運 30kg，免稅店買北歐巧克力；14:35 起飛')]),
+      day('2027-06-20','回到台灣',[
+        I('16:15','transit','抵達桃園機場（EK366）','Taiwan Taoyuan International Airport',...TPE,'第二航廈')])
     ],
     flights:[
-      {id:uid(),type:'go',airline:'土耳其航空',no:'TK 25',fromCode:'TPE',fromName:'台灣桃園國際機場',fromTerm:'第一航廈',dep:'2027-06-11T22:50',toCode:'IST',toName:'伊斯坦堡機場',toTerm:'',arr:'2027-06-12T06:10',ref:'Q7XK2M',seat:'34A',note:'範例航班，請改成實際訂位'},
-      {id:uid(),type:'go',airline:'土耳其航空',no:'TK 1751',fromCode:'IST',fromName:'伊斯坦堡機場',fromTerm:'',dep:'2027-06-12T11:40',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-12T15:05',ref:'Q7XK2M',seat:'21C',note:''},
-      {id:uid(),type:'other',airline:'挪威航空',no:'DY 621',fromCode:'AES',fromName:'奧勒松維格拉機場',fromTerm:'',dep:'2027-06-18T09:30',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-18T10:25',ref:'NX4P8B',seat:'',note:'國內線，含 1 件託運'},
-      {id:uid(),type:'ret',airline:'土耳其航空',no:'TK 1752',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-20T16:10',toCode:'IST',toName:'伊斯坦堡機場',toTerm:'',arr:'2027-06-20T21:35',ref:'Q7XK2M',seat:'',note:''},
-      {id:uid(),type:'ret',airline:'土耳其航空',no:'TK 24',fromCode:'IST',fromName:'伊斯坦堡機場',fromTerm:'',dep:'2027-06-21T01:50',toCode:'TPE',toName:'台灣桃園國際機場',toTerm:'第一航廈',arr:'2027-06-21T17:40',ref:'Q7XK2M',seat:'',note:''}
+      {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 387',fromCode:'TPE',fromName:'臺灣桃園國際機場',fromTerm:'第二航廈',dep:'2027-06-09T00:30',toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:'2027-06-09T05:15',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg。杜拜轉機 2 小時 15 分'},
+      {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 159',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-09T07:30',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-09T12:35',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg'},
+      {id:uid(),type:'other',airline:'國內線（待確認）',no:'OSL→BGO',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-09T16:15',toCode:'BGO',toName:'卑爾根弗萊斯蘭機場',toTerm:'',arr:'2027-06-09T17:15',ref:'',seat:'',note:'依去趣行程推估的時間，請填入實際航班編號與時間'},
+      {id:uid(),type:'other',airline:'國內線（待確認）',no:'BGO→OSL',fromCode:'BGO',fromName:'卑爾根弗萊斯蘭機場',fromTerm:'',dep:'2027-06-17T08:00',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'',ref:'',seat:'',note:'依去趣行程推估的時間，請填入實際航班編號與時間'},
+      {id:uid(),type:'ret',airline:'阿聯酋航空 Emirates',no:'EK 160',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-19T14:35',toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:'2027-06-19T23:25',ref:'',seat:'',note:'A350-900，經濟艙，託運 30kg。杜拜轉機 4 小時 20 分'},
+      {id:uid(),type:'ret',airline:'阿聯酋航空 Emirates',no:'EK 366',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-20T03:45',toCode:'TPE',toName:'臺灣桃園國際機場',toTerm:'第二航廈',arr:'2027-06-20T16:15',ref:'',seat:'',note:'A380-800，經濟艙，託運 30kg'}
     ],
-    expenses:[
-      {id:uid(),date:D(0),desc:'奧斯陸飯店 2 晚',cat:'stay',amount:5600,cur:'NOK',payer:'t1',split:['t1','t2','t3','t4']},
-      {id:uid(),date:D(2),desc:'租車 7 天',cat:'transit',amount:690,cur:'EUR',payer:'t2',split:['t1','t2','t3','t4']},
-      {id:uid(),date:D(2),desc:'加油',cat:'fuel',amount:980,cur:'NOK',payer:'t1',split:['t1','t2','t3','t4']},
-      {id:uid(),date:D(3),desc:'峽灣遊船票',cat:'transit',amount:3160,cur:'NOK',payer:'t4',split:['t1','t2','t3','t4']},
-      {id:uid(),date:D(3),desc:'魚市場晚餐',cat:'food',amount:2140,cur:'NOK',payer:'t3',split:['t1','t2','t3','t4']},
-      {id:uid(),date:D(1),desc:'維京船紀念品',cat:'shop',amount:450,cur:'NOK',payer:'t2',split:['t2']},
-      {id:uid(),date:D(-20),desc:'旅平險（兩人）',cat:'other',amount:3800,cur:'TWD',payer:'t3',split:['t3','t4']}
-    ],
+    expenses:[],
     rates:{...DEFAULT_RATES}, ratesAt:null, ratesSrc:'default', settleCur:'TWD',
     todos:[
-      {id:uid(),text:'申請國際駕照',due:'2027-05-15',done:true},
-      {id:uid(),text:'購買旅平險（含租車）',due:'2027-05-30',done:false},
-      {id:uid(),text:'預訂峽灣遊船 Flåm → Gudvangen',due:'2027-04-30',done:false},
-      {id:uid(),text:'確認精靈之路開放日期',due:'',done:false},
-      {id:uid(),text:'下載 Google 離線地圖（峽灣區訊號不穩）',due:'',done:false},
-      {id:uid(),text:'註冊挪威收費道路 AutoPASS（租車公司通常已含）',due:'',done:false}
+      {id:uid(),text:'填入阿聯酋航空訂位代號（公開網站不預先放入）',due:'',done:false},
+      {id:uid(),text:'確認奧斯陸⇄卑爾根國內線航班（6/9、6/17）',due:'',done:false},
+      {id:uid(),text:'EK 航班線上報到與選位（起飛前 48 小時）',due:'2027-06-07',done:false},
+      {id:uid(),text:'申請國際駕照、預訂租車',due:'2027-05-15',done:false},
+      {id:uid(),text:'預約尼加斯冰川健行嚮導（6/13）',due:'',done:false},
+      {id:uid(),text:'預訂 FjordSafari 納柔依峽灣快艇（6/12）',due:'',done:false},
+      {id:uid(),text:'預訂弗洛姆鐵路車票（6/12）',due:'',done:false},
+      {id:uid(),text:'預約 KOK 奧斯陸桑拿船（6/17）',due:'',done:false},
+      {id:uid(),text:'確認精靈之路、Aurlandsfjellet、Gamle Strynefjellsvegen 6 月開放',due:'',done:false},
+      {id:uid(),text:'下載 Google 離線地圖（峽灣區訊號不穩）',due:'',done:false}
     ],
     packing:[
-      ['證件與錢','護照（效期 6 個月以上）',true],['證件與錢','國際駕照 + 台灣駕照正本',false],['證件與錢','信用卡兩張（挪威幾乎全面刷卡）',false],
-      ['衣物','防水防風外套',false],['衣物','保暖中層（夏天山區也只有 5–10°C）',false],['衣物','防水登山鞋',false],
-      ['電子用品','轉接頭（C / F 型插座）',false],['電子用品','行動電源',false],
-      ['藥品與保養','暈船藥（峽灣遊船）',false],['其他','眼罩（6 月永晝，半夜也是亮的）',false]
-    ].map(a=>({id:uid(),group:a[0],text:a[1],done:a[2]})),
+      ['證件與錢','護照（效期 6 個月以上）'],['證件與錢','國際駕照 + 台灣駕照正本'],['證件與錢','信用卡兩張（挪威幾乎全面刷卡）'],
+      ['衣物','防水防風外套'],['衣物','保暖中層（山區雪牆旁只有 0–10°C）'],['衣物','防水登山鞋（冰川健行、瀑布步道）'],['衣物','泳衣（KOK 桑拿船）'],
+      ['電子用品','轉接頭（C / F 型插座）'],['電子用品','行動電源'],
+      ['藥品與保養','暈船藥（峽灣快艇、渡輪）'],['藥品與保養','防曬乳、護唇膏'],['其他','眼罩（6 月永晝，半夜也是亮的）']
+    ].map(a=>({id:uid(),group:a[0],text:a[1],done:false})),
     wxCity:'Bergen'
   };
 }
-function blank(){return {sample:false,trip:{name:'我的挪威之旅',start:'',end:''},travelers:[],days:[],flights:[],expenses:[],rates:{...DEFAULT_RATES},ratesAt:null,ratesSrc:'default',settleCur:'TWD',todos:[],packing:[],wxCity:'Oslo'}}
+function blank(){return {sample:false,seedVersion:SEED_VERSION,trip:{name:'我的挪威之旅',start:'',end:''},travelers:[],days:[],flights:[],expenses:[],rates:{...DEFAULT_RATES},ratesAt:null,ratesSrc:'default',settleCur:'TWD',todos:[],packing:[],wxCity:'Oslo'}}
 function normalize(s){const b=blank();s=Object.assign(b,s||{});s.trip=Object.assign(blank().trip,s.trip||{});s.rates=Object.assign({...DEFAULT_RATES},s.rates||{});return s}
 function load(){try{const r=localStorage.getItem(LS_KEY);return r?normalize(JSON.parse(r)):null}catch(e){return null}}
-let state=load()||sample();
+let state=(()=>{const st=load();return (!st||st.sample===true)?sample():st})();
 let ui={day:null,catOff:[],routeDay:'all',routeZoom:'fit'};
 try{Object.assign(ui,JSON.parse(localStorage.getItem(UI_KEY)||'{}'))}catch(e){}
 let storageOK=true;
@@ -778,7 +851,7 @@ function routeStops(){
   days.forEach((d,i)=>{if(sel!=='all'&&sel!==d.id)return;
     [...d.items].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).forEach(it=>{
       let lat=it.lat,lon=it.lon;if(lat==null){const p=findPlace(it.loc)||findPlace(it.name);if(p){lat=p.lat;lon=p.lon}}
-      out.push({it,day:d,di:i,lat,lon})})});
+      const abroad=lat!=null&&!(lat>56&&lat<72&&lon>2&&lon<33);out.push({it,day:d,di:i,lat:abroad?null:lat,lon:abroad?null:lon,abroad})})});
   return out}
 function renderRoute(){
   const days=sortedDays();const rs=$('#routeDay');
@@ -809,9 +882,9 @@ function renderRoute(){
   // stop list
   seq=0;
   $('#stopList').innerHTML=stops.length?stops.map(s=>{const has=s.lat!=null;if(has)seq++;const col=DAY_COLORS[s.di%DAY_COLORS.length];
-    return `<div class="stop"><span class="no" style="background:${has?col:'var(--line2)'}">${has?seq:'–'}</span><div class="nm">${esc(s.it.name)}<small><span class="num">DAY ${s.di+1} ${esc(s.it.time||'')}</span> · ${(CATS[s.it.cat]||CATS.other).label}${has?'':' · 未標座標，不在示意圖上'}</small></div><a class="btn sm icon" href="${esc(gq(s.it.loc||s.it.name))}" target="_blank" rel="noopener" aria-label="在 Google Maps 開啟">${icon('i-map')}</a></div>`}).join('')
+    return `<div class="stop"><span class="no" style="background:${has?col:'var(--line2)'}">${has?seq:'–'}</span><div class="nm">${esc(s.it.name)}<small><span class="num">DAY ${s.di+1} ${esc(s.it.time||'')}</span> · ${(CATS[s.it.cat]||CATS.other).label}${has?'':s.abroad?' · 挪威境外':' · 未標座標，不在示意圖上'}</small></div><a class="btn sm icon" href="${esc(gq(s.it.loc||s.it.name))}" target="_blank" rel="noopener" aria-label="在 Google Maps 開啟">${icon('i-map')}</a></div>`}).join('')
     :'<div class="empty">還沒有行程地點。到「每日行程」新增後，就會出現在這裡。</div>';
-  const names=stops.map(s=>s.it.loc||s.it.name).filter(Boolean);
+  const names=stops.filter(s=>!s.abroad).map(s=>s.it.loc||s.it.name).filter(Boolean);
   // de-duplicate consecutive identical stops for directions
   const dd=names.filter((n,i)=>i===0||n!==names[i-1]);
   $('#routeGmaps').href=gdir(dd);
@@ -915,7 +988,7 @@ function renderMemo(){
 
 /* ======================= render all ======================= */
 function renderAll(){
-  $('#sampleBanner').hidden=!state.sample;
+  $('#sampleBanner').hidden=state.seedVersion===SEED_VERSION;
   renderHome();renderPlan();renderFlights();renderCrew();renderMoney();renderMemo();
   if($('#p-route').classList.contains('on'))renderRoute();
   saveUI();
@@ -940,9 +1013,13 @@ document.addEventListener('click',ev=>{
   const act=b.dataset.act,id=b.dataset.id;
   switch(act){
     case 'dlg-close':closeDlg();break;
+    case 'seed-merge':{const n=sample();state.trip=n.trip;state.days=n.days;state.flights=n.flights;
+      n.travelers.forEach(t=>{if(!state.travelers.some(x=>x.name===t.name))state.travelers.push(t)});state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已套用最新行程與航班');break}
+    case 'seed-replace':if(!armed(b))return;state=sample();ui.day=null;commit();toast('已換成最新版本');break;
+    case 'seed-dismiss':state.seedVersion=SEED_VERSION;commit();break;
     case 'keep-sample':state.sample=false;commit();toast('已保留範例，可以開始修改了');break;
     case 'clear-sample':case 'reset-all':if(!armed(b))return;{const keepRates={rates:state.rates,ratesAt:state.ratesAt,ratesSrc:state.ratesSrc};state=Object.assign(blank(),keepRates);ui.day=null;commit();toast('已清空，從頭開始規劃吧');}break;
-    case 'load-sample':if(!armed(b))return;state=sample();ui.day=null;commit();toast('已載入範例行程');break;
+    case 'load-sample':if(!armed(b))return;state=sample();ui.day=null;commit();toast('已載入原始行程');break;
     case 'wx-refresh':loadWeather();break;
     case 'fx-refresh':loadFx(true);break;
     case 'export':doExport();break;
