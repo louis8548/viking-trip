@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>尋找維京人</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171c20"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="尋找維京人"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>尋找維京人</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,12 +66,6 @@ nav.tabs a[aria-current="page"] svg{color:var(--gold-ink)}
   repeating-linear-gradient(45deg,transparent 0 5px,color-mix(in srgb,var(--gold) 55%,transparent) 5px 6.5px,transparent 6.5px 11px),
   repeating-linear-gradient(-45deg,transparent 0 5px,color-mix(in srgb,var(--gold) 55%,transparent) 5px 6.5px,transparent 6.5px 11px);
   border-top:1px solid var(--line);opacity:.8}
-@media (max-width:620px){
-  nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-  nav.tabs a{justify-content:center;padding:7px 4px;font-size:13px;gap:4px}
-  nav.tabs a svg{display:none}
-  .brand svg{display:none}
-}
 
 /* ---------- Page & panels ---------- */
 main{padding-block:22px 60px}
@@ -176,7 +170,13 @@ td.wrapcell{white-space:normal;min-width:140px}
 .ti .note{font-size:13px;margin-top:3px;font-family:var(--f-cjk);overflow-wrap:anywhere}
 .ti .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:620px){
-  .ti{grid-template-columns:34px minmax(0,1fr);row-gap:6px}
+  .ti{grid-template-columns:34px minmax(0,1fr);row-gap:6px}}
+.m .ti{grid-template-columns:34px minmax(0,1fr);row-gap:6px}
+.m .ti .tm{grid-column:2;grid-row:1;padding-top:0}
+.m .ti .cat-ico{grid-column:1;grid-row:1/3}
+.m .ti .body{grid-column:2;grid-row:2}
+.m .ti .acts{grid-column:2;grid-row:3;justify-content:flex-start}
+@media (max-width:620px){
   .ti .tm{grid-column:2;grid-row:1;padding-top:0}
   .ti .cat-ico{grid-column:1;grid-row:1/3}
   .ti .body{grid-column:2;grid-row:2}
@@ -226,6 +226,7 @@ td.wrapcell{white-space:normal;min-width:140px}
 .stub .v{font-family:var(--f-num);font-weight:700;letter-spacing:.12em;font-size:17px;overflow-wrap:anywhere}
 .pass .nt{margin-top:10px;font-size:13px;font-family:var(--f-cjk);color:var(--muted);overflow-wrap:anywhere}
 @media (max-width:620px){.pass{grid-template-columns:minmax(0,1fr)}.pass .stub{border-left:none;border-top:2px dashed var(--line2);flex-direction:row;flex-wrap:wrap}}
+.m .pass{grid-template-columns:minmax(0,1fr)}.m .pass .stub{border-left:none;border-top:2px dashed var(--line2);flex-direction:row;flex-wrap:wrap;align-items:flex-end}
 
 /* ---------- Money ---------- */
 .rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
@@ -240,6 +241,7 @@ td.wrapcell{white-space:normal;min-width:140px}
 .xfer .arrow{color:var(--gold)}
 .xfer .amt{font-family:var(--f-num);font-weight:700;color:var(--gold);white-space:nowrap}
 @media (max-width:520px){.xfer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.xfer .amt{grid-column:1/-1;text-align:right}}
+.m .xfer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.m .xfer .amt{grid-column:1/-1;text-align:right}
 .splitpick{display:flex;flex-wrap:wrap;gap:6px}
 .splitpick label{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line2);border-radius:999px;font-family:var(--f-cjk);font-size:13px;cursor:pointer}
 .splitpick label:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,transparent)}
@@ -274,6 +276,94 @@ dialog .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;justi
 .err{color:var(--bad);font-family:var(--f-cjk);font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:var(--gold-ink);padding:8px 16px;border-radius:4px;font-family:var(--f-cjk);font-weight:700;z-index:50;box-shadow:var(--shadow)}
 footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);font-size:12px;text-align:center}
+
+/* ---------- Today card ---------- */
+.today-list{display:grid;gap:0}
+.today-it{display:grid;grid-template-columns:52px 30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.today-it:last-child{border-bottom:none}
+.today-it .tm{font-family:var(--f-num);font-weight:700;color:var(--gold);font-size:14px}
+.today-it .cat-ico{width:30px;height:30px}
+.today-it .cat-ico svg{width:16px;height:16px}
+.today-it .nm{font-family:var(--f-cjk);font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
+.today-it .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.route-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:860px){.route-grid{grid-template-columns:minmax(0,1fr)}}
+.viewtog{flex:none}
+.viewtog svg{width:16px;height:16px}
+
+/* ---------- Mobile view mode: class "m" on <html> (auto on narrow screens, or chosen with the header switch) ---------- */
+.m body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.m .wrap{max-width:560px}
+.m .brand{padding-block:8px 6px;gap:10px}
+.m .brand svg{width:40px;height:28px}
+.m .brand h1{font-size:21px;letter-spacing:.1em}
+.m .brand .sub{font-size:8.5px;letter-spacing:.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .saved{display:none}
+.m nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,560px);z-index:40;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
+  padding:5px max(4px,env(safe-area-inset-left,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-right,0px));
+  background:var(--bg2);border-top:1px solid var(--gold);box-shadow:0 -8px 22px rgba(0,0,0,.35)}
+.m nav.tabs a{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:4px 0;border:none;border-radius:6px;background:none;font-size:11.5px;font-weight:700}
+.m nav.tabs a svg{display:block;width:23px;height:23px;color:var(--muted)}
+.m nav.tabs a[aria-current="page"]{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.m nav.tabs a[aria-current="page"] svg{color:var(--gold)}
+.m .knot{height:5px}
+.m main{padding-block:14px 20px}
+.m .page-head{margin-bottom:12px}
+.m .page-head h2{font-size:20px}
+.m .page-head h2 .en,.m .page-head > .rune{display:none}
+.m .page-head > .row{width:100%}
+.m .page-head > .row > .btn,.m .page-head > .btn{flex:1}
+.m .panel{padding:14px}
+.m .grid,.m .g2,.m .g3,.m .route-grid{grid-template-columns:minmax(0,1fr)}
+.m .btn{min-height:42px;padding:8px 13px;font-size:14.5px}
+.m .btn.sm{min-height:38px;font-size:13.5px}
+.m .btn.icon{min-width:42px;min-height:42px}
+.m .chip{min-height:36px;padding:6px 12px}
+.m input[type=text],.m input[type=number],.m input[type=date],.m input[type=time],.m input[type=datetime-local],.m input[type=search],.m select,.m textarea{font-size:16px;min-height:44px}
+.m .rate input{min-height:38px}
+.m .clock .time{font-size:27px}
+.m .count .big{font-size:36px}
+.m .wx-now .t{font-size:34px}
+.m .wx-days{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.m .wx-day{scroll-snap-align:start}
+.m .days{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.m .daychip{flex:none;scroll-snap-align:start;min-height:52px}
+.m .legend{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+.m .legend .chip{flex:none}
+.m #dayPanel h3{gap:8px}
+.m #dayPanel h3 .btn{flex:1 1 auto}
+.m .ti{padding:14px 0}
+.m .ti .nm{font-size:16px}
+.m .stop{padding:10px}
+.m .mapbox svg{max-height:62vh}
+.m .leg .code{font-size:30px}
+.m .ck{padding:10px 6px}
+.m .ck input[type=checkbox]{width:24px;height:24px}
+.m .tbl-wrap{border:none}
+.m #sumTable table{font-size:13px}
+.m #sumTable th,.m #sumTable td{padding:8px 6px}
+.m #expTable table,.m #expTable tbody,.m #expTable tr{display:block;width:100%}
+.m #expTable thead{display:none}
+.m #expTable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"desc conv" "payer amt" "date act" "split act";gap:3px 10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.m #expTable td{display:block;border:none;padding:0;white-space:normal;min-width:0}
+.m #expTable .c-desc{grid-area:desc;font-weight:700}
+.m #expTable .c-conv{grid-area:conv;color:var(--gold);font-weight:700}
+.m #expTable .c-payer{grid-area:payer;font-size:13px}
+.m #expTable .c-amt{grid-area:amt;color:var(--muted);font-size:13px}
+.m #expTable .c-date{grid-area:date;color:var(--muted);font-size:12.5px}
+.m #expTable .c-split{grid-area:split;color:var(--muted)}
+.m #expTable .c-split::before{content:"分攤："}
+.m #expTable .c-date::before{content:"日期 "}
+.m #expTable .c-act{grid-area:act;align-self:end}
+.m .form-grid{grid-template-columns:minmax(0,1fr)}
+.m dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:none;border-radius:0}
+.m dialog form{height:100%;max-height:100dvh}
+.m dialog .dh{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.m dialog .db{flex:1}
+.m dialog .df{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.m dialog .df .btn{flex:1}
+.m .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.m footer{padding-bottom:8px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -290,6 +380,8 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-desk" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14v-3h5M12 8.5l2.5 2.5L12 13.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   </defs>
 </svg>
@@ -303,6 +395,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
         <div class="sub">In Search of the Vikings · Norge</div>
       </div>
       <div class="saved" id="savedState" aria-live="polite">資料自動保存</div>
+      <button class="btn sm ghost viewtog" id="viewTog" type="button"></button>
     </div>
     <nav class="tabs" id="tabs" aria-label="分頁">
       <a href="#home"><svg><use href="#i-home"/></svg>總覽</a>
@@ -326,6 +419,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
   <!-- ================= HOME ================= -->
   <section class="page" id="p-home">
     <div class="page-head"><h2>總覽 <span class="en">SAGA OVERVIEW</span></h2><span class="rune muted">ᚾᛟᚱᛖᚷᚱ ᚠᛖᚱᛞ</span></div>
+    <div class="panel" id="todayPanel" style="margin-bottom:16px"></div>
     <div class="grid g2">
       <div class="panel">
         <h3>即時時間 <span class="en">TIME</span></h3>
@@ -405,7 +499,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
         <select id="routeZoom" aria-label="地圖範圍" style="width:auto"><option value="fit">縮放至行程</option><option value="all">挪威全境</option></select>
       </div>
     </div>
-    <div class="grid" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)" id="routeGrid">
+    <div class="grid route-grid" id="routeGrid">
       <div class="panel">
         <h3>路線示意圖 <span class="en">CHART OF THE NORTH</span></h3>
         <div class="mapbox" id="mapSvg"></div>
@@ -796,7 +890,21 @@ function renderWeather(c,j){
 }
 
 /* ======================= HOME ======================= */
+function osloToday(){const o=tzParts('Europe/Oslo',new Date());return `${o.year}-${o.month}-${o.day}`}
+function renderToday(){
+  const P=$('#todayPanel');const days=sortedDays();if(!days.length){P.hidden=true;return}
+  const td=osloToday();let d=days.find(x=>x.date===td),label='今日行程',en='TODAY';
+  if(!d){const nx=days.find(x=>x.date>td);if(nx){d=nx;label=nx===days[0]?'第一天預覽':'下一天';en='NEXT'}else{P.hidden=true;return}}
+  P.hidden=false;const idx=days.indexOf(d);
+  const items=[...d.items].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+  const stops=items.map(it=>it.loc||it.name).filter(Boolean);
+  P.innerHTML=`<h3>${label} <span class="en">${en}</span><span class="sp"></span><span class="num" style="color:var(--gold);font-size:13px">DAY ${idx+1} · ${esc(fmtDate(d.date))}</span></h3>
+   <div class="cjk" style="font-weight:700;margin:-4px 0 8px">${esc(d.title||'')}</div>
+   <div class="today-list">${items.map(it=>`<div class="today-it"><span class="tm">${esc(it.time||'—')}</span>${catIco(it.cat)}<span class="nm">${esc(it.name)}${it.loc?`<small>${esc(it.loc)}</small>`:''}</span><a class="btn sm icon" href="${esc(gq(it.loc||it.name))}" target="_blank" rel="noopener" aria-label="在 Google Maps 開啟">${icon('i-map')}</a></div>`).join('')||'<div class="empty">這天沒有行程。</div>'}</div>
+   <div class="row" style="margin-top:12px"><a class="btn gold" style="flex:1" href="${esc(gdir(stops))}" target="_blank" rel="noopener">${icon('i-dir')}當日 Google 路線</a><button class="btn" style="flex:1" data-day-open="${d.id}">${icon('i-plan')}看完整行程</button></div>`;
+}
 function renderHome(){
+  renderToday();
   $('#tripName').value=state.trip.name||'';$('#tripStart').value=state.trip.start||'';$('#tripEnd').value=state.trip.end||'';
   const cd=$('#countdown');
   if(state.trip.start){const today=new Date();today.setHours(12,0,0,0);const st=new Date(state.trip.start+'T12:00:00');const n=Math.round((st-today)/864e5);
@@ -965,7 +1073,7 @@ function renderMoney(){
   const ex=[...state.expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const total=ex.reduce((t,e)=>t+conv(+e.amount||0,e.cur,cur),0);
   $('#expTotal').innerHTML=`合計 <span class="num" style="color:var(--gold);font-weight:700">${money(total,cur)}</span>`;
-  $('#expTable').innerHTML=ex.length?`<table><thead><tr><th>日期</th><th>項目</th><th>付款人</th><th class="r">金額</th><th class="r">換算 ${cur}</th><th>分攤者</th><th></th></tr></thead><tbody>${ex.map(e=>`<tr><td class="num">${esc(fmtDate(e.date,false))}</td><td class="wrapcell cjk"><span class="row" style="gap:8px;flex-wrap:nowrap">${catIco(e.cat,22)}<span>${esc(e.desc)}</span></span></td><td class="cjk"><span class="row" style="gap:6px">${who(e.payer)}</span></td><td class="r num">${money(e.amount,e.cur)}</td><td class="r num">${money(conv(+e.amount||0,e.cur,cur),cur)}</td><td class="cjk" style="font-size:13px">${e.split.length===state.travelers.length&&state.travelers.length>1?'全員':e.split.map(id=>esc(tName(id))).join('、')}</td><td><span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm icon" data-act="edit-exp" data-id="${e.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-exp" data-id="${e.id}" aria-label="刪除">${icon('i-del')}</button></span></td></tr>`).join('')}</tbody></table>`:'<div class="empty" style="border:none">還沒有支出。按「新增支出」記下第一筆花費。</div>';
+  $('#expTable').innerHTML=ex.length?`<table><thead><tr><th>日期</th><th>項目</th><th>付款人</th><th class="r">金額</th><th class="r">換算 ${cur}</th><th>分攤者</th><th></th></tr></thead><tbody>${ex.map(e=>`<tr><td class="num c-date">${esc(fmtDate(e.date,false))}</td><td class="wrapcell cjk c-desc"><span class="row" style="gap:8px;flex-wrap:nowrap">${catIco(e.cat,22)}<span>${esc(e.desc)}</span></span></td><td class="cjk c-payer"><span class="row" style="gap:6px">${who(e.payer)}</span></td><td class="r num c-amt">${money(e.amount,e.cur)}</td><td class="r num c-conv">${money(conv(+e.amount||0,e.cur,cur),cur)}</td><td class="cjk c-split" style="font-size:13px">${e.split.length===state.travelers.length&&state.travelers.length>1?'全員':e.split.map(id=>esc(tName(id))).join('、')}</td><td class="c-act"><span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm icon" data-act="edit-exp" data-id="${e.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-exp" data-id="${e.id}" aria-label="刪除">${icon('i-del')}</button></span></td></tr>`).join('')}</tbody></table>`:'<div class="empty" style="border:none">還沒有支出。按「新增支出」記下第一筆花費。</div>';
   $('#rateList').innerHTML=Object.keys(CURS).filter(c=>c!=='TWD').map(c=>`<label class="rate"><b>${c}</b><input type="number" step="0.0001" min="0" data-rate="${c}" value="${+(+state.rates[c]).toFixed(4)}" aria-label="1 ${c} 等於多少新台幣"><small>TWD</small></label>`).join('');
   $('#fxNote').textContent=(state.ratesSrc==='live'?'即時匯率（open.er-api.com），更新於 '+new Date(state.ratesAt).toLocaleString('zh-TW',{hour12:false}):state.ratesSrc==='manual'?'自訂匯率':'目前為預設參考匯率，出發前請按「更新即時匯率」或手動修改')+'。數值代表 1 單位外幣可換多少新台幣。';
 }
@@ -1012,6 +1120,7 @@ $('#dlgBody').addEventListener('change',ev=>{const t=ev.target;if(t.name==='loc'
 
 /* ======================= events ======================= */
 document.addEventListener('click',ev=>{
+  const dayOpen=ev.target.closest('[data-day-open]');if(dayOpen){ui.day=dayOpen.dataset.dayOpen;saveUI();renderPlan();location.hash='#plan';return}
   const b=ev.target.closest('[data-act],[data-day],[data-cat],[data-near]');if(!b)return;
   if(b.dataset.day){ui.day=b.dataset.day;renderPlan();saveUI();return}
   if(b.dataset.cat){const k=b.dataset.cat;ui.catOff=ui.catOff.includes(k)?ui.catOff.filter(x=>x!==k):[...ui.catOff,k];renderPlan();saveUI();return}
@@ -1114,6 +1223,12 @@ document.addEventListener('paste',e=>{if(e.target.id!=='exportBox')return});
 
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');
+const mq=window.matchMedia('(max-width:760px)');
+function applyView(){const m=ui.view==='mobile'||(ui.view!=='desktop'&&mq.matches);document.documentElement.classList.toggle('m',m);
+  const t=$('#viewTog');t.innerHTML=m?icon('i-desk')+'電腦版':icon('i-phone')+'手機版';t.title=m?'切換成電腦版版面':'切換成手機版版面';t.setAttribute('aria-label',t.title)}
+$('#viewTog').addEventListener('click',()=>{const m=document.documentElement.classList.contains('m');ui.view=m?'desktop':'mobile';
+  if((ui.view==='mobile')===mq.matches)ui.view='auto';saveUI();applyView();toast(ui.view==='desktop'||(!mq.matches&&ui.view==='auto')?'已切換成電腦版':'已切換成手機版')});
+mq.addEventListener?.('change',applyView);applyView();
 renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();
 if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false);
 const sv=$('#savedState');sv.innerHTML=storageOK?'<b>✓ 自動保存已開啟</b>':'';
