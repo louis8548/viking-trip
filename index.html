@@ -649,7 +649,7 @@ const NORWAY=[[11.43,58.99],[11.12,59.12],[10.95,59.2],[10.7,59.55],[10.75,59.9]
 /* ======================= state ======================= */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-const SEED_VERSION='2026-11-29-lodging';
+const SEED_VERSION='2026-11-30-chictrip2';
 /* Real trip seed: 去趣 chicTrip「尋找維京人- gemini」 export (2026-11-29) + Emirates booking.
    Booking reference is intentionally NOT included: this page is public on GitHub Pages. */
 function sample(){
@@ -667,24 +667,26 @@ function sample(){
         I('12:35','transit','抵達奧斯陸機場（EK159）','Oslo Gardermoen 機場 OSL',...OSL,'轉搭國內線前往卑爾根（尚未訂位）'),
         I('17:15','transit','抵達卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'搭輕軌進市區約 1 小時'),
         I('19:16','transit','Byparken 輕軌站','Byparken, Bergen',60.3925,5.3255,'前往住宿'),
-        I('19:30','stay','Kong Oscars Apartment 入住','Kong Oscars gate, Bergen',60.3935,5.3305,'6/9–6/10 連住兩晚'),
         I('20:23','sight','布呂根 Bryggen','Bryggen, Bergen',60.397,5.324,'世界文化遺產漢薩同盟木造建築群，傍晚漫步彩色木屋窄巷。'),
-        I('21:27','food','Trekroneren 熱狗攤','Trekroneren, Bergen',60.3945,5.3245,'必點馴鹿肉熱狗（Reinsdyrpølse）配越橘果醬、黃芥末與炸洋蔥，營業到深夜。')]),
+        I('21:27','food','Trekroneren 熱狗攤','Trekroneren, Bergen',60.3945,5.3245,'必點馴鹿肉熱狗（Reinsdyrpølse）配越橘果醬、黃芥末與炸洋蔥，營業到深夜。'),
+        I('22:33','stay','Kong Oscars Apartment 入住','Kong Oscars gate, Bergen',60.3935,5.3305,'6/9–6/10 連住兩晚')]),
       day('2027-06-10','卑爾根漫遊',[
+        I('08:00','stay','Kong Oscars Apartment 出發','Kong Oscars gate, Bergen',60.3935,5.3305,''),
         I('09:00','sight','漢薩博物館與舒特斯圖恩','Hanseatic Museum and Schøtstuene, Bergen',60.398,5.322,'趁早安靜時段拍彩色木屋與歪斜木造迴廊，逛手作設計小店。'),
         I('10:09','food','卑爾根魚市場','Fish Market, Bergen',60.395,5.3255,'奶油海鮮濃湯、現煎帝王蟹腳、北極甜蝦三明治。'),
         I('11:47','sight','凡托夫木板教堂','Fantoft Stave Church, Bergen',60.3392,5.3546,'穿過森林步道參觀維京傳統龍頭木造教堂。'),
         I('13:22','shop','Kiwi 超市 Allehelgensgate','Kiwi Allehelgensgate, Bergen',60.3905,5.3265,''),
         I('14:29','sight','弗洛伊恩山纜車','Fløibanen, Bergen',60.3962,5.3285,'6 月建議 20:30 後上山，避開郵輪人潮，看永晝粉紫色晚霞與港灣全景。'),
-        I('22:00','stay','Kong Oscars Apartment','Kong Oscars gate, Bergen',60.3935,5.3305,'第二晚')]),
+        I('15:36','stay','回 Kong Oscars Apartment','Kong Oscars gate, Bergen',60.3935,5.3305,'第二晚')]),
       day('2027-06-11','哈丹格峽灣自駕',[
         I('07:00','transit','Budget 取車（VW ID.4 電動車）','Budget Bergen',60.392,5.322,'租車公司 Budget，車型 VW ID.4（電動車），沿途留意充電站。'),
-        I('08:00','sight','斯坦達爾瀑布','Steinsdalsfossen',60.373,6.122,'走進瀑布後方不會淋濕的水濂洞步道拍照。'),
-        I('09:59','sight','哈丹格峽灣果園公路（Fv7）','Øystese, Hardanger',60.386,6.205,'沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。'),
-        I('11:15','sight','哈丹格大橋觀景台','Hardanger Bridge',60.4777,6.8288,''),
-        I('12:49','sight','沃林格大瀑布','Vøringsfossen',60.4258,7.2502,'落差 182 公尺，峽谷上方的鋼鐵階梯步道；停車場緊鄰觀景台，約停留 1 小時。'),
-        I('15:57','food','Ægir BrewPub','Ægir BrewPub, Flåm',60.8625,7.1135,''),
-        I('17:12','stay','Wangen Apartments by Fjordresort','Wangen Apartments, Aurland',60.905,7.187,'官網預訂')]),
+        I('08:00','stay','Kong Oscars Apartment 退房出發','Kong Oscars gate, Bergen',60.3935,5.3305,''),
+        I('10:17','sight','斯坦達爾瀑布','Steinsdalsfossen',60.373,6.122,'走進瀑布後方不會淋濕的水濂洞步道拍照。'),
+        I('12:16','sight','哈丹格峽灣果園公路（Fv7）','Øystese, Hardanger',60.386,6.205,'沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。'),
+        I('13:32','sight','哈丹格大橋觀景台','Hardanger Bridge',60.4777,6.8288,''),
+        I('15:06','sight','沃林格大瀑布','Vøringsfossen',60.4258,7.2502,'落差 182 公尺，峽谷上方的鋼鐵階梯步道；停車場緊鄰觀景台，約停留 1 小時。'),
+        I('18:14','food','Ægir BrewPub','Ægir BrewPub, Flåm',60.8625,7.1135,''),
+        I('19:29','stay','Wangen Apartments by Fjordresort','Wangen Apartments, Aurland',60.905,7.187,'官網預訂')]),
       day('2027-06-12','弗洛姆鐵路・納柔依峽灣',[
         I('08:00','stay','Wangen Apartments 出發','Wangen Apartments, Aurland',60.905,7.187,''),
         I('09:15','transit','弗洛姆鐵路','Flåm Station',60.863,7.113,'復古列車上山，沿途停靠喬斯福森瀑布。'),
@@ -703,7 +705,8 @@ function sample(){
         I('16:17','sight','Breheimsenteret 冰川中心','Breheimsenteret',61.6625,7.27,''),
         I('18:56','rest','Bøyabreen 冰川觀景點','Bøyabreen',61.49,6.77,'途中於路邊休息站停 15 分鐘拍冰川支流。'),
         I('21:23','stay','Hotel Alexandra 亞歷山德拉酒店','Hotel Alexandra, Loen',61.871,6.854,'官網預訂'),
-        I('22:33','sight','Loen Skylift 纜車','Loen Skylift',61.8725,6.853,'永晝夕陽金光中搭纜車上 1,011 公尺霍文山頂，走 Gjølmunnebrua 高空懸索橋俯瞰北峽灣。')]),
+        I('22:33','sight','Loen Skylift 纜車','Loen Skylift',61.8725,6.853,'永晝夕陽金光中搭纜車上 1,011 公尺霍文山頂，走 Gjølmunnebrua 高空懸索橋俯瞰北峽灣。'),
+        I('23:43','stay','回 Hotel Alexandra','Hotel Alexandra, Loen',61.871,6.854,'')]),
       day('2027-06-14','布里克斯達爾冰川・景觀公路',[
         I('12:09','stay','Hotel Alexandra 出發','Hotel Alexandra, Loen',61.871,6.854,''),
         I('13:48','sight','布里克斯達爾冰川步道','Briksdalsbreen',61.664,6.815,''),
@@ -718,27 +721,28 @@ function sample(){
         I('13:08','food','Valldal 草莓','Valldal',62.298,7.262,'路邊誠實小木亭刷卡買新鮮草莓、吃草莓霜淇淋。'),
         I('14:20','sight','Gudbrandsjuvet 峽谷步道','Gudbrandsjuvet',62.307,7.46,'走過蜿蜒於激流上的鋼鐵步道。'),
         I('15:48','sight','精靈之路','Trollstigen 精靈之路',62.457,7.668,''),
-        I('18:42','stay','Scandic Alexandra Molde','Scandic Alexandra, Molde',62.7375,7.161,'含早餐，無廚房。（去趣行程寫的是 Scandic Seilet，以住宿簡報為準）')]),
+        I('18:35','stay','Scandic Alexandra Molde','Scandic Alexandra, Molde',62.7375,7.161,'含早餐，無廚房。')]),
       day('2027-06-16','大西洋海濱公路・奧勒松',[
         I('08:00','stay','Scandic Alexandra 出發（含早餐）','Scandic Alexandra, Molde',62.7375,7.161,''),
         I('09:52','sight','斯托爾塞桑德橋','Storseisundet Bridge',63.012,7.351,'車停 Eldhusøya 休息區，走礁石步道拍「衝向天際斷橋」，再開車來回 8 座跨海橋。'),
         I('13:25','food','奧勒松運河邊午餐','Ålesund',62.4723,6.1549,'新藝術風格港都，運河邊吃炸鱈魚或海鮮午餐（去趣行程標為 Ålesund first-aid station）。'),
         I('14:43','sight','Fjellstua 觀景台','Fjellstua, Ålesund',62.475,6.161,'開車繞後山直達山頂停車場（免爬 418 階），拍老城加遠方雪山全景。'),
-        I('23:18','stay','Modern holiday home','Bergen',60.392,5.322,'奧勒松開回卑爾根約 7.5 小時。地址待補（去趣行程寫的是 Citybox Bergen）')]),
+        I('','stay','Modern holiday home','Bergen',60.392,5.322,'住宿簡報上的 6/16 住宿，地址待補（去趣行程這天目前沒有列住宿）。隔天早上從卑爾根機場出發。')]),
       day('2027-06-17','飛回奧斯陸・桑拿船',[
         I('08:00','transit','卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'國內線飛奧斯陸（尚未訂位）'),
-        I('17:15','transit','抵達奧斯陸機場','Oslo Gardermoen 機場 OSL',...OSL,''),
-        I('18:52','sight','奧斯陸歌劇院','Oslo Opera House 奧斯陸歌劇院',59.907,10.753,'走上斜坡屋頂俯瞰港區與峽灣。'),
-        I('20:11','sight','KOK 桑拿船，阿克爾碼頭','KOK Oslo Aker Brygge',59.9095,10.726,'4 人包一艘漂浮桑拿船 2 小時，85°C 桑拿後跳進 15°C 峽灣海水，再上船頂喝啤酒看歌劇院。'),
-        I('21:38','food','比約維卡海港晚餐','Bjørvika, Oslo',59.906,10.757,''),
-        I('22:50','stay','Prinsens gate 8 公寓','Prinsens gate 8, Oslo',...PG8,'6/17–6/18 連住兩晚。房東 Elsa，入住 15:00、退房 11:00，有廚房、提供毛巾。')]),
+        I('12:00','transit','抵達奧斯陸機場','Oslo Gardermoen 機場 OSL',...OSL,''),
+        I('13:37','sight','奧斯陸歌劇院','Oslo Opera House 奧斯陸歌劇院',59.907,10.753,'走上斜坡屋頂俯瞰港區與峽灣。'),
+        I('14:56','sight','KOK 桑拿船，阿克爾碼頭','KOK Oslo Aker Brygge',59.9095,10.726,'4 人包一艘漂浮桑拿船 2 小時，85°C 桑拿後跳進 15°C 峽灣海水，再上船頂喝啤酒看歌劇院。'),
+        I('16:23','food','比約維卡海港晚餐','Bjørvika, Oslo',59.906,10.757,''),
+        I('17:35','stay','Prinsens gate 8 公寓','Prinsens gate 8, Oslo',...PG8,'6/17–6/18 連住兩晚。房東 Elsa，入住 15:00、退房 11:00，有廚房、提供毛巾。')]),
       day('2027-06-18','奧斯陸藝術與購物',[
-        I('08:00','sight','維格蘭雕塑公園','Vigeland Park 維格蘭雕塑公園',59.927,10.701,'搭電車前往，欣賞「憤怒的小男孩」與生命之柱（免費）。'),
-        I('09:27','food','Fiskeriet Youngstorget','Fiskeriet Youngstorget, Oslo',59.915,10.7495,'奶油海鮮濃湯、生蠔、炸魚薯條。'),
-        I('10:40','sight','孟克美術館','MUNCH, Oslo',59.906,10.755,'看《吶喊》真跡，上頂樓觀景台俯瞰奧斯陸。'),
-        I('11:54','shop','卡爾約翰大道','Karl Johans gate, Oslo',59.913,10.74,'Norrøna、Helly Hansen（記得索取退稅單 Tax Free Form），超市買棕起司 Brunost、魚子醬抹醬、Möller\'s 鱈魚肝油。'),
-        I('13:04','shop','阿克爾碼頭','Aker Brygge',59.91,10.727,''),
-        I('14:14','stay','Prinsens gate 8 公寓','Prinsens gate 8, Oslo',...PG8,'第二晚；6/19 早上 11:00 前退房')]),
+        I('08:00','stay','Prinsens gate 8 出發','Prinsens gate 8, Oslo',...PG8,''),
+        I('09:23','sight','維格蘭雕塑公園','Vigeland Park 維格蘭雕塑公園',59.927,10.701,'搭電車前往，欣賞「憤怒的小男孩」與生命之柱（免費）。'),
+        I('10:50','food','Fiskeriet Youngstorget','Fiskeriet Youngstorget, Oslo',59.915,10.7495,'奶油海鮮濃湯、生蠔、炸魚薯條。'),
+        I('12:03','sight','孟克美術館','MUNCH, Oslo',59.906,10.755,'看《吶喊》真跡，上頂樓觀景台俯瞰奧斯陸。'),
+        I('13:17','shop','卡爾約翰大道','Karl Johans gate, Oslo',59.913,10.74,'Norrøna、Helly Hansen（記得索取退稅單 Tax Free Form），超市買棕起司 Brunost、魚子醬抹醬、Möller\'s 鱈魚肝油。'),
+        I('14:27','shop','阿克爾碼頭','Aker Brygge',59.91,10.727,''),
+        I('15:37','stay','Prinsens gate 8 公寓','Prinsens gate 8, Oslo',...PG8,'第二晚；6/19 早上 11:00 前退房')]),
       day('2027-06-19','返程',[
         I('11:05','transit','奧斯陸機場報到（EK160）','Oslo Gardermoen 機場 OSL',...OSL,'11:05 開櫃，託運 30kg，免稅店買北歐巧克力；14:35 起飛')]),
       day('2027-06-20','回到台灣',[
@@ -748,7 +752,7 @@ function sample(){
       {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 387',fromCode:'TPE',fromName:'臺灣桃園國際機場',fromTerm:'第二航廈',dep:'2027-06-09T00:30',toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:'2027-06-09T05:15',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg。杜拜轉機 2 小時 15 分'},
       {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 159',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-09T07:30',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-09T12:35',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg'},
       {id:uid(),type:'other',airline:'國內線（未訂）',no:'OSL→BGO',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-09T16:15',toCode:'BGO',toName:'卑爾根弗萊斯蘭機場',toTerm:'',arr:'2027-06-09T17:15',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
-      {id:uid(),type:'other',airline:'國內線（未訂）',no:'BGO→OSL',fromCode:'BGO',fromName:'卑爾根弗萊斯蘭機場',fromTerm:'',dep:'2027-06-17T08:00',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
+      {id:uid(),type:'other',airline:'國內線（未訂）',no:'BGO→OSL',fromCode:'BGO',fromName:'卑爾根弗萊斯蘭機場',fromTerm:'',dep:'2027-06-17T08:00',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-17T12:00',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
       {id:uid(),type:'ret',airline:'阿聯酋航空 Emirates',no:'EK 160',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-19T14:35',toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:'2027-06-19T23:25',ref:'',seat:'',note:'A350-900，經濟艙，託運 30kg。杜拜轉機 4 小時 20 分'},
       {id:uid(),type:'ret',airline:'阿聯酋航空 Emirates',no:'EK 366',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-20T03:45',toCode:'TPE',toName:'臺灣桃園國際機場',toTerm:'第二航廈',arr:'2027-06-20T16:15',ref:'',seat:'',note:'A380-800，經濟艙，託運 30kg'}
     ],
