@@ -289,6 +289,9 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .route-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 @media (max-width:860px){.route-grid{grid-template-columns:minmax(0,1fr)}}
 .viewtog{flex:none}
+.syncbadge{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--ok);border-radius:999px;color:var(--ok);font-family:var(--f-cjk);font-size:12.5px;font-weight:700;white-space:nowrap}
+.syncbadge i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.syncbadge.off{border-color:var(--warn);color:var(--warn)}
 .viewtog svg{width:16px;height:16px}
 
 /* ---------- Mobile view mode: class "m" on <html> (auto on narrow screens, or chosen with the header switch) ---------- */
@@ -395,6 +398,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
         <div class="sub">In Search of the Vikings · Norge</div>
       </div>
       <div class="saved" id="savedState" aria-live="polite">資料自動保存</div>
+      <span class="syncbadge" id="syncBadge" hidden></span>
       <button class="btn sm ghost viewtog" id="viewTog" type="button"></button>
     </div>
     <nav class="tabs" id="tabs" aria-label="分頁">
@@ -465,6 +469,11 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
         <div class="stats" id="stats"></div>
         <div id="nextFlight" style="margin-top:12px"></div>
       </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3>共同編輯 <span class="en">SHARED SAGA</span></h3>
+      <div id="shareBox"></div>
     </div>
 
     <div class="panel" style="margin-top:16px">
@@ -795,7 +804,7 @@ function save(){
   el.innerHTML=storageOK?'<b>✓ 已自動保存</b><br><span class="num">'+hm(new Date())+'</span>':'<span style="color:var(--bad)">此瀏覽器無法保存<br>請記得匯出備份</span>';
 }
 function saveUI(){try{localStorage.setItem(UI_KEY,JSON.stringify(ui))}catch(e){}}
-function commit(){save();renderAll()}
+function commit(){save();renderAll();syncPush()}
 
 /* ======================= helpers ======================= */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1132,6 +1141,9 @@ document.addEventListener('click',ev=>{
   const act=b.dataset.act,id=b.dataset.id;
   switch(act){
     case 'dlg-close':closeDlg();break;
+    case 'share-create':startSync(newTripId());break;
+    case 'share-copy':{const v=$('#shareLink').value;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(()=>toast('連結已複製，傳給旅伴吧'),()=>{$('#shareLink').select();toast('請長按連結複製')});else{$('#shareLink').select();toast('請長按連結複製')}break}
+    case 'share-leave':if(!armed(b))return;stopSync();toast('這支手機已停止共用，資料仍保留在本機');break;
     case 'seed-merge':{const n=sample();state.trip=n.trip;state.days=n.days;state.flights=n.flights;
       {const old=state.travelers.find(x=>x.name==='彤');if(old)old.name='姝彤';}
       n.travelers.forEach(t=>{if(!state.travelers.some(x=>x.name===t.name))state.travelers.push(t)});state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已套用最新行程與航班');break}
@@ -1225,6 +1237,68 @@ $('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)r
   rd.onload=()=>{try{const s=normalize(JSON.parse(rd.result));if(!Array.isArray(s.days))throw 0;state=s;ui.day=null;commit();toast('已匯入備份')}catch(err){toast('檔案格式不正確，無法匯入')}e.target.value=''};rd.readAsText(f)});
 document.addEventListener('paste',e=>{if(e.target.id!=='exportBox')return});
 
+/* ======================= shared editing (Firebase Realtime Database) =======================
+   Each trip lives at trips/<secret id>. The id is only in the share link (?trip=...), never in the page.
+   Records are stored one per path (days/<id>, expenses/<id>, ...) so two people editing different
+   things never overwrite each other. Per-device settings (settlement currency, weather city) stay local. */
+const FIREBASE_CONFIG=null;
+const TRIP_KEY='viking-trip-shared-id';
+const SYNC_COLS=['travelers','days','flights','expenses','todos','packing'];
+let sync={on:false,ref:null,last:{},online:false,pendingRender:false,people:0,started:false};
+function tripIdFromUrl(){try{const q=new URLSearchParams(location.search).get('trip');if(q&&/^[A-Za-z0-9_-]{20,64}$/.test(q))return q}catch(e){}return null}
+function storedTripId(){try{return localStorage.getItem(TRIP_KEY)}catch(e){return null}}
+function shareLink(id){return location.origin+location.pathname+'?trip='+id}
+function newTripId(){const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('')+'x'}
+function flatten(st){const o={};o.meta=JSON.stringify({trip:st.trip,rates:st.rates,ratesAt:st.ratesAt||null,ratesSrc:st.ratesSrc||'default',seedVersion:st.seedVersion||null});
+  SYNC_COLS.forEach(c=>(st[c]||[]).forEach(r=>{o[c+'/'+r.id]=JSON.stringify(r)}));return o}
+function fromRemote(v){const n=Object.assign(blank(),{settleCur:state.settleCur,wxCity:state.wxCity,lastCur:state.lastCur});
+  const m=v.meta||{};n.trip=Object.assign(blank().trip,m.trip||{});n.rates=Object.assign({...DEFAULT_RATES},m.rates||{});n.ratesAt=m.ratesAt||null;n.ratesSrc=m.ratesSrc||'default';n.seedVersion=m.seedVersion||null;n.sample=false;
+  SYNC_COLS.forEach(c=>{n[c]=Object.values(v[c]||{}).filter(Boolean)});
+  n.days.forEach(d=>{d.items=Array.isArray(d.items)?d.items.filter(Boolean):Object.values(d.items||{})});
+  n.expenses.forEach(e=>{e.split=Array.isArray(e.split)?e.split.filter(Boolean):Object.values(e.split||{})});
+  n.travelers.sort((a,b)=>(a.order??0)-(b.order??0));
+  return n}
+function toRemoteValue(path,json){const v=JSON.parse(json);return v}
+function syncPush(){if(!sync.on||!sync.ref)return;
+  state.travelers.forEach((t,i)=>t.order=i);
+  const cur=flatten(state),up={};
+  Object.keys(cur).forEach(k=>{if(sync.last[k]!==cur[k])up[k]=toRemoteValue(k,cur[k])});
+  Object.keys(sync.last).forEach(k=>{if(!(k in cur))up[k]=null});
+  sync.last=cur;if(Object.keys(up).length)sync.ref.update(up).catch(()=>toast('同步失敗，連線後會再試'));renderSync()}
+function editing(){const a=document.activeElement;return !!(a&&a.matches&&a.matches('#tripName,#tripStart,#tripEnd,[data-rename],[data-rate]'))}
+function onRemote(snap){const v=snap.val();
+  if(!v||!v.meta){/* empty trip: this browser creates it from what it has */sync.last={};syncPush();toast('已建立共用行程');return}
+  state=fromRemote(v);sync.last=flatten(state);try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
+  if(editing()||$('#dlg').open){sync.pendingRender=true;return}renderAll()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(sync.pendingRender&&!editing()&&!$('#dlg').open){sync.pendingRender=false;renderAll()}},50));
+$('#dlg').addEventListener('close',()=>{if(sync.pendingRender){sync.pendingRender=false;renderAll()}});
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function startSync(id){
+  if(!FIREBASE_CONFIG||sync.started)return;sync.started=true;
+  try{await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js')}
+  catch(e){sync.started=false;renderSync('無法載入同步服務（此版本可能不支援，請用 GitHub 網站）');return}
+  const app=firebase.apps.length?firebase.app():firebase.initializeApp(FIREBASE_CONFIG);const db=app.database();
+  sync.id=id;sync.ref=db.ref('trips/'+id);sync.on=true;
+  try{localStorage.setItem(TRIP_KEY,id)}catch(e){}
+  if(!tripIdFromUrl()){try{history.replaceState(null,'',shareLink(id)+location.hash)}catch(e){}}
+  db.ref('.info/connected').on('value',s=>{sync.online=!!s.val();renderSync()});
+  sync.ref.on('value',onRemote,err=>{renderSync('無法讀取共用行程（連結可能有誤）')});
+  renderSync()}
+function stopSync(){if(sync.ref)sync.ref.off();sync={on:false,ref:null,last:{},online:false,pendingRender:false,started:false};try{localStorage.removeItem(TRIP_KEY)}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}renderSync()}
+function renderSync(err){
+  const b=$('#syncBadge'),box=$('#shareBox');if(!box)return;
+  if(!FIREBASE_CONFIG){b.hidden=true;box.innerHTML='<p class="muted cjk" style="margin:0;font-size:13.5px">共同編輯功能還沒啟用。</p>';return}
+  b.hidden=!sync.on;b.classList.toggle('off',!sync.online);b.innerHTML=sync.online?'<i></i>已同步':'<i></i>離線中';
+  b.title=sync.online?'與旅伴即時同步中':'目前離線，修改會先存在手機，連線後自動同步';
+  if(err){box.innerHTML=`<p class="err" style="margin:0">${esc(err)}</p>`;return}
+  if(!sync.on){box.innerHTML=`<p class="muted cjk" style="margin:0 0 10px;font-size:13.5px">建立共用行程後，把連結傳給旅伴。大家打開同一個連結，就能一起修改行程、航班、分帳與備忘錄，手機上即時同步，不用登入。</p><button class="btn gold" data-act="share-create">建立共用行程</button>`;return}
+  const link=shareLink(sync.id);
+  box.innerHTML=`<p class="cjk" style="margin:0 0 8px;font-size:13.5px">${sync.online?'<b style="color:var(--ok)">● 同步中</b>':'<b style="color:var(--warn)">● 離線</b>（連線後自動同步）'}　把這個連結傳給旅伴，打開就能一起編輯：</p>
+   <div class="row"><input type="text" id="shareLink" readonly value="${esc(link)}" style="flex:1;min-width:200px;font-family:monospace;font-size:13px"><button class="btn gold" data-act="share-copy">複製連結</button></div>
+   <p class="muted cjk" style="margin:10px 0 0;font-size:12.5px">只有拿到連結的人看得到這份行程，請不要公開張貼。結算幣別與天氣城市是每支手機各自的設定。</p>
+   <div class="row" style="margin-top:10px"><button class="btn sm ghost danger" data-act="share-leave">這支手機停止共用</button></div>`}
+
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');
 const mq=window.matchMedia('(max-width:760px)');
@@ -1236,6 +1310,7 @@ mq.addEventListener?.('change',applyView);applyView();
 renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();
 if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false);
 const sv=$('#savedState');sv.innerHTML=storageOK?'<b>✓ 自動保存已開啟</b>':'';
+renderSync();{const tid=tripIdFromUrl()||storedTripId();if(tid)startSync(tid)}
 })();
 </script>
 </body></html>
