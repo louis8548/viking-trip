@@ -1241,7 +1241,7 @@ document.addEventListener('paste',e=>{if(e.target.id!=='exportBox')return});
    Each trip lives at trips/<secret id>. The id is only in the share link (?trip=...), never in the page.
    Records are stored one per path (days/<id>, expenses/<id>, ...) so two people editing different
    things never overwrite each other. Per-device settings (settlement currency, weather city) stay local. */
-const FIREBASE_CONFIG=null;
+const FIREBASE_CONFIG={apiKey:"AIzaSyAn4sJBGjRi2ka-WL5ghvk4okYufURHpL0",authDomain:"viking-trip.firebaseapp.com",databaseURL:"https://viking-trip-default-rtdb.europe-west1.firebasedatabase.app",projectId:"viking-trip",storageBucket:"viking-trip.firebasestorage.app",messagingSenderId:"316514822076",appId:"1:316514822076:web:8f86009ec05b4588376db9"};
 const TRIP_KEY='viking-trip-shared-id';
 const SYNC_COLS=['travelers','days','flights','expenses','todos','packing'];
 let sync={on:false,ref:null,last:{},online:false,pendingRender:false,people:0,started:false};
