@@ -302,7 +302,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .m .brand h1{font-size:21px;letter-spacing:.1em}
 .m .brand .sub{font-size:8.5px;letter-spacing:.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m .saved{display:none}
-.m nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,560px);z-index:40;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
+.m nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,560px);z-index:40;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;
   padding:5px max(4px,env(safe-area-inset-left,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-right,0px));
   background:var(--bg2);border-top:1px solid var(--gold);box-shadow:0 -8px 22px rgba(0,0,0,.35)}
 .m nav.tabs a{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:4px 0;border:none;border-radius:6px;background:none;font-size:11.5px;font-weight:700}
@@ -384,6 +384,38 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .m .music{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .m .music-btn .lbl{display:none}
 .m .music-player{width:180px}
+
+/* ---------- Stories ---------- */
+.m nav.tabs a{font-size:11px}
+.m nav.tabs a .full{display:none}
+.st-sum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.st-sum .stat{flex:1 1 120px}
+.story{padding:18px 20px}
+.story .eyebrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.story .eyebrow .era{font-family:var(--f-num);color:var(--gold);letter-spacing:.08em;font-weight:600}
+.story h3{font-size:19px;margin-bottom:8px}
+.story .lead{font-family:var(--f-cjk);font-weight:500;color:var(--fg);margin:0 0 10px;font-size:15px}
+.story .txt p{font-family:var(--f-cjk);margin:0 0 10px;font-size:14.5px;line-height:1.85;max-width:68ch;color:color-mix(in srgb,var(--fg) 88%,var(--muted))}
+.story details summary{cursor:pointer;color:var(--gold);font-family:var(--f-cjk);font-size:13.5px;font-weight:700;margin-bottom:8px;list-style:none}
+.story details summary::-webkit-details-marker{display:none}
+.story details[open] summary .more{display:none}
+.story details:not([open]) summary .less{display:none}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line)}
+.links .k{font-family:var(--f-cjk);font-size:12.5px;color:var(--muted);width:100%}
+.stlink{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border:1px solid var(--line2);border-radius:999px;background:var(--panel2);font-family:var(--f-cjk);font-size:13px;cursor:pointer;color:var(--fg);min-height:34px}
+.stlink:hover{border-color:var(--gold)}
+.stlink .cat-ico{width:22px;height:22px;border-width:1px}
+.stlink .cat-ico svg{width:12px;height:12px}
+.stlink b{font-family:var(--f-num);color:var(--gold);font-size:12px}
+.saga-badge{display:inline-flex;align-items:center;gap:4px;margin-top:5px;margin-right:6px;padding:2px 9px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);font-family:var(--f-cjk);font-size:12px;font-weight:700;cursor:pointer}
+.byday{display:grid;gap:12px}
+.byday .dh{font-family:var(--f-cjk);font-weight:700;margin-bottom:6px}
+.byday .dh b{font-family:var(--f-num);color:var(--gold);margin-right:6px}
+.byday .r{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;border-bottom:1px dashed var(--line)}
+.byday .r:last-child{border-bottom:none}
+.byday .r .cat-ico{width:26px;height:26px;border-width:1px}.byday .r .cat-ico svg{width:14px;height:14px}
+.byday .r .nm{font-family:var(--f-cjk);font-size:14px;font-weight:700}
+.story.flash{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -402,6 +434,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-desk" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-saga" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11M10 7v4l2-1.5 2 1.5V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14v-3h5M12 8.5l2.5 2.5L12 13.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   </defs>
 </svg>
@@ -426,6 +459,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
       <a href="#crew"><svg><use href="#i-crew"/></svg>旅伴</a>
       <a href="#money"><svg><use href="#i-money"/></svg>分帳</a>
       <a href="#memo"><svg><use href="#i-memo"/></svg>備忘錄</a>
+      <a href="#stories"><svg><use href="#i-saga"/></svg><span><span class="full">歷史</span>故事</span></a>
     </nav>
   </div>
   <div class="knot" aria-hidden="true"></div>
@@ -441,6 +475,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
   <section class="page" id="p-home">
     <div class="page-head"><h2>總覽 <span class="en">SAGA OVERVIEW</span></h2><span class="rune muted">ᚾᛟᚱᛖᚷᚱ ᚠᛖᚱᛞ</span></div>
     <div class="panel" id="todayPanel" style="margin-bottom:16px"></div>
+    <div class="panel" id="latestStory" style="margin-bottom:16px" hidden></div>
     <div class="grid g2">
       <div class="panel">
         <h3>即時時間 <span class="en">TIME</span></h3>
@@ -594,6 +629,15 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
       <p class="muted cjk" style="font-size:13px;margin:0 0 10px" id="fxNote"></p>
       <div class="rates" id="rateList"></div>
     </div>
+  </section>
+
+  <!-- ================= STORIES ================= -->
+  <section class="page" id="p-stories">
+    <div class="page-head"><h2>歷史故事 <span class="en">SAGAS</span></h2>
+      <div class="row"><button class="chip on" data-stview="story" aria-pressed="true">依故事</button><button class="chip" data-stview="day" aria-pressed="false">依行程</button></div>
+    </div>
+    <div class="st-sum" id="stSum"></div>
+    <div class="grid" id="stList"></div>
   </section>
 
   <!-- ================= MEMO ================= -->
@@ -859,7 +903,7 @@ function armed(btn){if(btn.classList.contains('armed'))return true;
   setTimeout(()=>{if(btn.isConnected&&btn.classList.contains('armed')){btn.classList.remove('armed');btn.innerHTML=btn.dataset.label}},3500);return false}
 
 /* ======================= router ======================= */
-const PAGES=['home','plan','route','flights','crew','money','memo'];
+const PAGES=['home','plan','route','flights','crew','money','memo','stories'];
 function route(){const h=(location.hash||'').slice(1);const p=PAGES.includes(h)?h:'home';
   $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   $$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -908,7 +952,7 @@ async function loadWeather(){
   }catch(e){if(my!==wxReq)return;
     const g='https://www.google.com/search?q='+encodeURIComponent(c[0]+' weather');
     const yr='https://www.yr.no/en/search?q='+encodeURIComponent(c[0]);
-    box.innerHTML=`<div class="wx-off"><div>目前無法連線到氣象服務。線上分享版的網頁受瀏覽器安全限制，不能直接連到外部氣象資料；把網站存成本機 HTML 檔開啟，就能顯示即時天氣與七日預報。</div>
+    box.innerHTML=`<div class="wx-off"><div>${/claude/.test(location.hostname)?'Claude 線上分享版不能連到外部氣象資料，請改用 GitHub 網站（louis8548.github.io/viking-trip）看即時天氣與七日預報。':'目前無法連線到氣象服務，請確認網路後按「重新整理」，或先用下方連結查看。'}</div>
       <div class="row"><a class="btn gold" href="${yr}" target="_blank" rel="noopener">在 Yr（挪威氣象局）看 ${esc(c[1])}</a><a class="btn" href="${g}" target="_blank" rel="noopener">Google 天氣</a></div></div>`}
 }
 function renderWeather(c,j){
@@ -975,7 +1019,7 @@ function renderPlan(){
     <a class="btn sm" href="${esc(gdir(stops))}" target="_blank" rel="noopener">${icon('i-dir')}當日 Google 路線</a>
     <button class="btn sm" data-act="edit-day" data-id="${day.id}">${icon('i-edit')}編輯此日</button>
     <button class="btn sm danger" data-act="del-day" data-id="${day.id}">${icon('i-del')}刪除此日</button></h3>
-    <div class="timeline">${shown.map(it=>`<div class="ti"><div class="tm">${esc(it.time||'—')}</div>${catIco(it.cat)}<div class="body"><div class="nm">${esc(it.name)}<small>${(CATS[it.cat]||CATS.other).label}</small></div>${it.loc?`<div class="loc">📍 ${esc(it.loc)}</div>`:''}${it.note?`<div class="note">${esc(it.note)}</div>`:''}</div>
+    <div class="timeline">${shown.map(it=>`<div class="ti"><div class="tm">${esc(it.time||'—')}</div>${catIco(it.cat)}<div class="body"><div class="nm">${esc(it.name)}<small>${(CATS[it.cat]||CATS.other).label}</small></div>${it.loc?`<div class="loc">📍 ${esc(it.loc)}</div>`:''}${it.note?`<div class="note">${esc(it.note)}</div>`:''}${storiesFor(it).map(st=>`<button class="saga-badge" data-story="${esc(st.id)}" title="${esc(st.title)}">ᚱ ${esc(st.title.split('：')[0])}</button>`).join('')}</div>
       <div class="acts"><a class="btn sm icon" href="${esc(gq(it.loc||it.name))}" target="_blank" rel="noopener" title="在 Google Maps 開啟" aria-label="在 Google Maps 開啟">${icon('i-map')}</a><button class="btn sm icon" data-act="edit-item" data-id="${it.id}" title="編輯" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-item" data-id="${it.id}" title="刪除" aria-label="刪除">${icon('i-del')}</button></div></div>`).join('')
       ||`<div class="empty">${items.length?'目前篩選的分類沒有行程。':'這天還沒有行程，按「新增行程」加入景點、餐廳、加油站或休息站。'}</div>`}</div>`;
 }
@@ -1135,7 +1179,7 @@ function renderMemo(){
 /* ======================= render all ======================= */
 function renderAll(){
   $('#sampleBanner').hidden=state.seedVersion===SEED_VERSION;
-  renderHome();renderPlan();renderFlights();renderCrew();renderMoney();renderMemo();
+  renderHome();renderPlan();renderFlights();renderCrew();renderMoney();renderMemo();renderStories();renderLatestStory();
   if($('#p-route').classList.contains('on'))renderRoute();
   saveUI();
 }
@@ -1152,6 +1196,9 @@ $('#dlgBody').addEventListener('change',ev=>{const t=ev.target;if(t.name==='loc'
 
 /* ======================= events ======================= */
 document.addEventListener('click',ev=>{
+  const sb=ev.target.closest('[data-story]');if(sb){openStory(sb.dataset.story);return}
+  const gd=ev.target.closest('[data-goto-day]');if(gd){ui.day=gd.dataset.gotoDay;ui.catOff=[];saveUI();renderPlan();location.hash='#plan';return}
+  const sv=ev.target.closest('[data-stview]');if(sv){ui.stview=sv.dataset.stview;saveUI();renderStories();return}
   const dayOpen=ev.target.closest('[data-day-open]');if(dayOpen){ui.day=dayOpen.dataset.dayOpen;saveUI();renderPlan();location.hash='#plan';return}
   const b=ev.target.closest('[data-act],[data-day],[data-cat],[data-near]');if(!b)return;
   if(b.dataset.day){ui.day=b.dataset.day;renderPlan();saveUI();return}
@@ -1248,7 +1295,7 @@ async function loadFx(manual){
 /* ======================= import / export ======================= */
 function doExport(){
   const json=JSON.stringify(state,null,1);
-  if(location.protocol==='file:'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='尋找維京人-備份-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('已下載備份檔');return}
+  if(!/claude/.test(location.hostname)){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='尋找維京人-備份-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('已下載備份檔');return}
   const box=$('#exportBox');box.hidden=false;box.value=json;box.select();
   if(navigator.clipboard?.writeText){navigator.clipboard.writeText(json).then(()=>toast('備份內容已複製，可貼到記事本存成 .json 檔'),()=>toast('請全選下方文字並複製保存'))}else toast('請全選下方文字並複製保存');
 }
@@ -1336,6 +1383,42 @@ $('#musicBtn').addEventListener('click',()=>{
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{setMusicUI(false);toast('無法載入 YouTube，背景音樂請改用 GitHub 網站')};document.head.appendChild(sc);
 });
 
+/* ======================= history stories ======================= */
+/* stories.json beside the page is updated daily; this copy is the fallback (offline / artifact view). */
+const STORIES_FALLBACK=[{"id": "bryggen-hansa", "introduced": "2026-12-06", "title": "布呂根：漢薩商人的木造碼頭", "era": "1070 – 1754", "summary": "卑爾根港邊的彩色木屋，曾是德國漢薩商人在挪威的貿易據點，掌控北方鱈魚乾的出口將近 400 年。", "body": ["卑爾根相傳由國王奧拉夫三世（Olav Kyrre）在 1070 年左右建城，很快成為挪威最重要的港口。14 世紀中葉起，來自呂貝克等城市的德國漢薩同盟商人在碼頭設立商館（Kontor），用穀物換取挪威北部運來的鱈魚乾，幾乎壟斷了這條貿易線。", "商人們住在碼頭邊狹長的木屋裡，按規定不能結婚、冬天不准生火，生活像修道院一樣嚴格。布呂根歷史上多次大火，今天看到的木屋大多是 1702 年大火後依原樣重建的。漢薩商館在 1754 年結束，布呂根在 1979 年列入聯合國世界文化遺產。", "逛的時候可以鑽進木屋之間的窄巷，看看傾斜的木梁和二樓的走廊，那就是當年商人的倉庫和住處。"], "places": ["Bryggen", "布呂根", "漢薩", "Hanseatic"]}, {"id": "stockfish", "introduced": "2026-12-06", "title": "鱈魚乾：撐起維京遠航與卑爾根財富", "era": "800 – 1500", "summary": "風乾的鱈魚輕、耐放，是維京人遠航的口糧，後來經卑爾根賣到全歐洲，讓這座城市成為中世紀挪威最大的城市。", "body": ["挪威北部的羅浮敦群島每到冬末都有大批鱈魚洄游產卵。漁民把鱈魚掛在木架上，靠寒冷的海風風乾幾個月，做成不加鹽的鱈魚乾（tørrfisk）。這種魚乾重量只剩原本的五分之一左右，可以保存好幾年，維京人遠航時就靠它當主食。", "中世紀時，鱈魚乾從北方用船運到卑爾根，再由漢薩商人賣到歐洲各地，成為天主教國家齋戒期的重要食物。卑爾根因此成為當時挪威最大、最富有的城市。", "今天在卑爾根魚市場還能看到成束的鱈魚乾，買一點嘗嘗，就是一千年前維京人在船上吃的味道。"], "places": ["魚市場", "Fish Market"]}, {"id": "fantoft", "introduced": "2026-12-06", "title": "凡托夫木板教堂：搬家、燒毀，又重生", "era": "約 1150 – 今日", "summary": "這座教堂原本蓋在松恩峽灣深處，19 世紀被拆開搬到卑爾根，1992 年遭人縱火燒毀，後來依原樣重建。", "body": ["木板教堂（stavkirke）是挪威在維京時代結束、改信基督教後發展出的建築，用直立的木柱和木板搭成，屋頂上常有像維京船首一樣的龍頭裝飾，看得出異教與基督教文化的交會。", "凡托夫教堂約在 1150 年建於松恩峽灣深處的 Fortun。1880 年代當地要蓋新教堂，商人 Fredrik Georg Gade 買下舊教堂，在 1883 年拆開運到卑爾根近郊的凡托夫重新組裝。", "1992 年 6 月，教堂被人縱火燒成灰燼，之後依照原本的樣子重建，在 1997 年重新開放。現在走過森林步道看到的，就是這座重生的教堂。"], "places": ["凡托夫", "Fantoft"]}, {"id": "rollo-alesund", "introduced": "2026-12-06", "title": "奧勒松與征服諾曼第的維京人羅洛", "era": "約 860 – 932", "summary": "依北歐傳說，諾曼第公國的建立者羅洛來自奧勒松一帶的默勒地區。奧勒松公園裡還有一座他的雕像。", "body": ["冰島的薩迦（saga）記載，維京首領「步行者羅夫」（Gange-Rolf）是默勒伯爵羅格瓦爾德的兒子。傳說他身材高大，馬匹都載不動他，只好步行，因而得名。默勒伯爵的家族據點就在奧勒松附近的島嶼。", "羅洛帶領維京人劫掠法國北部，911 年與法王簽約，獲得塞納河下游的土地，條件是保護法國不受其他維京人侵擾，這片土地後來稱為諾曼第。他的後代「征服者威廉」在 1066 年征服英格蘭。也有法國史料認為羅洛來自丹麥，他的出身至今仍有爭議。", "1911 年諾曼第建國一千年時，盧昂市致贈一座羅洛雕像給奧勒松，就立在市區的公園裡。從 Fjellstua 觀景台往下看的這座城市，則是 1904 年一場大火燒毀後，用新藝術風格重建的。"], "places": ["奧勒松", "Ålesund", "Fjellstua"]}, {"id": "trollstigen", "introduced": "2026-12-06", "title": "精靈之路：山妖出沒的十一道髮夾彎", "era": "北歐傳說 / 1936", "summary": "挪威傳說中的山妖（troll）一照到陽光就會變成石頭，峽灣兩旁奇形怪狀的山峰，常被說成是來不及躲起來的山妖。", "body": ["在北歐神話與民間故事裡，troll 是住在深山和洞穴裡的巨大怪物，力氣很大但行動笨拙，最怕陽光，一照到就會化成石頭。挪威人常把奇特的山峰和巨石說成是石化的山妖，精靈之路附近的山峰也有這樣的名字。", "Trollstigen 的意思是「山妖的階梯」。這條山路修了大約 8 年，1936 年由國王哈康七世主持通車，在陡峭的山壁上繞出 11 個髮夾彎，旁邊是落差很大的 Stigfossen 瀑布。", "山路冬天會封閉，通常要到 5 月底或 6 月才開放，出發前記得再確認開放日期。"], "places": ["精靈之路", "Trollstigen"]}];
+let STORIES=STORIES_FALLBACK;
+function storyMatch(st,it){const t=((it.name||'')+' '+(it.loc||'')).toLowerCase();return (st.places||[]).some(k=>k&&t.includes(String(k).toLowerCase()))}
+function storiesFor(it){return STORIES.filter(st=>storyMatch(st,it))}
+function storyLinks(st){const out=[];sortedDays().forEach((d,i)=>d.items.forEach(it=>{if(storyMatch(st,it))out.push({d,i,it})}));
+  out.sort((a,b)=>a.i-b.i||(a.it.time||'99').localeCompare(b.it.time||'99'));return out}
+function renderStories(){
+  const list=[...STORIES].sort((a,b)=>(b.introduced||'').localeCompare(a.introduced||'')||0);
+  const linked=new Set();list.forEach(st=>storyLinks(st).forEach(l=>linked.add(l.it.id)));
+  const last=list[0]?.introduced||'';
+  $('#stSum').innerHTML=[['已介紹故事',list.length+' 篇'],['關聯行程景點',linked.size+' 處'],['最近更新',last?fmtDate(last):'—']].map(a=>`<div class="stat"><div class="k">${a[0]}</div><div class="v">${a[1]}</div></div>`).join('');
+  $$('[data-stview]').forEach(b=>{const on=b.dataset.stview===(ui.stview||'story');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const L=$('#stList');
+  if(!list.length){L.innerHTML='<div class="empty">還沒有故事，之後每天會新增一篇。</div>';return}
+  if((ui.stview||'story')==='day'){
+    const days=sortedDays();const blocks=days.map((d,i)=>{const rows=[...d.items].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).map(it=>({it,sts:storiesFor(it)})).filter(r=>r.sts.length);
+      if(!rows.length)return '';return `<div class="panel"><div class="dh"><b>DAY ${i+1}</b>${esc(fmtDate(d.date))} ${esc(d.title||'')}</div>${rows.map(r=>`<div class="r">${catIco(r.it.cat)}<div><div class="nm">${esc(r.it.name)}</div>${r.sts.map(st=>`<button class="saga-badge" data-story="${esc(st.id)}">ᚱ ${esc(st.title)}</button>`).join('')}</div></div>`).join('')}</div>`}).join('');
+    const orphan=list.filter(st=>!storyLinks(st).length);
+    L.innerHTML=`<div class="byday">${blocks||'<div class="empty">目前的故事都還沒對應到行程景點。</div>'}${orphan.length?`<div class="panel"><div class="dh">尚未對應到行程的故事</div>${orphan.map(st=>`<button class="saga-badge" data-story="${esc(st.id)}">ᚱ ${esc(st.title)}</button>`).join('')}</div>`:''}</div>`;return}
+  L.innerHTML=list.map(st=>{const ls=storyLinks(st);
+    return `<article class="panel story" id="story-${esc(st.id)}"><div class="eyebrow"><span class="era">${esc(st.era||'')}</span><span>介紹於 ${esc(fmtDate(st.introduced||''))}</span></div>
+      <h3>${esc(st.title)}</h3><p class="lead">${esc(st.summary||'')}</p>
+      <details><summary><span class="more">閱讀全文 ▾</span><span class="less">收起 ▴</span></summary><div class="txt">${(st.body||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div></details>
+      <div class="links"><span class="k">相關行程景點</span>${ls.length?ls.map(l=>`<button class="stlink" data-goto-day="${l.d.id}">${catIco(l.it.cat)}<b>DAY ${l.i+1}</b>${esc(l.it.name)}</button>`).join(''):'<span class="muted cjk" style="font-size:13px">目前行程裡沒有對應的景點</span>'}</div></article>`}).join('');
+}
+function renderLatestStory(){const P=$('#latestStory');const st=[...STORIES].sort((a,b)=>(b.introduced||'').localeCompare(a.introduced||''))[0];
+  if(!st){P.hidden=true;return}P.hidden=false;const ls=storyLinks(st);
+  P.innerHTML=`<h3>最新歷史故事 <span class="en">SAGA OF THE DAY</span></h3><div class="cjk" style="font-weight:700;font-size:16px;margin-bottom:4px">${esc(st.title)}</div><p class="muted cjk" style="margin:0 0 10px;font-size:14px">${esc(st.summary||'')}</p>
+   <div class="row">${ls.slice(0,3).map(l=>`<span class="chip" style="cursor:default"><b class="num" style="color:var(--gold)">DAY ${l.i+1}</b>${esc(l.it.name)}</span>`).join('')}<button class="btn sm gold" data-story="${esc(st.id)}" style="margin-left:auto">讀這個故事</button></div>`}
+function openStory(id){ui.stview='story';saveUI();if(location.hash!=='#stories')location.hash='#stories';else renderStories();
+  setTimeout(()=>{const el=document.getElementById('story-'+id);if(!el)return;const d=el.querySelector('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},80)}
+async function loadStories(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
+  try{const r=await fetch('stories.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){STORIES=j.filter(x=>x&&x.id&&x.title);renderAll()}}catch(e){}}
+
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');
 const mq=window.matchMedia('(max-width:760px)');
@@ -1347,7 +1430,7 @@ mq.addEventListener?.('change',applyView);applyView();
 renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();
 if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false);
 const sv=$('#savedState');sv.innerHTML=storageOK?'<b>✓ 自動保存已開啟</b>':'';
-renderSync();{const tid=tripIdFromUrl()||storedTripId();if(tid)startSync(tid)}
+loadStories();renderSync();{const tid=tripIdFromUrl()||storedTripId();if(tid)startSync(tid)}
 })();
 </script>
 </body></html>
