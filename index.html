@@ -724,7 +724,7 @@ function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+
 const SEED_VERSION='2026-11-30-chictrip2';
 /* Real trip seed: 去趣 chicTrip「尋找維京人- gemini」 export (2026-11-29) + Emirates booking.
    Booking reference is intentionally NOT included: this page is public on GitHub Pages. */
-function sample(){
+function sampleRaw(){
   const t=[{id:'t1',name:'易儒',color:'#b4483a'},{id:'t2',name:'姝彤',color:'#cfa053'},{id:'t3',name:'子綺',color:'#5d9a9b'},{id:'t4',name:'沛豪',color:'#7d9a5a'}];
   const I=(time,cat,name,loc,lat,lon,note)=>({id:uid(),time,cat,name,loc,note:note||'',lat,lon});
   const day=(date,title,items)=>({id:uid(),date,title,items});
@@ -854,10 +854,33 @@ function sample(){
     wxCity:'Bergen'
   };
 }
+/* Stable ids: the same seed applied on two phones produces the same keys, so shared edits converge instead of duplicating. */
+function sid(pre,str){let h=5381;for(const c of String(str))h=((h*33)^c.codePointAt(0))>>>0;return pre+'-'+h.toString(36)}
+function sample(){const st=sampleRaw();
+  st.days.forEach(d=>{d.id='d-'+d.date;d.items.forEach(it=>it.id=sid('i',d.date+'|'+it.time+'|'+it.name))});
+  st.flights.forEach(f=>f.id=sid('f',f.no+'|'+f.dep));st.todos.forEach(t=>t.id=sid('t',t.text));st.packing.forEach(x=>x.id=sid('p',x.group+'|'+x.text));
+  return st}
+/* Merge records that describe the same thing (same date, same flight, same to-do...). Returns true if anything changed. */
+function dedupe(st){let ch=false;
+  const byDate={};const days=[];
+  [...st.days].sort((a,b)=>(b.items||[]).length-(a.items||[]).length).forEach(d=>{d.items=d.items||[];const k=d.date||d.id;const keep=byDate[k];
+    if(!keep){byDate[k]=d;days.push(d);return}
+    ch=true;const have=new Set(keep.items.map(i=>(i.time||'')+'|'+(i.name||'').trim()));
+    d.items.forEach(i=>{const key=(i.time||'')+'|'+(i.name||'').trim();if(!have.has(key)){have.add(key);keep.items.push(i)}});
+    if(!keep.title&&d.title)keep.title=d.title});
+  days.forEach(d=>{const seen=new Set();const n=d.items.length;d.items=d.items.filter(i=>{const k=(i.time||'')+'|'+(i.name||'').trim();if(seen.has(k))return false;seen.add(k);return true});if(d.items.length!==n)ch=true});
+  if(ch)st.days=days;
+  const uniq=(arr,keyf)=>{const seen=new Set();const out=arr.filter(x=>{const k=keyf(x);if(seen.has(k))return false;seen.add(k);return true});if(out.length!==arr.length)ch=true;return out};
+  st.flights=uniq(st.flights||[],f=>(f.no||'')+'|'+(f.dep||''));
+  st.todos=uniq(st.todos||[],t=>(t.text||'').trim());
+  st.packing=uniq(st.packing||[],x=>(x.group||'')+'|'+(x.text||'').trim());
+  const tmap={};st.travelers=(st.travelers||[]).filter(t=>{const k=(t.name||'').trim();if(tmap[k]&&tmap[k]!==t.id){tmap[t.id]=tmap[k];ch=true;return false}tmap[k]=t.id;return true});
+  (st.expenses||[]).forEach(e=>{const ali=id=>{for(const t of st.travelers)if(t.id===id)return id;return tmap[id]||id};e.payer=ali(e.payer);e.split=[...new Set((e.split||[]).map(ali))]});
+  return ch}
 function blank(){return {sample:false,seedVersion:SEED_VERSION,trip:{name:'我的挪威之旅',start:'',end:''},travelers:[],days:[],flights:[],expenses:[],rates:{...DEFAULT_RATES},ratesAt:null,ratesSrc:'default',settleCur:'TWD',todos:[],packing:[],wxCity:'Oslo'}}
 function normalize(s){const b=blank();s=Object.assign(b,s||{});s.trip=Object.assign(blank().trip,s.trip||{});s.rates=Object.assign({...DEFAULT_RATES},s.rates||{});return s}
 function load(){try{const r=localStorage.getItem(LS_KEY);return r?normalize(JSON.parse(r)):null}catch(e){return null}}
-let state=(()=>{const st=load();return (!st||st.sample===true)?sample():st})();
+let state=(()=>{const st=load();if(!st||st.sample===true)return sample();if(dedupe(st)){try{localStorage.setItem(LS_KEY,JSON.stringify(st))}catch(e){}}return st})();
 let ui={day:null,catOff:[],routeDay:'all',routeZoom:'fit'};
 try{Object.assign(ui,JSON.parse(localStorage.getItem(UI_KEY)||'{}'))}catch(e){}
 let storageOK=true;
@@ -1212,7 +1235,7 @@ document.addEventListener('click',ev=>{
     case 'share-leave':if(!armed(b))return;stopSync();toast('這支手機已停止共用，資料仍保留在本機');break;
     case 'seed-merge':{const n=sample();state.trip=n.trip;state.days=n.days;state.flights=n.flights;
       {const old=state.travelers.find(x=>x.name==='彤');if(old)old.name='姝彤';}
-      n.travelers.forEach(t=>{if(!state.travelers.some(x=>x.name===t.name))state.travelers.push(t)});state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已套用最新行程與航班');break}
+      n.travelers.forEach(t=>{if(!state.travelers.some(x=>x.name===t.name))state.travelers.push(t)});dedupe(state);state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已套用最新行程與航班');break}
     case 'seed-replace':if(!armed(b))return;state=sample();ui.day=null;commit();toast('已換成最新版本');break;
     case 'seed-dismiss':state.seedVersion=SEED_VERSION;commit();break;
     case 'keep-sample':state.sample=false;commit();toast('已保留範例，可以開始修改了');break;
@@ -1334,7 +1357,7 @@ function syncPush(){if(!sync.on||!sync.ref)return;
 function editing(){const a=document.activeElement;return !!(a&&a.matches&&a.matches('#tripName,#tripStart,#tripEnd,[data-rename],[data-rate]'))}
 function onRemote(snap){const v=snap.val();
   if(!v||!v.meta){/* empty trip: this browser creates it from what it has */sync.last={};syncPush();toast('已建立共用行程');return}
-  state=fromRemote(v);sync.last=flatten(state);try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
+  state=fromRemote(v);sync.last=flatten(state);if(dedupe(state)){setTimeout(syncPush,0)}try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
   if(editing()||$('#dlg').open){sync.pendingRender=true;return}renderAll()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(sync.pendingRender&&!editing()&&!$('#dlg').open){sync.pendingRender=false;renderAll()}},50));
 $('#dlg').addEventListener('close',()=>{if(sync.pendingRender){sync.pendingRender=false;renderAll()}});
