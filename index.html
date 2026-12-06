@@ -416,6 +416,27 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .byday .r .cat-ico{width:26px;height:26px;border-width:1px}.byday .r .cat-ico svg{width:14px;height:14px}
 .byday .r .nm{font-family:var(--f-cjk);font-size:14px;font-weight:700}
 .story.flash{outline:2px solid var(--gold);outline-offset:3px}
+.story{scroll-margin-top:150px}
+.story .lead,.story .txt p{font-size:16px}
+.story .eyebrow,.links .k,.stlink{font-size:14px}
+.story details summary{font-size:16px;min-height:44px;padding-block:8px}
+.stlink{min-height:44px}
+.story-intro{font-family:var(--f-cjk);font-size:16px;line-height:1.8;margin:0 0 20px;color:var(--muted)}
+.story-look{border-left:3px solid var(--fjord);padding:14px 16px;margin:20px 0;background:color-mix(in srgb,var(--fjord) 9%,var(--panel))}
+.story-look h4,.story-sources h4{font-family:var(--f-cjk);font-size:14px;margin:0 0 6px}
+.story-look p{margin:0!important}
+.story-sources{font-family:var(--f-cjk);font-size:14px;margin:18px 0}
+.story-sources ul{padding-left:20px;margin:0}
+.story-sources a{display:inline-block;padding-block:5px;text-underline-offset:4px;overflow-wrap:anywhere}
+/* Keep all eight tabs readable and reachable on phones. */
+.m body{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+.m nav.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m nav.tabs a{font-size:14px;min-height:52px}
+.m nav.tabs a .full{display:inline}
+.m nav.tabs a svg{width:20px;height:20px}
+.m .music{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+.m .toast{bottom:calc(138px + env(safe-area-inset-bottom,0px))}
+.m .story{scroll-margin-top:80px}
 
 /* ---------- View-only link ---------- */
 .ro [data-act^="add-"],.ro [data-act^="edit-"],.ro [data-act^="del-"],.ro [data-act="pack-reset"],.ro #todoForm,.ro #packForm,.ro #crewForm,.ro #sharePanel,.ro #recordsPanel,.ro #sampleBanner,.ro [data-recolor]{display:none!important}
@@ -643,6 +664,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <div class="page-head"><h2>歷史故事 <span class="en">SAGAS</span></h2>
       <div class="row"><button class="chip on" data-stview="story" aria-pressed="true">依故事</button><button class="chip" data-stview="day" aria-pressed="false">依行程</button></div>
     </div>
+    <p class="story-intro">從維京海路到峽灣城市，把故事帶進行程。展開全文可閱讀歷史脈絡、現場觀察提示與資料來源，也能切換「依行程」尋找沿途的故事。</p>
     <div class="st-sum" id="stSum"></div>
     <div class="grid" id="stList"></div>
   </section>
@@ -1427,13 +1449,15 @@ $('#musicBtn').addEventListener('click',()=>{
 });
 
 /* ======================= history stories ======================= */
-/* stories.json beside the page is updated daily; this copy is the fallback (offline / artifact view). */
-const STORIES_FALLBACK=[{"id": "bryggen-hansa", "introduced": "2026-12-06", "title": "布呂根：漢薩商人的木造碼頭", "era": "1070 – 1754", "summary": "卑爾根港邊的彩色木屋，曾是德國漢薩商人在挪威的貿易據點，掌控北方鱈魚乾的出口將近 400 年。", "body": ["卑爾根相傳由國王奧拉夫三世（Olav Kyrre）在 1070 年左右建城，很快成為挪威最重要的港口。14 世紀中葉起，來自呂貝克等城市的德國漢薩同盟商人在碼頭設立商館（Kontor），用穀物換取挪威北部運來的鱈魚乾，幾乎壟斷了這條貿易線。", "商人們住在碼頭邊狹長的木屋裡，按規定不能結婚、冬天不准生火，生活像修道院一樣嚴格。布呂根歷史上多次大火，今天看到的木屋大多是 1702 年大火後依原樣重建的。漢薩商館在 1754 年結束，布呂根在 1979 年列入聯合國世界文化遺產。", "逛的時候可以鑽進木屋之間的窄巷，看看傾斜的木梁和二樓的走廊，那就是當年商人的倉庫和住處。"], "places": ["Bryggen", "布呂根", "漢薩", "Hanseatic"]}, {"id": "stockfish", "introduced": "2026-12-06", "title": "鱈魚乾：撐起維京遠航與卑爾根財富", "era": "800 – 1500", "summary": "風乾的鱈魚輕、耐放，是維京人遠航的口糧，後來經卑爾根賣到全歐洲，讓這座城市成為中世紀挪威最大的城市。", "body": ["挪威北部的羅浮敦群島每到冬末都有大批鱈魚洄游產卵。漁民把鱈魚掛在木架上，靠寒冷的海風風乾幾個月，做成不加鹽的鱈魚乾（tørrfisk）。這種魚乾重量只剩原本的五分之一左右，可以保存好幾年，維京人遠航時就靠它當主食。", "中世紀時，鱈魚乾從北方用船運到卑爾根，再由漢薩商人賣到歐洲各地，成為天主教國家齋戒期的重要食物。卑爾根因此成為當時挪威最大、最富有的城市。", "今天在卑爾根魚市場還能看到成束的鱈魚乾，買一點嘗嘗，就是一千年前維京人在船上吃的味道。"], "places": ["魚市場", "Fish Market"]}, {"id": "fantoft", "introduced": "2026-12-06", "title": "凡托夫木板教堂：搬家、燒毀，又重生", "era": "約 1150 – 今日", "summary": "這座教堂原本蓋在松恩峽灣深處，19 世紀被拆開搬到卑爾根，1992 年遭人縱火燒毀，後來依原樣重建。", "body": ["木板教堂（stavkirke）是挪威在維京時代結束、改信基督教後發展出的建築，用直立的木柱和木板搭成，屋頂上常有像維京船首一樣的龍頭裝飾，看得出異教與基督教文化的交會。", "凡托夫教堂約在 1150 年建於松恩峽灣深處的 Fortun。1880 年代當地要蓋新教堂，商人 Fredrik Georg Gade 買下舊教堂，在 1883 年拆開運到卑爾根近郊的凡托夫重新組裝。", "1992 年 6 月，教堂被人縱火燒成灰燼，之後依照原本的樣子重建，在 1997 年重新開放。現在走過森林步道看到的，就是這座重生的教堂。"], "places": ["凡托夫", "Fantoft"]}, {"id": "rollo-alesund", "introduced": "2026-12-06", "title": "奧勒松與征服諾曼第的維京人羅洛", "era": "約 860 – 932", "summary": "依北歐傳說，諾曼第公國的建立者羅洛來自奧勒松一帶的默勒地區。奧勒松公園裡還有一座他的雕像。", "body": ["冰島的薩迦（saga）記載，維京首領「步行者羅夫」（Gange-Rolf）是默勒伯爵羅格瓦爾德的兒子。傳說他身材高大，馬匹都載不動他，只好步行，因而得名。默勒伯爵的家族據點就在奧勒松附近的島嶼。", "羅洛帶領維京人劫掠法國北部，911 年與法王簽約，獲得塞納河下游的土地，條件是保護法國不受其他維京人侵擾，這片土地後來稱為諾曼第。他的後代「征服者威廉」在 1066 年征服英格蘭。也有法國史料認為羅洛來自丹麥，他的出身至今仍有爭議。", "1911 年諾曼第建國一千年時，盧昂市致贈一座羅洛雕像給奧勒松，就立在市區的公園裡。從 Fjellstua 觀景台往下看的這座城市，則是 1904 年一場大火燒毀後，用新藝術風格重建的。"], "places": ["奧勒松", "Ålesund", "Fjellstua"]}, {"id": "trollstigen", "introduced": "2026-12-06", "title": "精靈之路：山妖出沒的十一道髮夾彎", "era": "北歐傳說 / 1936", "summary": "挪威傳說中的山妖（troll）一照到陽光就會變成石頭，峽灣兩旁奇形怪狀的山峰，常被說成是來不及躲起來的山妖。", "body": ["在北歐神話與民間故事裡，troll 是住在深山和洞穴裡的巨大怪物，力氣很大但行動笨拙，最怕陽光，一照到就會化成石頭。挪威人常把奇特的山峰和巨石說成是石化的山妖，精靈之路附近的山峰也有這樣的名字。", "Trollstigen 的意思是「山妖的階梯」。這條山路修了大約 8 年，1936 年由國王哈康七世主持通車，在陡峭的山壁上繞出 11 個髮夾彎，旁邊是落差很大的 Stigfossen 瀑布。", "山路冬天會封閉，通常要到 5 月底或 6 月才開放，出發前記得再確認開放日期。"], "places": ["精靈之路", "Trollstigen"]}];
+/* stories.json is the published collection; this copy is the fallback (offline / artifact view). */
+const STORIES_FALLBACK=[{"id":"bryggen-hansa","introduced":"2026-12-06","places":["Bryggen","布呂根","漢薩","Hanseatic"],"title":"漢薩商人的共同客廳","era":"十四至十六世紀 · 漢薩貿易","summary":"走進彩色木屋後方，看看商人與學徒工作之後的日常。","body":["布呂根（Bryggen）彩色木屋曾容納漢薩商人的辦公室、倉庫與住處。北挪威運來的魚乾在卑爾根集散，透過商人網絡換回穀物及各地商品。","繁忙交易之外，木造街區也需要嚴格的共同生活規則：為減少火災風險，烹飪、取暖與聚會集中在特定建築。Schøtstuene 的廚房、集會室與長桌，讓人看見商人與學徒工作之後的日常。今日街廓保留了舊有格局，建築面貌則主要來自 1702 年大火後的重建。"],"lookFor":"走過臨港建築、狹巷與後方空間，讀出貨物和生活的分工。參觀 Schøtstuene 時，留意長桌、爐具與廚房的位置。","sources":[{"url":"https://whc.unesco.org/en/list/59","title":"UNESCO · Bryggen"},{"url":"https://hanseatiskemuseum.museumvest.no/velkommen-til-schotstuene","title":"漢薩博物館 · Schøtstuene"}]},{"id":"stockfish","introduced":"2026-12-06","title":"鱈魚乾：撐起維京遠航與卑爾根財富","era":"800 – 1500","summary":"風乾的鱈魚輕、耐放，是維京人遠航的口糧，後來經卑爾根賣到全歐洲，讓這座城市成為中世紀挪威最大的城市。","body":["挪威北部的羅浮敦群島每到冬末都有大批鱈魚洄游產卵。漁民把鱈魚掛在木架上，靠寒冷的海風風乾幾個月，做成不加鹽的鱈魚乾（tørrfisk）。這種魚乾重量只剩原本的五分之一左右，可以保存好幾年，維京人遠航時就靠它當主食。","中世紀時，鱈魚乾從北方用船運到卑爾根，再由漢薩商人賣到歐洲各地，成為天主教國家齋戒期的重要食物。卑爾根因此成為當時挪威最大、最富有的城市。","今天在卑爾根魚市場還能看到成束的鱈魚乾，買一點嘗嘗，就是一千年前維京人在船上吃的味道。"],"places":["魚市場","Fish Market"]},{"id":"fantoft","introduced":"2026-12-06","places":["Fantoft","凡托夫"],"title":"凡托夫：一座兩度重生的教堂","era":"中世紀起源 · 1883 年移建","summary":"從松恩移往卑爾根，再從火災中重建；木教堂也會旅行。","body":["凡托夫木板教堂（Fantoft）的故事，從松恩地區的 Fortun 開始。原來的中世紀教堂在 1883 年拆卸後，木料被買下並移往卑爾根，在 Fantoft 重新組建。","1992 年的大火幾乎毀掉整座建築。重建工作於 1997 年完成，讓層疊屋頂、木柱與雕刻再次出現在森林之中。今天的教堂承載著建築傳統，也記錄人們保存文化記憶的選擇。每根木材如何被加工、接合，最後構成複雜而有秩序的空間，值得慢慢欣賞。"],"lookFor":"先看層疊屋頂的輪廓，再近看木柱、構件接合與雕刻。眼前建築是火災後的重建成果，並非完整保存至今的中世紀原物。","sources":[{"url":"https://en.visitbergen.com/things-to-do/fantoft-stave-church-p824893","title":"Visit Bergen · 凡托夫木板教堂歷史"}]},{"id":"rollo-alesund","introduced":"2026-12-06","title":"奧勒松與征服諾曼第的維京人羅洛","era":"約 860 – 932","summary":"依北歐傳說，諾曼第公國的建立者羅洛來自奧勒松一帶的默勒地區。奧勒松公園裡還有一座他的雕像。","body":["冰島的薩迦（saga）記載，維京首領「步行者羅夫」（Gange-Rolf）是默勒伯爵羅格瓦爾德的兒子。傳說他身材高大，馬匹都載不動他，只好步行，因而得名。默勒伯爵的家族據點就在奧勒松附近的島嶼。","羅洛帶領維京人劫掠法國北部，911 年與法王簽約，獲得塞納河下游的土地，條件是保護法國不受其他維京人侵擾，這片土地後來稱為諾曼第。他的後代「征服者威廉」在 1066 年征服英格蘭。也有法國史料認為羅洛來自丹麥，他的出身至今仍有爭議。","1911 年諾曼第建國一千年時，盧昂市致贈一座羅洛雕像給奧勒松，就立在市區的公園裡。從 Fjellstua 觀景台往下看的這座城市，則是 1904 年一場大火燒毀後，用新藝術風格重建的。"],"places":["奧勒松","Ålesund","Fjellstua"]},{"id":"trollstigen","introduced":"2026-12-06","title":"精靈之路：山妖出沒的十一道髮夾彎","era":"北歐傳說 / 1936","summary":"挪威傳說中的山妖（troll）一照到陽光就會變成石頭，峽灣兩旁奇形怪狀的山峰，常被說成是來不及躲起來的山妖。","body":["在北歐神話與民間故事裡，troll 是住在深山和洞穴裡的巨大怪物，力氣很大但行動笨拙，最怕陽光，一照到就會化成石頭。挪威人常把奇特的山峰和巨石說成是石化的山妖，精靈之路附近的山峰也有這樣的名字。","Trollstigen 的意思是「山妖的階梯」。這條山路修了大約 8 年，1936 年由國王哈康七世主持通車，在陡峭的山壁上繞出 11 個髮夾彎，旁邊是落差很大的 Stigfossen 瀑布。","山路冬天會封閉，通常要到 5 月底或 6 月才開放，出發前記得再確認開放日期。"],"places":["精靈之路","Trollstigen"]},{"id":"kaupang-trade","introduced":"2026-12-04","places":["Bryggen","布呂根"],"relation":"延伸閱讀對應行程","title":"一顆玻璃珠，連起維京人的世界","era":"約西元 800 年起","summary":"考龐的玻璃珠與銀幣，留下維京人跨海交易的線索。","body":["約西元 800 年，考龐（Kaupang）在今天拉爾維克附近逐漸形成貿易聚落。房屋沿海岸排列，工匠留下的鑄模、爐渣與紡錘輪，記錄了首飾、鐵器及紡織品的製作。","考古學家還找到近千顆彩色玻璃珠，其中的原料與製作失敗品，顯示許多珠子就在當地生產；來自中東與地中海的珠子，以及法蘭克、阿拉伯銀幣，也透過交易網絡抵達這座港口。這些小物件讓我們看見，維京時代的海路同時承載商品、技術與遠方消息。"],"lookFor":"考龐不在這次行程內；參觀布呂根時，可以沿木巷想像貨物從碼頭進入倉庫的路徑。漢薩商人的故事，屬於數百年後的歷史階段。","sources":[{"url":"https://old2.vestfoldmuseene.no/utforsk/kaupang/","title":"西福爾博物館 · Kaupang"},{"url":"https://whc.unesco.org/en/list/59","title":"UNESCO · Bryggen"}]},{"id":"oseberg-women","introduced":"2026-12-05","places":["Fantoft","凡托夫"],"relation":"延伸閱讀對應行程","title":"歐瑟堡船葬中的兩位女性","era":"約 820 年建船 · 834 年船葬","summary":"雕花雪橇、織品與炊具，讓一艘墓葬木船說出生活的故事。","body":["西元 834 年，一艘曾在海上航行的木船被拖上岸，成為兩位女性的墓葬。這就是 1904 年發掘的歐瑟堡船（Oseberg）：它約於 820 年前後在挪威西南部建造，長約 21.5 公尺，能揚帆也能划槳。","墓中保存雕花雪橇、馬車、織品、床具與炊具，讓維京時代的工藝和生活細節重見天日。兩位女性的姓名、彼此關係與職位仍未確定；豐富隨葬品使研究者推測，其中一位或兩位可能具有重要的政治或宗教地位。"],"lookFor":"這次可在凡托夫欣賞木雕與木構，想想木作如何表達技術與信仰。教堂呈現的是中世紀建築傳統，並非歐瑟堡船葬遺物；眼前建築則是火災後的重建成果。","sources":[{"url":"https://www.vikingtidsmuseet.no/english/viking-age/viking-ships/the-oseberg-ship.html","title":"維京時代博物館 · 歐瑟堡船"},{"url":"https://en.visitbergen.com/things-to-do/fantoft-stave-church-p824893","title":"Visit Bergen · 凡托夫木板教堂"}]},{"id":"alesund-1904","introduced":"2026-12-06","places":["奧勒松","Ålesund","Fjellstua"],"title":"奧勒松：大火後長出的新藝術城市","era":"1904 年大火 · 城市重建","summary":"尖塔、曲線與裝飾窗框的背後，是一座海港重新站起來的故事。","body":["1904 年，一場大火摧毀奧勒松（Ålesund）大片市區。重建時，城市採用磚石等材料，也融入當時流行的新藝術風格。今天沿 Brosundet 水岸散步，抬頭便能尋找尖塔、弧形窗框與裝飾立面；那些帶有童話感的線條，背後是一段災後重生的歷史。","觀察時可以挑兩三棟相鄰建築，比較窗戶排列、屋頂輪廓與牆面細節，看看相近年代的房屋如何各有表情。到 Aksla 山上的 Fjellstua 再回望市區，彩色屋頂、狹長島嶼與海港航道一起展開，城市依海而生的形狀也變得清楚。"],"lookFor":"沿水岸找出弧形窗框、尖塔與裝飾立面，再從觀景台比較街區、島嶼和海港的關係。","sources":[{"url":"https://www.fjordnorway.com/en/inspiration/alesund--the-art-nouveau-town","title":"Fjord Norway · 奧勒松新藝術城市"}]},{"id":"munch-scream","introduced":"2026-12-06","places":["孟克","MUNCH"],"title":"孟克：反覆探索的《吶喊》","era":"十九世紀末至二十世紀","summary":"相似構圖，不同媒材；每個版本都有值得停下來看的細節。","body":["《吶喊》有多個版本。孟克曾以繪畫、素描與版畫反覆探索這個主題，讓相似構圖透過不同媒材呈現。彎曲的線條、強烈的天空與遠處同行者，使畫面充滿不安，也讓觀者感受到人物與周遭世界之間的距離。","走進 MUNCH 時，可以先辨認當天展出的是什麼媒材，再觀察線條、色彩與人物輪廓如何共同影響情緒。館方為保護對光敏感的紙張、紙板與顏料，會輪替展示不同版本。名作同時也是需要細心保存的實體物件，每一張紙、每一層顏色都有自己的歷史。"],"lookFor":"先讀作品標籤的媒材，再留意曲線、天空和遠處人物。這是觀看的切入點；實際展出版本依館方當時的安排。","sources":[{"url":"https://www.munch.no/en/The-Scream/where-can-i-see-the-scream/","title":"MUNCH · 《吶喊》在哪裡展出？"}]}];
 let STORIES=STORIES_FALLBACK;
 function storyMatch(st,it){const t=((it.name||'')+' '+(it.loc||'')).toLowerCase();return (st.places||[]).some(k=>k&&t.includes(String(k).toLowerCase()))}
 function storiesFor(it){return STORIES.filter(st=>storyMatch(st,it))}
 function storyLinks(st){const out=[];sortedDays().forEach((d,i)=>d.items.forEach(it=>{if(storyMatch(st,it))out.push({d,i,it})}));
   out.sort((a,b)=>a.i-b.i||(a.it.time||'99').localeCompare(b.it.time||'99'));return out}
+function storySources(st){const sources=(st.sources||[]).filter(s=>s&&typeof s.url==='string'&&/^https:\/\//i.test(s.url));
+  return sources.length?`<div class="story-sources"><h4>故事來源（另開分頁）</h4><ul>${sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url)}</a></li>`).join('')}</ul></div>`:''}
 function renderStories(){
   const list=[...STORIES].sort((a,b)=>(b.introduced||'').localeCompare(a.introduced||'')||0);
   const linked=new Set();list.forEach(st=>storyLinks(st).forEach(l=>linked.add(l.it.id)));
@@ -1441,7 +1465,7 @@ function renderStories(){
   $('#stSum').innerHTML=[['已介紹故事',list.length+' 篇'],['關聯行程景點',linked.size+' 處'],['最近更新',last?fmtDate(last):'—']].map(a=>`<div class="stat"><div class="k">${a[0]}</div><div class="v">${a[1]}</div></div>`).join('');
   $$('[data-stview]').forEach(b=>{const on=b.dataset.stview===(ui.stview||'story');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const L=$('#stList');
-  if(!list.length){L.innerHTML='<div class="empty">還沒有故事，之後每天會新增一篇。</div>';return}
+  if(!list.length){L.innerHTML='<div class="empty">目前還沒有故事。</div>';return}
   if((ui.stview||'story')==='day'){
     const days=sortedDays();const blocks=days.map((d,i)=>{const rows=[...d.items].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).map(it=>({it,sts:storiesFor(it)})).filter(r=>r.sts.length);
       if(!rows.length)return '';return `<div class="panel"><div class="dh"><b>DAY ${i+1}</b>${esc(fmtDate(d.date))} ${esc(d.title||'')}</div>${rows.map(r=>`<div class="r">${catIco(r.it.cat)}<div><div class="nm">${esc(r.it.name)}</div>${r.sts.map(st=>`<button class="saga-badge" data-story="${esc(st.id)}">ᚱ ${esc(st.title)}</button>`).join('')}</div></div>`).join('')}</div>`}).join('');
@@ -1450,14 +1474,14 @@ function renderStories(){
   L.innerHTML=list.map(st=>{const ls=storyLinks(st);
     return `<article class="panel story" id="story-${esc(st.id)}"><div class="eyebrow"><span class="era">${esc(st.era||'')}</span><span>介紹於 ${esc(fmtDate(st.introduced||''))}</span></div>
       <h3>${esc(st.title)}</h3><p class="lead">${esc(st.summary||'')}</p>
-      <details><summary><span class="more">閱讀全文 ▾</span><span class="less">收起 ▴</span></summary><div class="txt">${(st.body||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div></details>
-      <div class="links"><span class="k">相關行程景點</span>${ls.length?ls.map(l=>`<button class="stlink" data-goto-day="${l.d.id}">${catIco(l.it.cat)}<b>DAY ${l.i+1}</b>${esc(l.it.name)}</button>`).join(''):'<span class="muted cjk" style="font-size:13px">目前行程裡沒有對應的景點</span>'}</div></article>`}).join('');
+      <details><summary><span class="more">閱讀全文</span><span class="less">收起故事</span></summary><div class="txt">${(st.body||[]).map(x=>`<p>${esc(x)}</p>`).join('')}${st.lookFor?`<aside class="story-look"><h4>到了現場，看看這個</h4><p>${esc(st.lookFor)}</p></aside>`:''}${storySources(st)}</div></details>
+      <div class="links"><span class="k">${esc(st.relation||'相關行程景點')}</span>${ls.length?ls.map(l=>`<button class="stlink" data-goto-day="${l.d.id}">${catIco(l.it.cat)}<b>DAY ${l.i+1}</b>${esc(l.it.name)}</button>`).join(''):'<span class="muted cjk" style="font-size:14px">目前行程裡沒有對應的景點</span>'}</div></article>`}).join('');
 }
 function renderLatestStory(){const P=$('#latestStory');const st=[...STORIES].sort((a,b)=>(b.introduced||'').localeCompare(a.introduced||''))[0];
   if(!st){P.hidden=true;return}P.hidden=false;const ls=storyLinks(st);
   P.innerHTML=`<h3>最新歷史故事 <span class="en">SAGA OF THE DAY</span></h3><div class="cjk" style="font-weight:700;font-size:16px;margin-bottom:4px">${esc(st.title)}</div><p class="muted cjk" style="margin:0 0 10px;font-size:14px">${esc(st.summary||'')}</p>
    <div class="row">${ls.slice(0,3).map(l=>`<span class="chip" style="cursor:default"><b class="num" style="color:var(--gold)">DAY ${l.i+1}</b>${esc(l.it.name)}</span>`).join('')}<button class="btn sm gold" data-story="${esc(st.id)}" style="margin-left:auto">讀這個故事</button></div>`}
-function openStory(id){ui.stview='story';saveUI();if(location.hash!=='#stories')location.hash='#stories';else renderStories();
+function openStory(id){ui.stview='story';saveUI();renderStories();if(location.hash!=='#stories')location.hash='#stories';
   setTimeout(()=>{const el=document.getElementById('story-'+id);if(!el)return;const d=el.querySelector('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},80)}
 async function loadStories(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
   try{const r=await fetch('stories.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){STORIES=j.filter(x=>x&&x.id&&x.title);renderAll()}}catch(e){}}
