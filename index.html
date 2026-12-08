@@ -704,7 +704,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <div class="page-head"><h2>冰與王冠：挪威千年史 <span class="en">BLOOD, ICE AND THE CROWN</span></h2>
       <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新一集在上</button></div>
     </div>
-    <p class="story-intro">原創歷史八點檔，每天一集，從北歐神話一路演到現代挪威，共 183 集，2027/6/8 出發當天播出大結局。</p>
+    <p class="story-intro">原創歷史八點檔，每天一集，從北歐神話一路演到現代挪威，共 195 集，一路演到 2027/6/20 旅程最後一天播出大結局；6/9 出發後的每一集都會呼應當天走到的地方。</p>
     <div class="arcs" id="dArcs"></div>
     <div class="ep-list" id="dList"></div>
   </section>
@@ -1541,7 +1541,7 @@ function renderDrama(){const L=$('#dList');if(!L)return;
   if(!eps.length){L.innerHTML='<div class="empty">第一集即將播出。</div>';return}
   const list=order==='asc'?eps:[...eps].reverse();
   L.innerHTML=list.map(e=>{const isLast=e===last;
-    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')} / 183</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
+    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')} / 195</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
       <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
       <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${dramaBody(e)}</div>
       ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.trip?`<aside class="story-look"><h4>和這趟旅程的連結</h4><p>${esc(e.trip)}</p></aside>`:''}${e.trivia?`<p class="note"><b>歷史冷知識：</b>${esc(e.trivia)}</p>`:''}${e.cast?`<p class="note"><b>人物關係：</b>${esc(e.cast)}</p>`:''}${e.note?`<p class="note"><b>史實對照：</b>${esc(e.note)}</p>`:''}
