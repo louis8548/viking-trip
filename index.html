@@ -430,8 +430,8 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .story-sources a{display:inline-block;padding-block:5px;text-underline-offset:4px;overflow-wrap:anywhere}
 /* Keep all eight tabs readable and reachable on phones. */
 .m body{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
-.m nav.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.m nav.tabs a{font-size:14px;min-height:52px}
+.m nav.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.m nav.tabs a{font-size:13px;min-height:52px}
 .m nav.tabs a .full{display:inline}
 .m nav.tabs a svg{width:20px;height:20px}
 .m .music{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
@@ -443,6 +443,29 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .ro .ck input[type=checkbox]{pointer-events:none}
 .ro-banner{display:none}
 .ro .ro-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 14px;border:1px solid var(--fjord);border-radius:var(--r);background:color-mix(in srgb,var(--fjord) 12%,transparent);margin-bottom:16px;font-family:var(--f-cjk);font-size:14px}
+
+/* ---------- 挪威八點檔 serial ---------- */
+.arcs{display:flex;gap:4px;margin:0 0 16px}
+.arcs span{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:3px;font-family:var(--f-cjk);font-size:13px;color:var(--muted);background:var(--panel)}
+.arcs span.on{border-color:var(--gold);color:var(--gold-ink);background:var(--gold);font-weight:700}
+.arcs span.done{color:var(--gold);border-color:var(--gold)}
+.ep{padding:18px 20px}
+.ep .eyebrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-family:var(--f-cjk)}
+.ep .eyebrow .no{font-family:var(--f-num);color:var(--gold);font-weight:700;letter-spacing:.08em}
+.ep .eyebrow .arc{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 8px}
+.ep h3{font-size:19px;margin-bottom:8px}
+.ep .recap{font-family:var(--f-cjk);font-size:14px;color:var(--muted);margin:0 0 10px;border-left:3px solid var(--line2);padding-left:10px}
+.ep .txt p{font-family:var(--f-cjk);margin:0 0 10px;font-size:15px;line-height:1.9;max-width:68ch}
+.ep .next{font-family:var(--f-cjk);font-weight:700;color:var(--gold);margin:14px 0 6px;font-size:14.5px}
+.ep .note{font-family:var(--f-cjk);font-size:13px;color:var(--muted);margin:10px 0 0}
+.ep details summary{cursor:pointer;color:var(--gold);font-family:var(--f-cjk);font-size:13.5px;font-weight:700;margin-bottom:8px;list-style:none}
+.ep details summary::-webkit-details-marker{display:none}
+.ep details[open] summary .more{display:none}
+.ep details:not([open]) summary .less{display:none}
+.ep.latest{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.ep-list{display:grid;gap:12px}
+.m .arcs span{font-size:12px}
+.m .ep{scroll-margin-top:80px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -461,6 +484,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-desk" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-drama" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4M10 8.5v5l4-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-saga" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11M10 7v4l2-1.5 2 1.5V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14v-3h5M12 8.5l2.5 2.5L12 13.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   </defs>
@@ -487,6 +511,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
       <a href="#money"><svg><use href="#i-money"/></svg>分帳</a>
       <a href="#memo"><svg><use href="#i-memo"/></svg>備忘錄</a>
       <a href="#stories"><svg><use href="#i-saga"/></svg><span><span class="full">歷史</span>故事</span></a>
+      <a href="#drama"><svg><use href="#i-drama"/></svg><span><span class="full">挪威</span>八點檔</span></a>
     </nav>
   </div>
   <div class="knot" aria-hidden="true"></div>
@@ -667,6 +692,16 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <p class="story-intro">從維京海路到峽灣城市，把故事帶進行程。展開全文可閱讀歷史脈絡、現場觀察提示與資料來源，也能切換「依行程」尋找沿途的故事。</p>
     <div class="st-sum" id="stSum"></div>
     <div class="grid" id="stList"></div>
+  </section>
+
+
+  <section class="page" id="p-drama">
+    <div class="page-head"><h2>挪威八點檔 <span class="en">NORSE DRAMA</span></h2>
+      <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新一集在上</button></div>
+    </div>
+    <p class="story-intro">每天一集，用連續劇的方式把挪威歷史從神話一路演到現代。每集結尾都有下集預告。</p>
+    <div class="arcs" id="dArcs"></div>
+    <div class="ep-list" id="dList"></div>
   </section>
 
   <!-- ================= MEMO ================= -->
@@ -957,7 +992,7 @@ function armed(btn){if(btn.classList.contains('armed'))return true;
   setTimeout(()=>{if(btn.isConnected&&btn.classList.contains('armed')){btn.classList.remove('armed');btn.innerHTML=btn.dataset.label}},3500);return false}
 
 /* ======================= router ======================= */
-const PAGES=['home','plan','route','flights','crew','money','memo','stories'];
+const PAGES=['home','plan','route','flights','crew','money','memo','stories','drama'];
 function route(){const h=(location.hash||'').slice(1);const p=PAGES.includes(h)?h:'home';
   $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   $$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1235,7 +1270,7 @@ function renderAll(){
   $('#sampleBanner').hidden=RO||state.seedVersion===SEED_VERSION;
   if(RO)$$('main input:not([type=search]):not([type=checkbox]),main textarea').forEach(el=>{if(!el.closest('#mapSearch'))el.readOnly=true});
   if(RO)$$('main input[type=checkbox],#tripStart,#tripEnd').forEach(el=>el.disabled=true);
-  renderHome();renderPlan();renderFlights();renderCrew();renderMoney();renderMemo();renderStories();renderLatestStory();
+  renderHome();renderPlan();renderFlights();renderCrew();renderMoney();renderMemo();renderStories();renderLatestStory();renderDrama();
   if($('#p-route').classList.contains('on'))renderRoute();
   saveUI();
 }
@@ -1254,6 +1289,7 @@ $('#dlgBody').addEventListener('change',ev=>{const t=ev.target;if(t.name==='loc'
 document.addEventListener('click',ev=>{
   const sb=ev.target.closest('[data-story]');if(sb){openStory(sb.dataset.story);return}
   const gd=ev.target.closest('[data-goto-day]');if(gd){ui.day=gd.dataset.gotoDay;ui.catOff=[];saveUI();renderPlan();location.hash='#plan';return}
+  const dv=ev.target.closest('[data-dorder]');if(dv){ui.dorder=dv.dataset.dorder;saveUI();renderDrama();return}
   const sv=ev.target.closest('[data-stview]');if(sv){ui.stview=sv.dataset.stview;saveUI();renderStories();return}
   const dayOpen=ev.target.closest('[data-day-open]');if(dayOpen){ui.day=dayOpen.dataset.dayOpen;saveUI();renderPlan();location.hash='#plan';return}
   const b=ev.target.closest('[data-act],[data-day],[data-cat],[data-near]');if(!b)return;
@@ -1486,6 +1522,27 @@ function openStory(id){ui.stview='story';saveUI();renderStories();if(location.ha
 async function loadStories(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
   try{const r=await fetch('stories.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){STORIES=j.filter(x=>x&&x.id&&x.title);renderAll()}}catch(e){}}
 
+
+/* ======================= 挪威八點檔 serial ======================= */
+const DRAMA_ARCS=['神話','維京時代','中世紀','聯合王國','近代','現代'];
+const DRAMA_FALLBACK=[{"id":"ep01-ginnungagap","ep":1,"introduced":"2026-12-08","arc":"神話","era":"世界誕生之前","title":"冰與火的深淵，巨人之血染紅新世界","recap":"故事從什麼都沒有的時候開始。","body":["很久很久以前，天地都還不存在，只有一道巨大的裂縫：金倫加鴻溝（Ginnungagap）。北邊是冰霧之地尼福爾海姆，南邊是烈焰之地穆斯貝爾海姆。熱風吹向寒冰，冰融化滴落，從水滴裡誕生了第一個生命：霜巨人尤彌爾（Ymir）。","同樣從融冰裡出現的還有一頭母牛歐德姆布拉，牠舔著帶鹽的冰塊，舔了三天，舔出一個男子布利。布利的孫子，就是日後的眾神之父：奧丁（Odin），還有他的兄弟維利和威。","【關鍵一幕】三兄弟看著越來越多、越來越兇暴的巨人族，做出一個無法回頭的決定：他們聯手殺了始祖尤彌爾。巨人的血像洪水一樣湧出，淹死了幾乎所有霜巨人，只有一對夫妻乘著船逃過一劫。這筆血債，巨人族永遠不會忘。","眾神把尤彌爾的身體變成了世界：肉成為大地，血成為海洋，骨頭成為山，頭骨被高高舉起成為天空。後來他們在海邊撿到兩段漂流木，把它們變成第一對人類：男人阿斯克（Ask）和女人恩布拉（Embla），讓他們住在中庭（Midgard）。"],"next":"下集預告：一棵連接九個世界的巨樹，一位用一隻眼睛換取智慧的神。奧丁到底付出了什麼代價？","note":"這段創世故事主要來自十三世紀冰島學者斯諾里・斯圖拉松寫的《散文埃達》，以及更早流傳的詩歌。這些文字是在北歐改信基督教之後才寫下的，細節在不同版本中有出入。","credit":"Claude","sources":[{"url":"https://en.wikipedia.org/wiki/Ymir","title":"Wikipedia · Ymir"},{"url":"https://en.wikipedia.org/wiki/Prose_Edda","title":"Wikipedia · Prose Edda"}]}];
+let DRAMA=DRAMA_FALLBACK;
+function renderDrama(){const L=$('#dList');if(!L)return;
+  const order=ui.dorder||'desc';$$('[data-dorder]').forEach(b=>{const on=b.dataset.dorder===order;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const eps=[...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0));const last=eps[eps.length-1];
+  const cur=last?DRAMA_ARCS.indexOf(last.arc):-1;
+  $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${esc(a)}</span>`).join('');
+  if(!eps.length){L.innerHTML='<div class="empty">第一集即將播出。</div>';return}
+  const list=order==='asc'?eps:[...eps].reverse();
+  L.innerHTML=list.map(e=>{const isLast=e===last;
+    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')}</span><span class="arc">${esc(e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
+      <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
+      <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${(e.body||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+      ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.note?`<p class="note">歷史小註：${esc(e.note)}</p>`:''}
+      ${storySources(e)}${e.credit?`<p class="note">編劇：${esc(e.credit)}</p>`:''}</details></article>`}).join('')}
+async function loadDrama(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
+  try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}}
+
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');
 const mq=window.matchMedia('(max-width:760px)');
@@ -1497,7 +1554,7 @@ mq.addEventListener?.('change',applyView);applyView();
 renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();
 if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false);
 const sv=$('#savedState');sv.innerHTML=storageOK?'<b>✓ 自動保存已開啟</b>':'';
-loadStories();
+loadStories();loadDrama();
 async function startView(id){
   try{await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js')}
   catch(e){$('#roState').textContent='無法載入（請確認網路）';return}
