@@ -699,7 +699,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <div class="page-head"><h2>挪威八點檔 <span class="en">NORSE DRAMA</span></h2>
       <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新一集在上</button></div>
     </div>
-    <p class="story-intro">每天一集，用連續劇的方式把挪威歷史從神話一路演到現代。每集結尾都有下集預告。</p>
+    <p class="story-intro">每天一集，用連續劇的方式把挪威歷史從神話一路演到現代，共 184 集，在 2027/6/9 出國當天播出大結局。每集結尾都有下集預告。</p>
     <div class="arcs" id="dArcs"></div>
     <div class="ep-list" id="dList"></div>
   </section>
@@ -1535,7 +1535,7 @@ function renderDrama(){const L=$('#dList');if(!L)return;
   if(!eps.length){L.innerHTML='<div class="empty">第一集即將播出。</div>';return}
   const list=order==='asc'?eps:[...eps].reverse();
   L.innerHTML=list.map(e=>{const isLast=e===last;
-    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')}</span><span class="arc">${esc(e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
+    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')} / 184</span><span class="arc">${esc(e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
       <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
       <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${(e.body||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
       ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.note?`<p class="note">歷史小註：${esc(e.note)}</p>`:''}
