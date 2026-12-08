@@ -21,7 +21,7 @@ https://docs.google.com/document/d/1AewCJugA33bPbmPhIkoNPhRokfrqn0dZ0urrZhF7FiE
 - Claude 依文件當集的劇情、人物與對白，**綜合文件、Podcast 與可信史料擴寫成小說體，每集約 3000 字**。劇情主線、標題、角色關係照文件，不另立主線；可補充場景、細節、心理描寫與史料細節。
 - body 每個元素是一段；分場標題用「一、標題」這種格式，網頁會顯示成小標。
 - 欄位：recap（上集回顧）、body、next（下集預告；EP183 改為完結）、note（史實對照：分清史料、傳說、合理推測、戲劇創作）、cast（人物關係）、trivia（歷史冷知識）、trip（和 2027/6 旅程的連結，相關時才寫）、images、credit「ChatGPT 原稿・Claude 擴寫（《冰與王冠：挪威千年史》第 N 集）」、sources（2–4 個可查來源）、format: "novel"。
-- 圖片：只用 Wikimedia Commons 的公有領域或自由授權畫作與照片，寫 {"file": "Commons 檔名", "caption": "說明（作者、年代）", "after": 段落索引}。網頁用 Special:FilePath 載入，檔名錯了圖會自動隱藏，所以只填有把握的檔名，每集 1–3 張。
+- 圖片：只用 Wikimedia Commons 的公有領域或自由授權畫作與照片，寫 {"file": "Commons 檔名", "caption": "說明（作者、年代）", "after": 段落索引}。網頁用 Special:FilePath 載入，檔名錯了圖會自動隱藏，所以每個檔名都要先用 WebSearch（allowed_domains: commons.wikimedia.org）查到該 File: 頁面，照頁面上的檔名填寫，不可憑記憶猜。每集 1–3 張。
 - 文件若只有摘要、沒有全文，note 裡照實說明是依摘要擴寫。文件裡還沒有的集數先不放，不自己補寫。
 
 ## 參考材料（Yi Ru 提供）

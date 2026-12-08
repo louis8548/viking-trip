@@ -77,14 +77,19 @@
     "trip": "你們在 6 月看到的峽灣，是冰河時期冰川一刀刀刨出的深谷，海水灌進來才成了峽灣。北歐人講「冰塑造了世界」，在挪威是字面上的真實。站在 Stegastein 或 Dalsnibba 往下看時，可以想想這個從冰裡誕生的世界。",
     "images": [
       {
-        "file": "Ymir and Audhumla.jpg",
+        "file": "Audhumla by Abildgaard.jpg",
         "caption": "尤彌爾吸吮母牛歐德姆布拉的奶，母牛正在舔冰（Nicolai Abildgaard 繪，約 1790 年）",
         "after": 16
       },
       {
-        "file": "The killing of Ymir by Lorenz Frølich.jpg",
-        "caption": "三兄弟殺死尤彌爾（Lorenz Frølich 繪，19 世紀）",
+        "file": "Ymir gets killed by Froelich.jpg",
+        "caption": "奧丁三兄弟殺死尤彌爾（Lorenz Frølich 繪，19 世紀）",
         "after": 36
+      },
+      {
+        "file": "Odin and his brothers create the world.jpg",
+        "caption": "奧丁與兄弟用尤彌爾的身體創造世界（Lorenz Frølich 繪，19 世紀）",
+        "after": 48
       }
     ],
     "credit": "ChatGPT 原稿・Claude 擴寫（《冰與王冠：挪威千年史》第 1 集）",
