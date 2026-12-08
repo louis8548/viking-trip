@@ -696,10 +696,10 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 
 
   <section class="page" id="p-drama">
-    <div class="page-head"><h2>挪威八點檔 <span class="en">NORSE DRAMA</span></h2>
+    <div class="page-head"><h2>冰與王冠：挪威千年史 <span class="en">BLOOD, ICE AND THE CROWN</span></h2>
       <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新一集在上</button></div>
     </div>
-    <p class="story-intro">每天一集，用連續劇的方式把挪威歷史從神話一路演到現代，共 184 集，在 2027/6/9 出國當天播出大結局。每集結尾都有下集預告。</p>
+    <p class="story-intro">原創歷史八點檔，每天一集，從北歐神話一路演到現代挪威，共 183 集，2027/6/8 出發當天播出大結局。</p>
     <div class="arcs" id="dArcs"></div>
     <div class="ep-list" id="dList"></div>
   </section>
@@ -1524,21 +1524,22 @@ async function loadStories(){if(location.protocol==='file:'||/claude|claudeuserc
 
 
 /* ======================= 挪威八點檔 serial ======================= */
-const DRAMA_ARCS=['神話','維京時代','中世紀','聯合王國','近代','現代'];
-const DRAMA_FALLBACK=[{"id":"ep01-ginnungagap","ep":1,"introduced":"2026-12-08","arc":"神話","era":"世界誕生之前","title":"冰與火的深淵，巨人之血染紅新世界","recap":"故事從什麼都沒有的時候開始。","body":["很久很久以前，天地都還不存在，只有一道巨大的裂縫：金倫加鴻溝（Ginnungagap）。北邊是冰霧之地尼福爾海姆，南邊是烈焰之地穆斯貝爾海姆。熱風吹向寒冰，冰融化滴落，從水滴裡誕生了第一個生命：霜巨人尤彌爾（Ymir）。","同樣從融冰裡出現的還有一頭母牛歐德姆布拉，牠舔著帶鹽的冰塊，舔了三天，舔出一個男子布利。布利的孫子，就是日後的眾神之父：奧丁（Odin），還有他的兄弟維利和威。","【關鍵一幕】三兄弟看著越來越多、越來越兇暴的巨人族，做出一個無法回頭的決定：他們聯手殺了始祖尤彌爾。巨人的血像洪水一樣湧出，淹死了幾乎所有霜巨人，只有一對夫妻乘著船逃過一劫。這筆血債，巨人族永遠不會忘。","眾神把尤彌爾的身體變成了世界：肉成為大地，血成為海洋，骨頭成為山，頭骨被高高舉起成為天空。後來他們在海邊撿到兩段漂流木，把它們變成第一對人類：男人阿斯克（Ask）和女人恩布拉（Embla），讓他們住在中庭（Midgard）。"],"next":"下集預告：一棵連接九個世界的巨樹，一位用一隻眼睛換取智慧的神。奧丁到底付出了什麼代價？","note":"這段創世故事主要來自十三世紀冰島學者斯諾里・斯圖拉松寫的《散文埃達》，以及更早流傳的詩歌。這些文字是在北歐改信基督教之後才寫下的，細節在不同版本中有出入。","credit":"Claude","sources":[{"url":"https://en.wikipedia.org/wiki/Ymir","title":"Wikipedia · Ymir"},{"url":"https://en.wikipedia.org/wiki/Prose_Edda","title":"Wikipedia · Prose Edda"}]}];
+const DRAMA_ARCS=['神話','維京時代','中世紀','聯合王國','憲政','現代'];
+const DRAMA_ARC_LABEL={'神話':'第一季 神話','維京時代':'第二季 維京','中世紀':'第三季 中世紀','聯合王國':'第四季 聯盟','憲政':'第五季 憲政','現代':'第六季 現代','近代':'第六季 現代'};
+const DRAMA_FALLBACK=[{"id":"ep01-origin","ep":1,"introduced":"2026-12-08","arc":"神話","era":"創世之前 · 金倫加鴻溝","title":"諸神的開端：以血創世","recap":"故事從什麼都沒有的時候開始。","body":["【第一幕】很久很久以前，天地都還不存在，只有一道巨大的裂縫：金倫加鴻溝（Ginnungagap）。北邊是冰霧之地，南邊是烈焰之地。冰與火在裂縫中相遇，融冰滴落，誕生了第一個生命：霜巨人尤彌爾（Ymir）。","【第二幕】同樣從融冰裡出現的神牛歐德姆布拉（Auðhumla），舔著帶鹽的冰塊，舔出了布里（Búri）。布里的兒子博爾（Borr）娶了巨人之女貝斯特拉（Bestla），生下三個兒子：奧丁（Odin）、威利（Vili）與維（Vé）。這三兄弟的血管裡，流著一半巨人的血。","【第三幕】巨人越來越多，也越來越兇暴。奧丁看著這個混亂的世界，對兄弟們說：「只要尤彌爾還活著，這個世界就沒有我們想要的秩序。」威利遲疑了，他問：那母親呢？她也是巨人的血脈。奧丁只回了一句：「所以，我們更不能退縮。」三兄弟聯手殺了尤彌爾，巨人的血像洪水般湧出，淹死了幾乎所有霜巨人。但有倖存者逃過一劫，這筆血債，從此埋下。","【第四幕】三兄弟用尤彌爾的身體造出世界：血肉成為大地與海洋，骨骼成為山脈，頭骨被高高舉起成為天空。新世界誕生了，但逃走的巨人一族不會忘記，諸神與巨人的世代恩怨，就從這一刀開始。"],"next":"下集預告：新世界有了大地與天空，諸神開始為它立下秩序。但在世界的邊緣，倖存的巨人正看著這一切……","note":"這一集依《冰與王冠》連載第 1 集的劇情摘要整理，目前還沒有逐字全文，對白只收錄已取得的兩句。尤彌爾、神牛、博爾與貝斯特拉等角色出自十三世紀冰島學者斯諾里・斯圖拉松的《散文埃達》與更早的詩歌；對白和戲劇動機是創作，不是史料。","cast":"布里 → 博爾；博爾 ＋ 貝斯特拉（巨人）→ 奧丁、威利、維","credit":"ChatGPT 原稿・Claude 統整（《冰與王冠：挪威千年史》第 1 集）","sources":[{"url":"https://en.wikipedia.org/wiki/Ymir","title":"Wikipedia · Ymir"},{"url":"https://en.wikipedia.org/wiki/Prose_Edda","title":"Wikipedia · Prose Edda"}]}];
 let DRAMA=DRAMA_FALLBACK;
 function renderDrama(){const L=$('#dList');if(!L)return;
   const order=ui.dorder||'desc';$$('[data-dorder]').forEach(b=>{const on=b.dataset.dorder===order;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const eps=[...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0));const last=eps[eps.length-1];
-  const cur=last?DRAMA_ARCS.indexOf(last.arc):-1;
-  $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${esc(a)}</span>`).join('');
+  const cur=last?DRAMA_ARCS.indexOf(last.arc==='近代'?'現代':last.arc):-1;
+  $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${esc(DRAMA_ARC_LABEL[a]||a)}</span>`).join('');
   if(!eps.length){L.innerHTML='<div class="empty">第一集即將播出。</div>';return}
   const list=order==='asc'?eps:[...eps].reverse();
   L.innerHTML=list.map(e=>{const isLast=e===last;
-    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')} / 184</span><span class="arc">${esc(e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
+    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')} / 183</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
       <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
       <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${(e.body||[]).map(x=>`<p>${esc(x)}</p>`).join('')}</div>
-      ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.note?`<p class="note">歷史小註：${esc(e.note)}</p>`:''}
+      ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.cast?`<p class="note">人物關係：${esc(e.cast)}</p>`:''}${e.note?`<p class="note">史實對照：${esc(e.note)}</p>`:''}
       ${storySources(e)}${e.credit?`<p class="note">編劇：${esc(e.credit)}</p>`:''}</details></article>`}).join('')}
 async function loadDrama(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
   try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}}
