@@ -1629,7 +1629,7 @@ function renderStories(){
   L.innerHTML=list.map(st=>{const ls=storyLinks(st);
     return `<article class="panel story" id="story-${esc(st.id)}"><div class="eyebrow"><span class="era">${esc(st.era||'')}</span><span>介紹於 ${esc(fmtDate(st.introduced||''))}</span></div>
       <h3>${esc(st.title)}</h3><p class="lead">${esc(st.summary||'')}</p>
-      <details><summary><span class="more">閱讀全文</span><span class="less">收起故事</span></summary><div class="txt">${(st.body||[]).map(x=>`<p>${esc(x)}</p>`).join('')}${st.lookFor?`<aside class="story-look"><h4>到了現場，看看這個</h4><p>${esc(st.lookFor)}</p></aside>`:''}${storySources(st)}</div></details>
+      <details><summary><span class="more">閱讀全文</span><span class="less">收起故事</span></summary><div class="txt">${dramaBody(st)}${st.lookFor?`<aside class="story-look"><h4>到了現場，看看這個</h4><p>${esc(st.lookFor)}</p></aside>`:''}${storySources(st)}</div></details>
       <div class="links"><span class="k">${esc(st.relation||'相關行程景點')}</span>${ls.length?ls.map(l=>`<button class="stlink" data-goto-day="${l.d.id}">${catIco(l.it.cat)}<b>DAY ${l.i+1}</b>${esc(l.it.name)}</button>`).join(''):'<span class="muted cjk" style="font-size:14px">目前行程裡沒有對應的景點</span>'}</div></article>`}).join('');
 }
 function renderLatestStory(){const P=$('#latestStory');const st=[...STORIES].sort((a,b)=>(b.introduced||'').localeCompare(a.introduced||''))[0];

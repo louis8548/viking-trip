@@ -90,5 +90,57 @@
     "url": "https://www.historyhit.com/locations/monreale-cathedral/"
    }
   ]
+ },
+ {
+  "id": "agrigento-chthonic",
+  "introduced": "2026-12-09",
+  "places": [
+   "Valle dei Templi",
+   "Kolymbethra",
+   "Kolymbetra"
+  ],
+  "title": "穀神母女的聖域：神殿之谷的地府眾神與泉池",
+  "era": "約前 6–5 世紀 · 希臘城邦阿克拉加斯",
+  "summary": "《石榴與王冠》第一季拜的穀神母女，在阿格里真托有一整片自己的聖域，就在我們 6/23 早上走過的神殿之谷西端。",
+  "relation": "我們在這裡",
+  "body": [
+   "神殿之谷最熱鬧的是東邊山脊上的協和神廟，可是沿著步道往西走到底，會遇到一片看起來亂糟糟的石頭地：好幾座圓形和方形的祭壇、兩座多立克式小神廟的地基，散在古城第五號城門北側的一大片石板廣場上。這裡被稱為「地府眾神聖域」（Santuario delle Divinità Ctonie），供奉的是得墨忒耳和她的女兒珀耳塞福涅，大約在西元前 500 年前後就已是阿克拉加斯人的祭祀地。",
+   "「地府」（chthonic）指的是住在地底下的神。珀耳塞福涅一年中有幾個月要回冥界當冥后，母親得墨忒耳傷心時大地就不長麥子，所以這對母女同時管著收成與死亡。希臘人拜地府神常用低矮的圓形祭壇，甚至直接往地上的坑裡倒祭品，讓供品「往下」送到地底；這和拜奧林帕斯天神時把煙往天上燒的方形高祭壇不一樣。這片聖域兩種祭壇都有，正好看得出兩種拜法並存。",
+   "為什麼西西里人特別拜這對母女？古代作家狄奧多羅斯本身就是西西里人，他記下島上的說法：珀耳塞福涅是在內陸的恩納被冥王劫走的，整座西西里是宙斯送給她的結婚禮物。這也是《石榴與王冠》第一季把故事放在恩納麥田的原因。阿格里真托考古博物館裡，滿滿幾個展櫃的得墨忒耳小陶像，很多就是從這類聖域出土的獻祭品。",
+   "聖域旁最上鏡的，是四根立著、頂上還架著一段簷部的狄奧斯庫洛伊神廟（俗稱雙子神廟），供奉宙斯的雙胞胎兒子卡斯托耳與波呂丟刻斯，約建於西元前五世紀中葉。這四根柱子幾乎成了阿格里真托的城市標誌，但它其實是十九世紀初用散落的石塊拼回去的，零件不一定出自同一座神廟，考古學家常說它是一個「美麗的誤會」。",
+   "從聖域邊緣往下看，谷底有一片綠油油的果園，就是我們 6/23 接著去的科林貝特拉花園。Kolymbethra 在希臘文裡是「水池」的意思：約西元前 500 年前後，阿克拉加斯的僭主塞隆請建築師費亞克斯設計引水系統，地下水道把水送進這個大水池。狄奧多羅斯記載池子周長七個斯塔德、深二十肘，裡面養魚，還有天鵝。後來池子淤積成了沃土，阿拉伯人統治時期在這裡種起柑橘，十九世紀成為壯遊旅人必訪的花園。荒廢多年之後，義大利國家信託（FAI）從 1999 年開始修復，現在約五公頃大。",
+   "所以那天早上我們從協和神廟一路走到花園，其實是從祭天神的山脊，走到祭地府母女的聖域，再走進古人引來的水裡。對一個要靠麥子活命的城邦來說，水、穀物和地底下的女神，本來就是同一件事。"
+  ],
+  "images": [
+   {
+    "file": "Valle-dei-templi-chthon-gottheiten-b.JPG",
+    "caption": "神殿之谷的地府眾神聖域：圓形與方形祭壇的遺址",
+    "after": 1
+   },
+   {
+    "file": "Giardino della Kolymbetra Agrigento.JPG",
+    "caption": "科林貝特拉花園，古代的大水池，如今是柑橘與橄欖果園",
+    "after": 4
+   }
+  ],
+  "lookFor": "在聖域找一座圓形的低祭壇，再找一座方形的，比較兩者的高度；然後走到雙子神廟的四根柱子下，看看柱身石塊的顏色和接縫是否一致，想想哪些是十九世紀拼回去的。",
+  "sources": [
+   {
+    "title": "Shrine of the Chthonic Deities（Google Arts & Culture／Parco Valle dei Templi）",
+    "url": "https://artsandculture.google.com/asset/shrine-of-the-chtonic-deities/QgETFB5lUUQTcQ?hl=en"
+   },
+   {
+    "title": "Valle dei Templi（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Valle_dei_Templi"
+   },
+   {
+    "title": "The Kolymbetra Garden in the Valley of the Temples（Parco Valle dei Templi）",
+    "url": "https://www.lavalledeitempli.it/en/?p=9493"
+   },
+   {
+    "title": "Diodorus Siculus, Library of History 5.2–5.4（Theoi）",
+    "url": "https://www.theoi.com/Text/DiodorusSiculus5A.html"
+   }
+  ]
  }
 ]

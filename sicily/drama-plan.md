@@ -8,7 +8,7 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 - 連載由 ChatGPT 每晚約 20:00（台灣時間）寫一集，追加到文件的「正式原文、摘要與擴寫存檔」。
 - Yi Ru 2026-12-09 指示：「請你綜合參考並補充詳細劇情，適時補充圖片」。所以 Claude 的工作是綜合文件大綱、交接索引、ChatGPT 原文與可靠史料，主動補充詳細劇情（場景、對白、心理、政治權謀與感情線的細節、史料背景），寫成網站版放進 `sicily/drama.json`，每集 1–3 張圖。主線、人物關係、季度與伏筆仍依文件，不另立主線。
 - 當天的集數：文件有正式原文就以它為底擴寫；只有摘要就依摘要擴寫；到 21:47 文件還沒有當天這集，Claude 依文件的大綱、交接索引與前集預告自己寫好當天這集，note 標明「依大綱創作，原文待補」，並在 drama.json 加 `"pending_original": true`。之後文件出現該集原文時，下一次執行要把網站版改寫成與原文一致（保留補充的細節），移除 pending_original，並在下方修正紀錄記一筆。
-- 網站資料：`sicily/drama.json`（八點檔）、`sicily/stories.json`（歷史故事）。網站：https://louis8548.github.io/viking-trip/sicily/
+- 網站資料：`sicily/drama.json`（八點檔）、`sicily/stories.json`（歷史故事，可有 images）。網站：https://louis8548.github.io/viking-trip/sicily/
 
 ## 檔期與八季（與文件一致）
 2026/12/09–2027/06/28，全劇 202 集，總集號 EP001–EP202，同時保留季內集號 SxxExx（存在 drama.json 的 `code` 欄位，例如 "S01E01"）。
@@ -34,6 +34,14 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 - 欄位：id、ep（總集號數字）、code（SxxExx）、introduced（刊登日）、arc、tier、era、title、recap、body（每元素一段；分場標題用「一、標題」）、next、trip（和 2026/6 旅程有關時才寫）、trivia、cast、note（分清史料、傳說、合理推測、戲劇創作，並註明「依文件正式原文擴寫」或「依摘要擴寫」）、images、credit「ChatGPT 原稿・Claude 擴寫（《石榴與王冠》EPxxx／SxxExx）」、sources（2–4 個 https 來源）、format: "novel"。
 - 圖片：只用 Wikimedia Commons 檔案，`{"file":"Commons 檔名","caption":"說明","after":段落索引}`，檔名必須先用 WebSearch（allowed_domains: commons.wikimedia.org）查到 File: 頁面再照抄。每集 1–3 張。
 
+## Claude 擴寫版分冊（2026-12-09 Yi Ru 指示）
+- 每季一份 Google 文件「石榴與王冠｜第N季｜EPxxx–yyy｜Claude 擴寫版」，網站版刊出後把當集全文（含配圖說明與 Commons 連結、下集預告、史實對照、人物關係、冷知識、參考來源、劇情檢查）追加進去。擴寫版不取代正式原文。
+- 第一季：https://docs.google.com/document/d/1qZzlcx-YW01g_0SG4IK5VyAqKzvZuGXhebprgy-MoT8 （EP001–022）。下一季開播時再建新分冊。
+- 寫完分冊後，更新正本文件：交接索引的「網站同步」行（集號、字數、配圖、分冊連結）、「已刊勘誤｜」那行、每日劇情審查紀錄追加一筆「日期 EPxxx 刊後核對（Claude）｜已核對｜已修正｜待查｜下集承接」。只改這三處，不改 ChatGPT 的正式原文。
+
+## 每日歷史故事（2026-12-09 Yi Ru 指示）
+- 每天一篇 stories.json 故事（introduced 填當天），優先選和當集主題或地點相關、而且在行程（index.html 的 sampleRaw）裡的景點；當集地點不在行程時，找主題相關的行程景點。每篇有 2–4 個 https 來源、1–2 張 Commons 圖片（images 欄位格式同 drama.json）。
+
 ## 每日檢查
 - 擴寫前讀文件的「最新連載狀態與交接索引」「未解伏筆」「每日交接與勘誤」，以及 drama.json 前三集。
 - 核對時序、親屬與婚約、人物所知、信物與種麥罐去向、史實。擴寫與正式原文有歧異時，在 note 註記。
@@ -42,3 +50,4 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 
 ## 劇情修正紀錄
 - 2026-12-09｜EP001／S01E01｜依文件正式原文擴寫刊出，無 pending_original。對照開播前核對與交接索引：時序（前晚移袋→翌晨黛拉查桶→當夜蕾雅最後對話→婚席至守窯）、人物所知、種麥罐（三罐六袋，當夜各戶封口留在院中）與信物（木楔歸歐勒、舊鞋與六枚斷陶復置石板旁）均一致，未發現矛盾。文件本身未見錯誤。
+- 2026-12-09｜EP001｜補寫第一季 Claude 擴寫版分冊並更新正本交接索引、勘誤列與審查紀錄；新增歷史故事〈穀神母女的聖域〉（神殿之谷，6/23）。
