@@ -41,4 +41,4 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 - 歷史故事：當集提到的地點若是行程景點，在 stories.json 新增或更新一篇有來源的故事。
 
 ## 劇情修正紀錄
-（尚無）
+- 2026-12-09｜EP001／S01E01｜依文件正式原文擴寫刊出，無 pending_original。對照開播前核對與交接索引：時序（前晚移袋→翌晨黛拉查桶→當夜蕾雅最後對話→婚席至守窯）、人物所知、種麥罐（三罐六袋，當夜各戶封口留在院中）與信物（木楔歸歐勒、舊鞋與六枚斷陶復置石板旁）均一致，未發現矛盾。文件本身未見錯誤。
