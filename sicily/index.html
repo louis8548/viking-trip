@@ -476,7 +476,8 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 
 /* ---------- 西西里八點檔 serial ---------- */
 .arcs{display:flex;gap:4px;margin:0 0 16px}
-.arcs span{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:3px;font-family:var(--f-cjk);font-size:13px;color:var(--muted);background:var(--panel)}
+.arcs{flex-wrap:wrap}
+.arcs span{flex:1 1 110px;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:3px;font-family:var(--f-cjk);font-size:13px;color:var(--muted);background:var(--panel)}
 .arcs span.on{border-color:var(--gold);color:var(--gold-ink);background:var(--gold);font-weight:700}
 .arcs span.done{color:var(--gold);border-color:var(--gold)}
 .ep{padding:18px 20px;width:100%;max-width:780px;margin:0 auto}
@@ -744,10 +745,10 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 
 
   <section class="page" id="p-drama">
-    <div class="page-head"><h2>西西里八點檔 <span class="en">IL TRONO DI SICILIA</span></h2>
+    <div class="page-head"><h2>石榴與王冠 <span class="en">IL MELOGRANO E LA CORONA</span></h2>
       <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新一集在上</button></div>
     </div>
-    <p class="story-intro">原創歷史八點檔，每天一集，從希臘神話與殖民城邦一路演到現代西西里，2026/12/9 首播，2027/6/28 大結局，共 202 集。劇中的城市與人物，很多都是我們去年夏天走過的地方。</p>
+    <p class="story-intro">原創西西里歷史八點檔《石榴與王冠》，每天晚上一集，從恩納的神話麥田一路演到當代西西里，每一季由新的一代人接棒。2026/12/9 首播，2027/6/28 大結局，共八季 202 集。劇中很多地方，都是我們去年夏天走過的。</p>
     <div class="arcs" id="dArcs"></div>
     <div class="ep-list" id="dList"></div>
   </section>
@@ -1643,8 +1644,9 @@ async function loadStories(){if(location.protocol==='file:'||/claude|claudeuserc
 
 /* ======================= 西西里八點檔 serial ======================= */
 const DRAMA_TOTAL=202;
-const DRAMA_ARCS=['神話與殖民','羅馬與拜占庭','阿拉伯','諾曼王朝','帝國與西班牙','統一與現代'];
-const DRAMA_ARC_LABEL={'神話與殖民':'第一季 希臘','羅馬與拜占庭':'第二季 羅馬','阿拉伯':'第三季 阿拉伯','諾曼王朝':'第四季 諾曼','帝國與西班牙':'第五季 帝國','統一與現代':'第六季 現代'};
+const DRAMA_ARCS=['神話','城邦','迦太基與羅馬','拜占庭與伊斯蘭','諾曼與霍亨斯陶芬','晚禱與亞拉岡','統一與移民','當代'];
+const DRAMA_ARC_LABEL={'神話':'第一季 神話','城邦':'第二季 城邦','迦太基與羅馬':'第三季 戰爭','拜占庭與伊斯蘭':'第四季 港口','諾曼與霍亨斯陶芬':'第五季 王宮','晚禱與亞拉岡':'第六季 晚禱','統一與移民':'第七季 家書','當代':'第八季 當代'};
+const DRAMA_TAG=e=>e.ep===0?'序章':`EP${String(e.ep||'').padStart(3,'0')}${e.code?' · '+e.code:''} / ${DRAMA_TOTAL}`;
 const DRAMA_FALLBACK=[];
 let DRAMA=DRAMA_FALLBACK;
 function renderDrama(){const L=$('#dList');if(!L)return;
@@ -1652,10 +1654,10 @@ function renderDrama(){const L=$('#dList');if(!L)return;
   const eps=[...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0));const last=eps[eps.length-1];
   const cur=last?DRAMA_ARCS.indexOf(last.arc):-1;
   $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${esc(DRAMA_ARC_LABEL[a]||a)}</span>`).join('');
-  if(!eps.length){L.innerHTML='<div class="empty">第一集即將播出。</div>';return}
+  if(!eps.length){L.innerHTML='<div class="empty">第一集今晚播出。</div>';return}
   const list=order==='asc'?eps:[...eps].reverse();
   L.innerHTML=list.map(e=>{const isLast=e===last;
-    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')} / ${DRAMA_TOTAL}</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
+    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">${esc(DRAMA_TAG(e))}</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
       <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
       <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${dramaBody(e)}</div>
       ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.trip?`<aside class="story-look"><h4>和這趟旅程的連結</h4><p>${esc(e.trip)}</p></aside>`:''}${e.trivia?`<p class="note"><b>歷史冷知識：</b>${esc(e.trivia)}</p>`:''}${e.cast?`<p class="note"><b>人物關係：</b>${esc(e.cast)}</p>`:''}${e.note?`<p class="note"><b>史實對照：</b>${esc(e.note)}</p>`:''}
