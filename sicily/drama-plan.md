@@ -5,8 +5,9 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 （Google Drive fileId：1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg）
 
 - 2026-12-09 Yi Ru 決定：以這份文件為正本（八季架構）。劇情、人物、季度、集數、標題、伏筆，一律以文件的最新版本為準。
-- 連載由 ChatGPT 每晚約 20:00（台灣時間）寫一集，追加到文件的「正式原文、摘要與擴寫存檔」。Claude 不另立主線、不自己補寫文件裡還沒有的集數，只負責把文件裡的集數擴寫成網站版、放進 `sicily/drama.json`，並做劇情檢查。
-- 文件若只有摘要、沒有正式原文，note 裡照實說明是依摘要擴寫；兩者都沒有就先不放。
+- 連載由 ChatGPT 每晚約 20:00（台灣時間）寫一集，追加到文件的「正式原文、摘要與擴寫存檔」。
+- Yi Ru 2026-12-09 指示：「請你綜合參考並補充詳細劇情，適時補充圖片」。所以 Claude 的工作是綜合文件大綱、交接索引、ChatGPT 原文與可靠史料，主動補充詳細劇情（場景、對白、心理、政治權謀與感情線的細節、史料背景），寫成網站版放進 `sicily/drama.json`，每集 1–3 張圖。主線、人物關係、季度與伏筆仍依文件，不另立主線。
+- 當天的集數：文件有正式原文就以它為底擴寫；只有摘要就依摘要擴寫；到 21:47 文件還沒有當天這集，Claude 依文件的大綱、交接索引與前集預告自己寫好當天這集，note 標明「依大綱創作，原文待補」，並在 drama.json 加 `"pending_original": true`。之後文件出現該集原文時，下一次執行要把網站版改寫成與原文一致（保留補充的細節），移除 pending_original，並在下方修正紀錄記一筆。
 - 網站資料：`sicily/drama.json`（八點檔）、`sicily/stories.json`（歷史故事）。網站：https://louis8548.github.io/viking-trip/sicily/
 
 ## 檔期與八季（與文件一致）
