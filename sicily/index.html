@@ -1529,6 +1529,7 @@ let ALBUM_URL='',PHOTOS={},photoRef=null,upDay=null,lbId=null,lbList=[];const FU
 function watchPhotos(ref){photoRef=ref;ref.child('album').on('value',sn=>{const u=sn.val();ALBUM_URL=typeof u==='string'&&/^https:\/\/photos\.(google|app\.goo)\.[a-z.]+\//.test(u)?u:'';renderAlbum()},()=>{});
   ref.child('pt').on('value',sn=>{PHOTOS=sn.val()||{};renderPlan();renderAlbum();renderHome()},()=>{})}
 /* Photos imported from the shared Google Photos album keep only the image address (g); sizes come from Google's URL suffixes. */
+const gPage=pid=>ALBUM_URL?ALBUM_URL.replace(/\?/,'/photo/'+encodeURIComponent(pid)+'?'):'#';
 const gOk=g=>typeof g==='string'&&/^https:\/\/lh3\.googleusercontent\.com\//.test(g);
 const phSrc=(p,full)=>gOk(p.g)?p.g+(full?'=w2000-h2000':'=w400-h400-c'):(p.t||'');
 function photosOf(date){return Object.entries(PHOTOS).filter(([k,p])=>p&&p.day===date).map(([k,p])=>Object.assign({id:k},p)).sort((a,b)=>(a.at||0)-(b.at||0))}
@@ -1574,7 +1575,7 @@ async function openPhoto(pid){const p=PHOTOS[pid];if(!p)return;lbId=pid;lbList=p
   const lb=$('#lb');if(!lb.open){if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','')}
   const i=sortedDays().findIndex(d=>d.date===p.day);
   $('#lbMeta').textContent=`DAY ${i+1} · ${fmtDate(p.day)}${p.by&&travelerById(p.by)?' · '+tName(p.by)+' 拍攝':''}${RO&&p.cap?' · '+p.cap:''}`;$('#lbCap').value=p.cap||'';$('#lbCap').hidden=RO;
-  if(gOk(p.g)){$('#lbImg').innerHTML=p.v?`<video src="${esc(p.g+'=dv')}" poster="${esc(p.g+'=w1600')}" controls autoplay playsinline style="max-width:100%;max-height:calc(100vh - 210px)"></video>`:`<img src="${esc(phSrc(p,true))}" alt="${esc(p.cap||'')}" referrerpolicy="no-referrer">`;return}
+  if(gOk(p.g)){$('#lbImg').innerHTML=p.v?`<a href="${esc(gPage(pid))}" target="_blank" rel="noopener" style="position:relative;display:block"><img src="${esc(phSrc(p,true))}" alt="影片" referrerpolicy="no-referrer"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-cjk);font-size:18px;font-weight:700;text-shadow:0 2px 8px #000">▶ 到 Google 相簿播放影片</span></a>`:`<img src="${esc(phSrc(p,true))}" alt="${esc(p.cap||'')}" referrerpolicy="no-referrer">`;return}
   $('#lbImg').innerHTML=`<img src="${esc(p.t)}" alt="${esc(p.cap||'')}">`;
   try{const d=FULL[pid]||(FULL[pid]=(await photoRef.child('pf/'+pid).once('value')).val());if(d&&lbId===pid)$('#lbImg').innerHTML=`<img src="${esc(d)}" alt="${esc(p.cap||'')}">`}catch(e){}}
 function stepPhoto(k){if(!lbList.length)return;const i=lbList.indexOf(lbId);openPhoto(lbList[(i+k+lbList.length)%lbList.length])}
