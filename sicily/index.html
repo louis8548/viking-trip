@@ -451,6 +451,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .m .ph-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .ph{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:4px;overflow:hidden;padding:0;background:var(--panel2);cursor:zoom-in}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .vid{position:absolute;right:5px;top:4px;color:#fff;font-size:13px;text-shadow:0 1px 3px #000}
 .ph .by{position:absolute;left:4px;bottom:4px;width:10px;height:10px;border-radius:50%;border:1.5px solid #fff}
 .ph.more{display:flex;align-items:center;justify-content:center;font-family:var(--f-cjk);font-weight:700;color:var(--gold);cursor:pointer}
 .notes{display:grid;gap:8px;margin:4px 0 10px}
@@ -647,6 +648,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
       <label class="me-pick" id="mePick">我是 <select id="meSel" style="width:auto"></select></label>
     </div>
     <p class="story-intro">每天的照片和心得都收在這裡。大家用同一個共同編輯連結打開，就能一起上傳照片、寫下那天最難忘的事。</p>
+    <div class="row" id="alOrig" style="margin:-6px 0 12px"></div>
     <div class="al-jump" id="alJump"></div>
     <div id="alList"></div>
   </section>
@@ -831,7 +833,7 @@ const SICILY=[[[15.65,38.27],[15.55,38.19],[15.42,38.03],[15.29,37.85],[15.21,37
 /* ======================= state ======================= */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-const SEED_VERSION='2026-12-09-sicily1';
+const SEED_VERSION='2026-12-09-sicily2';
 /* Real trip seed: Yi Ru's Google Doc「sicily」+ Sicily.xlsx (June 2026). Booking codes intentionally NOT included: this page is public on GitHub Pages. */
 function sampleRaw(){
   const t=[{id:'t1',name:'易儒',color:'#c0472f'},{id:'t2',name:'姝彤',color:'#e3b54a'},{id:'t3',name:'子綺',color:'#3f7fb8'},{id:'t4',name:'沛豪',color:'#7f9a4f'}];
@@ -840,9 +842,11 @@ function sampleRaw(){
   const MXP=[45.630,8.723],CTA=[37.467,15.066],PMO=[38.176,13.091],ZAG=[37.5035,15.0870],TAO=[37.8535,15.2875],SIR=[37.0830,15.2830],AGR=[37.3080,13.5850],CEF=[38.0375,14.0200],TRA=[38.0175,12.5130],LILY=[38.1190,13.3640];
   return {
     sample:false, seedVersion:SEED_VERSION,
-    trip:{name:'西西里的千年王座',start:'2026-06-18',end:'2026-06-27'},
+    trip:{name:'西西里的千年王座',start:'2026-06-17',end:'2026-06-28'},
     travelers:t,
     days:[
+      day('2026-06-17','從桃園出發',[
+        I('','transit','桃園機場出發','Taiwan Taoyuan International Airport',25.077,121.233,'飛往米蘭（航空公司、航班與起飛時間待補）')]),
       day('2026-06-18','黑色熔岩與巴洛克之都的初探',[
         I('07:35','transit','抵達米蘭馬爾彭薩機場','Milano Malpensa Airport MXP',...MXP,'估 1.5 小時出關。有空先找回程寄放行李的地方：第一航廈入境層 5 號出口附近。'),
         I('12:45','transit','米蘭 → 卡塔尼亞','Milano Malpensa Airport MXP',...MXP,'國內線，14:45 抵達卡塔尼亞'),
@@ -1521,10 +1525,14 @@ function renderSync(err){
    and pf (full image) of trips/<viewId>ph, outside the trip listeners, so syncing the itinerary never downloads photos. */
 /* Photos are keyed by the view id (trips/<viewId>ph) so view-only links can show them without learning the edit id. */
 const photoKey=v=>v+'ph';
-let PHOTOS={},photoRef=null,upDay=null,lbId=null,lbList=[];const FULL={};
-function watchPhotos(ref){photoRef=ref;ref.child('pt').on('value',sn=>{PHOTOS=sn.val()||{};renderPlan();renderAlbum();renderHome()},()=>{})}
+let ALBUM_URL='',PHOTOS={},photoRef=null,upDay=null,lbId=null,lbList=[];const FULL={};
+function watchPhotos(ref){photoRef=ref;ref.child('album').on('value',sn=>{const u=sn.val();ALBUM_URL=typeof u==='string'&&/^https:\/\/photos\.(google|app\.goo)\.[a-z.]+\//.test(u)?u:'';renderAlbum()},()=>{});
+  ref.child('pt').on('value',sn=>{PHOTOS=sn.val()||{};renderPlan();renderAlbum();renderHome()},()=>{})}
+/* Photos imported from the shared Google Photos album keep only the image address (g); sizes come from Google's URL suffixes. */
+const gOk=g=>typeof g==='string'&&/^https:\/\/lh3\.googleusercontent\.com\//.test(g);
+const phSrc=(p,full)=>gOk(p.g)?p.g+(full?'=w2000-h2000':'=w400-h400-c'):(p.t||'');
 function photosOf(date){return Object.entries(PHOTOS).filter(([k,p])=>p&&p.day===date).map(([k,p])=>Object.assign({id:k},p)).sort((a,b)=>(a.at||0)-(b.at||0))}
-function phThumb(p){return `<button class="ph" data-act="photo-open" data-pid="${esc(p.id)}" title="${esc(p.cap||'')}"><img src="${esc(p.t||'')}" alt="${esc(p.cap||'旅行照片')}" loading="lazy">${p.by&&travelerById(p.by)?`<span class="by" style="background:${tColor(p.by)}"></span>`:''}</button>`}
+function phThumb(p){return `<button class="ph" data-act="photo-open" data-pid="${esc(p.id)}" title="${esc(p.cap||'')}"><img src="${esc(phSrc(p))}" alt="${esc(p.cap||'旅行照片')}" loading="lazy" referrerpolicy="no-referrer">${p.v?'<span class="vid">▶</span>':''}${p.by&&travelerById(p.by)?`<span class="by" style="background:${tColor(p.by)}"></span>`:''}</button>`}
 function notesOf(date){return (state.memories||[]).filter(n=>n.date===date).sort((a,b)=>(a.at||0)-(b.at||0))}
 function noteCard(n){return `<div class="note-card" style="border-left-color:${n.by?tColor(n.by):'var(--gold)'}"><div class="who"><b>${esc(n.by?tName(n.by):'旅伴')}</b><span class="sp"></span><button class="btn sm icon ghost" data-act="edit-note" data-id="${n.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon ghost danger" data-act="del-note" data-id="${n.id}" aria-label="刪除">${icon('i-del')}</button></div><p>${esc(n.text)}</p></div>`}
 function dayMemStrip(day){const ps=photosOf(day.date),ns=notesOf(day.date);
@@ -1532,15 +1540,17 @@ function dayMemStrip(day){const ps=photosOf(day.date),ns=notesOf(day.date);
    ${ps.length?`<div class="ph-grid">${ps.slice(0,7).map(phThumb).join('')}${ps.length>7?`<a class="ph more" href="#album" data-album-day="${day.date}">+${ps.length-7}</a>`:''}</div>`:''}
    ${ns.slice(0,2).map(noteCard).join('')}
    <div class="al-tools"><button class="btn sm gold" data-act="add-photo" data-date="${day.date}">${icon('i-plus')}上傳照片</button><button class="btn sm" data-act="add-note" data-date="${day.date}">${icon('i-edit')}寫心得</button><a class="btn sm ghost" href="#album" data-album-day="${day.date}">到相簿看這天</a><span class="upl" id="upl-${day.date}"></span></div></div>`}
+const AL_SHOW=24,alOpen=new Set();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-al-more]');if(!b)return;const d=b.dataset.alMore;alOpen.has(d)?alOpen.delete(d):alOpen.add(d);renderAlbum()});
 function renderAlbum(){const L=$('#alList');if(!L)return;const days=sortedDays();
   const ms=$('#meSel');ms.innerHTML='<option value="">（選擇）</option>'+state.travelers.map(t=>`<option value="${t.id}" ${t.id===ui.me?'selected':''}>${esc(t.name)}</option>`).join('');$('#mePick').hidden=RO;
   $('#alJump').innerHTML=days.map((d,i)=>{const n=photosOf(d.date).length;return `<a class="chip" href="#album" data-album-day="${d.date}"><b class="num" style="color:var(--gold)">DAY ${i+1}</b>${fmtDate(d.date,false)}${n?`<span class="num muted">${n}</span>`:''}</a>`}).join('');
-  const shared=!!photoRef;
+  const shared=!!photoRef;$('#alOrig').innerHTML=ALBUM_URL?`<a class="btn sm gold" href="${esc(ALBUM_URL)}" target="_blank" rel="noopener">${icon('i-cam')}開啟 Google 相簿原始相簿</a> <span class="muted cjk" style="font-size:13px">共 ${Object.keys(PHOTOS).length} 張照片與影片</span>`:'';
   L.innerHTML=(!RO&&!shared?`<div class="banner" style="margin-bottom:14px"><span>照片存在雲端給大家一起看，要先在總覽頁建立「共同編輯」的共用行程才能上傳。心得可以先寫，會保存在這個瀏覽器。</span><a class="btn sm gold" href="#home">去建立共用行程</a></div>`:'')+
    days.map((d,i)=>{const ps=photosOf(d.date),ns=notesOf(d.date);
     return `<div class="panel al-day" id="album-${d.date}"><h3><span class="num">DAY ${i+1}</span> ${esc(fmtDate(d.date))} <span>${esc(d.title||'')}</span></h3>
      ${ns.length?`<div class="notes">${ns.map(noteCard).join('')}</div>`:''}
-     ${ps.length?`<div class="ph-grid">${ps.map(phThumb).join('')}</div>`:''}
+     ${ps.length?`<div class="ph-grid">${(alOpen.has(d.date)?ps:ps.slice(0,AL_SHOW)).map(phThumb).join('')}</div>${ps.length>AL_SHOW?`<button class="btn sm ghost" style="margin-top:6px" data-al-more="${d.date}">${alOpen.has(d.date)?'收起':`顯示這天全部 ${ps.length} 張`}</button>`:''}`:''}
      ${!ps.length&&!ns.length?`<p class="al-hint">${RO?'這天還沒有照片和心得。':'這天還沒有照片和心得，上傳幾張照片、寫下那天最難忘的事吧。'}</p>`:''}
      <div class="al-tools"><button class="btn sm gold" data-act="add-photo" data-date="${d.date}">${icon('i-plus')}上傳照片</button><button class="btn sm" data-act="add-note" data-date="${d.date}">${icon('i-edit')}寫心得</button><span class="upl" id="upa-${d.date}"></span></div></div>`}).join('')}
 function noteForm(n){return `<div class="form-grid"><label class="field"><span>日期</span><select name="date">${sortedDays().map((d,i)=>`<option value="${d.date}" ${d.date===n.date?'selected':''}>DAY ${i+1} · ${fmtDate(d.date)}</option>`).join('')}</select></label>
@@ -1564,6 +1574,7 @@ async function openPhoto(pid){const p=PHOTOS[pid];if(!p)return;lbId=pid;lbList=p
   const lb=$('#lb');if(!lb.open){if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','')}
   const i=sortedDays().findIndex(d=>d.date===p.day);
   $('#lbMeta').textContent=`DAY ${i+1} · ${fmtDate(p.day)}${p.by&&travelerById(p.by)?' · '+tName(p.by)+' 拍攝':''}${RO&&p.cap?' · '+p.cap:''}`;$('#lbCap').value=p.cap||'';$('#lbCap').hidden=RO;
+  if(gOk(p.g)){$('#lbImg').innerHTML=p.v?`<video src="${esc(p.g+'=dv')}" poster="${esc(p.g+'=w1600')}" controls autoplay playsinline style="max-width:100%;max-height:calc(100vh - 210px)"></video>`:`<img src="${esc(phSrc(p,true))}" alt="${esc(p.cap||'')}" referrerpolicy="no-referrer">`;return}
   $('#lbImg').innerHTML=`<img src="${esc(p.t)}" alt="${esc(p.cap||'')}">`;
   try{const d=FULL[pid]||(FULL[pid]=(await photoRef.child('pf/'+pid).once('value')).val());if(d&&lbId===pid)$('#lbImg').innerHTML=`<img src="${esc(d)}" alt="${esc(p.cap||'')}">`}catch(e){}}
 function stepPhoto(k){if(!lbList.length)return;const i=lbList.indexOf(lbId);openPhoto(lbList[(i+k+lbList.length)%lbList.length])}
