@@ -1478,6 +1478,7 @@ function pushView(){if(!sync.on||!sync.db||!sync.viewId)return;clearTimeout(view
   sync.db.ref('views/'+sync.viewId).set({w:sync.id,d}).then(()=>{lastView=d;sync.viewErr=false;renderSync()}).catch(()=>{sync.viewErr=true;renderSync()})},1500)}
 function onRemote(snap){const v=snap.val();
   if(v&&v.meta){if(v.viewId)sync.viewId=v.viewId;else if(!sync.viewId){sync.viewId=newTripId();sync.ref.child('viewId').set(sync.viewId)}}
+  if(sync.viewId&&!photoRef)watchPhotos(sync.db.ref('trips/'+photoKey(sync.viewId)));
   if(!v||!v.meta){/* empty trip: this browser creates it from what it has */sync.last={};syncPush();toast('已建立共用行程');return}
   state=fromRemote(v);sync.last=flatten(state);if(dedupe(state)){setTimeout(syncPush,0)}try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
   pushView();renderSync();
@@ -1497,7 +1498,6 @@ async function startSync(id){
   {const keys=['meta','viewId',...SYNC_COLS],cache={},got=new Set();sync.subs=[];
    keys.forEach(k=>{const r=sync.ref.child(k);sync.subs.push(r);r.on('value',sn=>{cache[k]=sn.val();got.add(k);if(got.size<keys.length)return;
      const v={};keys.forEach(x=>{if(cache[x]!=null)v[x]=cache[x]});onRemote({val:()=>Object.keys(v).length?v:null})},err=>{renderSync('無法讀取共用行程（連結可能有誤）')})})}
-  watchPhotos(sync.ref);
   renderSync()}
 function stopSync(){if(sync.ref)sync.ref.off();(sync.subs||[]).forEach(r=>r.off());if(photoRef){photoRef.child('pt').off();photoRef=null;PHOTOS={};}sync={on:false,ref:null,last:{},online:false,pendingRender:false,started:false};try{localStorage.removeItem(TRIP_KEY)}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}renderSync()}
@@ -1517,8 +1517,10 @@ function renderSync(err){
    <div class="row" style="margin-top:10px"><button class="btn sm ghost danger" data-act="share-leave">這支手機停止共用</button></div>`}
 
 /* ======================= memories: notes + photos ======================= */
-/* Notes live in state.memories (synced like other records). Photos live under trips/<id>/pt (thumbnail + caption)
-   and trips/<id>/pf (full image), outside the trip listeners, so syncing the itinerary never downloads photos. */
+/* Notes live in state.memories (synced like other records). Photos live under pt (thumbnail + caption)
+   and pf (full image) of trips/<viewId>ph, outside the trip listeners, so syncing the itinerary never downloads photos. */
+/* Photos are keyed by the view id (trips/<viewId>ph) so view-only links can show them without learning the edit id. */
+const photoKey=v=>v+'ph';
 let PHOTOS={},photoRef=null,upDay=null,lbId=null,lbList=[];const FULL={};
 function watchPhotos(ref){photoRef=ref;ref.child('pt').on('value',sn=>{PHOTOS=sn.val()||{};renderPlan();renderAlbum();renderHome()},()=>{})}
 function photosOf(date){return Object.entries(PHOTOS).filter(([k,p])=>p&&p.day===date).map(([k,p])=>Object.assign({id:k},p)).sort((a,b)=>(a.at||0)-(b.at||0))}
@@ -1674,7 +1676,7 @@ async function startView(id){
   app.database().ref('views/'+id+'/d').on('value',snap=>{const raw=snap.val();if(!raw){$('#roState').textContent='找不到這份行程，連結可能有誤';return}
     try{const keep={settleCur:state.settleCur,wxCity:state.wxCity};state=Object.assign(normalize(JSON.parse(raw)),keep,{sample:false});dedupe(state);$('#roState').textContent='更新於 '+hm(new Date());renderAll()}catch(e){$('#roState').textContent='資料格式有誤'}},
     ()=>$('#roState').textContent='無法讀取（連結可能有誤）');
-  app.database().ref('views/'+id+'/w').once('value').then(sn=>{const w=sn.val();if(w&&/^[A-Za-z0-9_-]{20,64}$/.test(w))watchPhotos(app.database().ref('trips/'+w))}).catch(()=>{})}
+  watchPhotos(app.database().ref('trips/'+photoKey(id)))}
 if(RO){state=Object.assign(blank(),{days:[],seedVersion:SEED_VERSION});renderAll();if(FIREBASE_CONFIG)startView(VIEW_ID)}
 else{renderSync();const tid=tripIdFromUrl()||storedTripId();if(tid)startSync(tid)}
 })();
