@@ -10,6 +10,14 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 - 當天的集數：文件有正式原文就以它為底擴寫；只有摘要就依摘要擴寫；到 21:47 文件還沒有當天這集，Claude 依文件的大綱、交接索引與前集預告自己寫好當天這集，note 標明「依大綱創作，原文待補」，並在 drama.json 加 `"pending_original": true`。之後文件出現該集原文時，下一次執行要把網站版改寫成與原文一致（保留補充的細節），移除 pending_original，並在下方修正紀錄記一筆。
 - 網站資料：`sicily/drama.json`（八點檔）、`sicily/stories.json`（歷史故事，可有 images）。網站：https://louis8548.github.io/viking-trip/sicily/
 
+## 每晚流程（2026-12-09 Yi Ru 指定；排程提示詞改不動，以這裡為準）
+1. 同步 repo、讀最新正本文件（也用 Drive search_files 找 title 含「石榴與王冠」的新分冊）。
+2. 今天的歷史故事：每天都寫一篇，規則見「每日歷史故事」。即使當集地點不在行程裡也要寫，改找主題相關的行程景點。
+3. 寫當集網站版（補正 pending_original → 補齊缺集）。
+4. 劇情檢查。
+5. 推上網站並用 WebFetch 確認。
+6. 寫進當季 Claude 擴寫版分冊，並更新正本的交接索引、「已刊勘誤｜」行與每日劇情審查紀錄（見「Claude 擴寫版分冊」）。這是 Yi Ru 授權的改動；正式原文仍然不改。
+
 ## 檔期與八季（與文件一致）
 2026/12/09–2027/06/28，全劇 202 集，總集號 EP001–EP202，同時保留季內集號 SxxExx（存在 drama.json 的 `code` 欄位，例如 "S01E01"）。
 
