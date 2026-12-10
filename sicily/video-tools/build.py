@@ -19,17 +19,18 @@ def cjk(sz, bold=True): f, i = CJK_B if bold else CJK_R; return ImageFont.truety
 def cin(sz, w=600): return ImageFont.truetype(CIN % w, sz)
 
 def probe(p):
-    j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type',
+    j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,format_name:stream=codec_type',
                                    '-of', 'json', p], capture_output=True, text=True).stdout)
     vid = any(s['codec_type'] == 'video' for s in j['streams'])
     d = float(j['format'].get('duration') or 0)
-    return (d > 1.0), d
+    return ('mov' in j['format'].get('format_name', '') or d > 1.0), d
 
 # ---- collect segments
 segs = []
 for gi, g in enumerate(plan['groups']):
     for k, (fid, sec) in enumerate(g['items']):
         isv, dur = probe(os.path.join(media, fid))
+        if isv and dur < 1.6: print('skip short clip', fid); continue
         segs.append(dict(id=fid, video=isv, src_dur=dur, sec=sec, group=gi, first=(k == 0)))
 fixed = sum(s['sec'] or 0 for s in segs)
 flex = [s for s in segs if not s['sec']]

@@ -21,9 +21,9 @@ def thumb(i_v):
     j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,format_name', '-of', 'json', p],
                                   capture_output=True, text=True).stdout or '{}')
     dur = float(j.get('format', {}).get('duration') or 0)
-    isv = dur > 1.0
+    isv = 'mov' in j.get('format', {}).get('format_name', '') or dur > 1.0
     if isv:
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{dur/2:.1f}', '-i', p, '-frames:v', '1', '-vf', 'scale=320:-2', t])
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{dur/2:.1f}', '-i', p, '-frames:v', '1', '-update', '1', '-vf', 'scale=320:-2', t])
         im = Image.open(t)
     else:
         try:
