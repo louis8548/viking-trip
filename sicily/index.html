@@ -473,7 +473,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 #lb .lb-bar{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-cjk);color:#eee;font-size:14px}
 #lb .lb-bar input{flex:1;min-width:160px}
 #lb .lb-bar .meta{color:#aaa;font-size:12.5px}
-.ro #lb [data-act="photo-del"],.ro #lb [data-act="photo-cap"]{display:none!important}
+.ro #lb [data-act="photo-del"],.ro #lb [data-act="photo-cap"],#lb.drv [data-act="photo-del"],#lb.drv [data-act="photo-cap"]{display:none!important}
 
 /* ---------- 西西里八點檔 serial ---------- */
 .arcs{display:flex;gap:4px;margin:0 0 16px}
@@ -1383,8 +1383,8 @@ document.addEventListener('click',ev=>{
     case 'lb-prev':stepPhoto(-1);break;
     case 'lb-next':stepPhoto(1);break;
     case 'lb-close':$('#lb').close();break;
-    case 'photo-cap':if(photoRef&&lbId){photoRef.child('pt/'+lbId+'/cap').set($('#lbCap').value.trim()).then(()=>toast('已儲存說明'))}break;
-    case 'photo-del':if(!armed(b))return;if(photoRef&&lbId){const pid=lbId;$('#lb').close();photoRef.update({['pt/'+pid]:null,['pf/'+pid]:null}).then(()=>toast('已刪除照片'))}break;
+    case 'photo-cap':if(photoRef&&lbId&&PHOTOS[lbId]){photoRef.child('pt/'+lbId+'/cap').set($('#lbCap').value.trim()).then(()=>toast('已儲存說明'))}break;
+    case 'photo-del':if(!armed(b))return;if(photoRef&&lbId&&PHOTOS[lbId]){const pid=lbId;$('#lb').close();photoRef.update({['pt/'+pid]:null,['pf/'+pid]:null}).then(()=>toast('已刪除照片'))}break;
     case 'add-note':openDlg('寫下回憶',noteForm({date:b.dataset.date,by:ui.me}),fd=>saveNote(null,fd));break;
     case 'edit-note':{const n=state.memories.find(x=>x.id===id);if(n)openDlg('編輯回憶',noteForm(n),fd=>saveNote(n,fd));break}
     case 'del-note':if(!armed(b))return;state.memories=state.memories.filter(x=>x.id!==id);commit();break;
@@ -1529,14 +1529,19 @@ function renderSync(err){
    and pf (full image) of trips/<viewId>ph, outside the trip listeners, so syncing the itinerary never downloads photos. */
 /* Photos are keyed by the view id (trips/<viewId>ph) so view-only links can show them without learning the edit id. */
 const photoKey=v=>v+'ph';
-let ALBUM_URL='',PHOTOS={},photoRef=null,upDay=null,lbId=null,lbList=[];const FULL={};
+let ALBUM_URL='',PHOTOS={},DRIVE={},photoRef=null,upDay=null,lbId=null,lbList=[];const FULL={};
+/* Photos and videos from the travellers' shared Google Drive folder, listed in drive-photos.json (file id in d). */
+const DRIVE_FOLDER='https://drive.google.com/drive/folders/1pzNThFOgCXDfY893eHztpo_XooKSK0q7';
+const dOk=d=>typeof d==='string'&&/^[\w-]{20,60}$/.test(d);
+const phGet=pid=>PHOTOS[pid]||DRIVE[pid];
+async function loadDrive(){if(NOALBUM)return;try{const r=await fetch('drive-photos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,p]of Object.entries(j||{}))if(p&&dOk(p.d)&&p.day)o[k]=p;DRIVE=o;renderPlan();renderAlbum();renderHome()}catch(e){}}
 function watchPhotos(ref){if(NOALBUM)return;photoRef=ref;ref.child('album').on('value',sn=>{const u=sn.val();ALBUM_URL=typeof u==='string'&&/^https:\/\/photos\.(google|app\.goo)\.[a-z.]+\//.test(u)?u:'';renderAlbum()},()=>{});
   ref.child('pt').on('value',sn=>{PHOTOS=sn.val()||{};renderPlan();renderAlbum();renderHome()},()=>{})}
 /* Photos imported from the shared Google Photos album keep only the image address (g); sizes come from Google's URL suffixes. */
 const gPage=pid=>ALBUM_URL?ALBUM_URL.replace(/\?/,'/photo/'+encodeURIComponent(pid)+'?'):'#';
 const gOk=g=>typeof g==='string'&&/^https:\/\/lh3\.googleusercontent\.com\//.test(g);
-const phSrc=(p,full)=>gOk(p.g)?p.g+(full?'=w2000-h2000':'=w400-h400-c'):(p.t||'');
-function photosOf(date){return Object.entries(PHOTOS).filter(([k,p])=>p&&p.day===date).map(([k,p])=>Object.assign({id:k},p)).sort((a,b)=>(a.at||0)-(b.at||0))}
+const phSrc=(p,full)=>dOk(p.d)?'https://drive.google.com/thumbnail?id='+p.d+'&sz='+(full?'w2000':'w400'):gOk(p.g)?p.g+(full?'=w2000-h2000':'=w400-h400-c'):(p.t||'');
+function photosOf(date){return Object.entries(Object.assign({},DRIVE,PHOTOS)).filter(([k,p])=>p&&p.day===date).map(([k,p])=>Object.assign({id:k},p)).sort((a,b)=>(a.at||0)-(b.at||0))}
 function phThumb(p){return `<button class="ph" data-act="photo-open" data-pid="${esc(p.id)}" title="${esc(p.cap||'')}"><img src="${esc(phSrc(p))}" alt="${esc(p.cap||'旅行照片')}" loading="lazy" referrerpolicy="no-referrer">${p.v?'<span class="vid">▶</span>':''}${p.by&&travelerById(p.by)?`<span class="by" style="background:${tColor(p.by)}"></span>`:''}</button>`}
 function notesOf(date){return (state.memories||[]).filter(n=>n.date===date).sort((a,b)=>(a.at||0)-(b.at||0))}
 function noteCard(n){return `<div class="note-card" style="border-left-color:${n.by?tColor(n.by):'var(--gold)'}"><div class="who"><b>${esc(n.by?tName(n.by):'旅伴')}</b><span class="sp"></span><button class="btn sm icon ghost" data-act="edit-note" data-id="${n.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon ghost danger" data-act="del-note" data-id="${n.id}" aria-label="刪除">${icon('i-del')}</button></div><p>${esc(n.text)}</p></div>`}
@@ -1550,7 +1555,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-al-more]')
 function renderAlbum(){const L=$('#alList');if(!L)return;const days=sortedDays();
   const ms=$('#meSel');ms.innerHTML='<option value="">（選擇）</option>'+state.travelers.map(t=>`<option value="${t.id}" ${t.id===ui.me?'selected':''}>${esc(t.name)}</option>`).join('');$('#mePick').hidden=RO;
   $('#alJump').innerHTML=days.map((d,i)=>{const n=photosOf(d.date).length;return `<a class="chip" href="#album" data-album-day="${d.date}"><b class="num" style="color:var(--gold)">DAY ${i+1}</b>${fmtDate(d.date,false)}${n?`<span class="num muted">${n}</span>`:''}</a>`}).join('');
-  const shared=!!photoRef;$('#alOrig').innerHTML=ALBUM_URL?`<a class="btn sm gold" href="${esc(ALBUM_URL)}" target="_blank" rel="noopener">${icon('i-cam')}開啟 Google 相簿原始相簿</a> <span class="muted cjk" style="font-size:13px">共 ${Object.keys(PHOTOS).length} 張照片與影片</span>`:'';
+  const shared=!!photoRef;$('#alOrig').innerHTML=(ALBUM_URL?`<a class="btn sm gold" href="${esc(ALBUM_URL)}" target="_blank" rel="noopener">${icon('i-cam')}開啟 Google 相簿原始相簿</a> <span class="muted cjk" style="font-size:13px">共 ${Object.keys(PHOTOS).length} 張照片與影片</span>`:'')+(Object.keys(DRIVE).length?` <a class="btn sm" href="${DRIVE_FOLDER}" target="_blank" rel="noopener">${icon('i-cam')}開啟 Drive 共享資料夾</a> <span class="muted cjk" style="font-size:13px">Drive 共 ${Object.keys(DRIVE).length} 張照片與影片</span>`:'');
   L.innerHTML=(!RO&&!shared?`<div class="banner" style="margin-bottom:14px"><span>照片存在雲端給大家一起看，要先在總覽頁建立「共同編輯」的共用行程才能上傳。心得可以先寫，會保存在這個瀏覽器。</span><a class="btn sm gold" href="#home">去建立共用行程</a></div>`:'')+
    days.map((d,i)=>{const ps=photosOf(d.date),ns=notesOf(d.date);
     return `<div class="panel al-day" id="album-${d.date}"><h3><span class="num">DAY ${i+1}</span> ${esc(fmtDate(d.date))} <span>${esc(d.title||'')}</span></h3>
@@ -1575,10 +1580,11 @@ $('#photoFile').addEventListener('change',async e=>{const files=[...e.target.fil
     catch(err){bad++}}
   marks().forEach(m=>m.textContent='');toast(bad?`上傳 ${done} 張，${bad} 張無法讀取（可能是 HEIC 格式，請改傳 JPG）`:`已上傳 ${done} 張照片`)});
 $('#meSel').addEventListener('change',e=>{ui.me=e.target.value;saveUI()});
-async function openPhoto(pid){const p=PHOTOS[pid];if(!p)return;lbId=pid;lbList=photosOf(p.day).map(x=>x.id);
+async function openPhoto(pid){const p=phGet(pid);if(!p)return;const isD=!PHOTOS[pid];$('#lb').classList.toggle('drv',isD);lbId=pid;lbList=photosOf(p.day).map(x=>x.id);
   const lb=$('#lb');if(!lb.open){if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','')}
   const i=sortedDays().findIndex(d=>d.date===p.day);
-  $('#lbMeta').textContent=`DAY ${i+1} · ${fmtDate(p.day)}${p.by&&travelerById(p.by)?' · '+tName(p.by)+' 拍攝':''}${RO&&p.cap?' · '+p.cap:''}`;$('#lbCap').value=p.cap||'';$('#lbCap').hidden=RO;
+  $('#lbMeta').textContent=`DAY ${i+1} · ${fmtDate(p.day)}${p.by&&travelerById(p.by)?' · '+tName(p.by)+' 拍攝':''}${(RO||isD)&&p.cap?' · '+p.cap:''}${isD?' · 來自 Drive 資料夾':''}`;$('#lbCap').value=p.cap||'';$('#lbCap').hidden=RO||isD;
+  if(isD){const url='https://drive.google.com/file/d/'+encodeURIComponent(p.d)+'/view';$('#lbImg').innerHTML=p.v?`<a href="${esc(url)}" target="_blank" rel="noopener" style="position:relative;display:block"><img src="${esc(phSrc(p,true))}" alt="影片" referrerpolicy="no-referrer"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-cjk);font-size:18px;font-weight:700;text-shadow:0 2px 8px #000">▶ 到 Google 雲端硬碟播放影片</span></a>`:`<a href="${esc(url)}" target="_blank" rel="noopener" title="在 Drive 開啟原檔"><img src="${esc(phSrc(p,true))}" alt="${esc(p.cap||'')}" referrerpolicy="no-referrer"></a>`;return}
   if(gOk(p.g)){$('#lbImg').innerHTML=p.v?`<a href="${esc(gPage(pid))}" target="_blank" rel="noopener" style="position:relative;display:block"><img src="${esc(phSrc(p,true))}" alt="影片" referrerpolicy="no-referrer"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-cjk);font-size:18px;font-weight:700;text-shadow:0 2px 8px #000">▶ 到 Google 相簿播放影片</span></a>`:`<img src="${esc(phSrc(p,true))}" alt="${esc(p.cap||'')}" referrerpolicy="no-referrer">`;return}
   $('#lbImg').innerHTML=`<img src="${esc(p.t)}" alt="${esc(p.cap||'')}">`;
   try{const d=FULL[pid]||(FULL[pid]=(await photoRef.child('pf/'+pid).once('value')).val());if(d&&lbId===pid)$('#lbImg').innerHTML=`<img src="${esc(d)}" alt="${esc(p.cap||'')}">`}catch(e){}}
@@ -1682,7 +1688,7 @@ function applyView(){const m=ui.view==='mobile'||(ui.view!=='desktop'&&mq.matche
 $('#viewTog').addEventListener('click',()=>{const m=document.documentElement.classList.contains('m');ui.view=m?'desktop':'mobile';
   if((ui.view==='mobile')===mq.matches)ui.view='auto';saveUI();applyView();toast(ui.view==='desktop'||(!mq.matches&&ui.view==='auto')?'已切換成電腦版':'已切換成手機版')});
 mq.addEventListener?.('change',applyView);applyView();
-renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();
+renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();loadDrive();
 if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false);
 const sv=$('#savedState');sv.innerHTML=storageOK?'<b>✓ 自動保存已開啟</b>':'';
 loadStories();loadDrama();
