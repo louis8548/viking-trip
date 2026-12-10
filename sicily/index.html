@@ -546,8 +546,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
       <a href="#album"><svg><use href="#i-cam"/></svg><span><span class="full">回憶</span>相簿</span></a>
       <a href="#route"><svg><use href="#i-route"/></svg>路線圖</a>
       <a href="#flights"><svg><use href="#i-plane"/></svg>航班</a>
-      <a href="#crew"><svg><use href="#i-crew"/></svg>旅伴</a>
-      <a href="#money"><svg><use href="#i-money"/></svg>分帳</a>
+      <a href="#money"><svg><use href="#i-money"/></svg><span><span class="full">旅伴</span>分帳</span></a>
       <a href="#memo"><svg><use href="#i-memo"/></svg>備忘錄</a>
       <a href="#stories"><svg><use href="#i-saga"/></svg><span><span class="full">歷史</span>故事</span></a>
       <a href="#drama"><svg><use href="#i-drama"/></svg><span><span class="full">西西里</span>八點檔</span></a>
@@ -685,29 +684,9 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <div class="grid" id="flightList"></div>
   </section>
 
-  <!-- ================= CREW ================= -->
-  <section class="page" id="p-crew">
-    <div class="page-head"><h2>旅伴管理 <span class="en">LA COMPAGNIA</span></h2></div>
-    <div class="grid g2">
-      <div class="panel">
-        <h3>旅伴名冊 <span class="en">ROSTER</span></h3>
-        <div class="crew" id="crewList"></div>
-      </div>
-      <div class="panel">
-        <h3>新增旅伴 <span class="en">NEW MEMBER</span></h3>
-        <form id="crewForm" class="row">
-          <input type="text" id="crewName" placeholder="旅伴名字" style="flex:1;min-width:150px" maxlength="20">
-          <input type="color" id="crewColor" value="#b4483a" aria-label="代表色" style="width:44px;height:36px;padding:2px;border:1px solid var(--line2);border-radius:3px;background:none">
-          <button class="btn gold" type="submit"><svg><use href="#i-plus"/></svg>加入</button>
-        </form>
-        <p class="muted" style="font-size:13px;font-family:var(--f-cjk);margin:12px 0 0">旅伴會出現在分帳的付款人與分攤名單中。已有支出紀錄的旅伴無法刪除，請先修改相關支出。</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= MONEY ================= -->
   <section class="page" id="p-money">
-    <div class="page-head"><h2>分帳 <span class="en">IL CONTO</span></h2>
+    <div class="page-head"><h2>旅伴與分帳 <span class="en">LA COMPAGNIA · IL CONTO</span></h2>
       <div class="row">
         <label class="row cjk" style="font-size:13px;color:var(--muted)">結算幣別 <select id="settleCur" style="width:auto"></select></label>
         <button class="btn gold" data-act="add-exp"><svg><use href="#i-plus"/></svg>新增支出</button>
@@ -726,6 +705,21 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <div class="panel" style="margin-top:16px">
       <h3>支出明細 <span class="en">EXPENSES</span><span class="sp"></span><span class="muted cjk" style="font-size:13px;font-weight:400" id="expTotal"></span></h3>
       <div class="tbl-wrap" id="expTable"></div>
+    </div>
+    <div class="grid g2" id="crewBlock" style="margin-top:16px">
+      <div class="panel">
+        <h3>旅伴名冊 <span class="en">ROSTER</span></h3>
+        <div class="crew" id="crewList"></div>
+      </div>
+      <div class="panel">
+        <h3>新增旅伴 <span class="en">NEW MEMBER</span></h3>
+        <form id="crewForm" class="row">
+          <input type="text" id="crewName" placeholder="旅伴名字" style="flex:1;min-width:150px" maxlength="20">
+          <input type="color" id="crewColor" value="#b4483a" aria-label="代表色" style="width:44px;height:36px;padding:2px;border:1px solid var(--line2);border-radius:3px;background:none">
+          <button class="btn gold" type="submit"><svg><use href="#i-plus"/></svg>加入</button>
+        </form>
+        <p class="muted" style="font-size:13px;font-family:var(--f-cjk);margin:12px 0 0">旅伴會出現在上方支出的付款人與分攤名單中。已有支出紀錄的旅伴無法刪除，請先修改相關支出。</p>
+      </div>
     </div>
     <div class="panel" style="margin-top:16px">
       <h3>匯率 <span class="en">EXCHANGE</span><span class="sp"></span><button class="btn sm" data-act="fx-refresh">更新即時匯率</button></h3>
@@ -1030,8 +1024,8 @@ function armed(btn){if(btn.classList.contains('armed'))return true;
   setTimeout(()=>{if(btn.isConnected&&btn.classList.contains('armed')){btn.classList.remove('armed');btn.innerHTML=btn.dataset.label}},3500);return false}
 
 /* ======================= router ======================= */
-const PAGES=['home','plan','album','route','flights','crew','money','memo','stories','drama'];
-function route(){const h=(location.hash||'').slice(1);const p=PAGES.includes(h)&&!(NOALBUM&&h==='album')?h:'home';
+const PAGES=['home','plan','album','route','flights','money','memo','stories','drama'];
+function route(){let h=(location.hash||'').slice(1);if(h==='crew'){h='money';setTimeout(()=>{const c=document.getElementById('crewBlock');c&&c.scrollIntoView({behavior:'smooth'})},50)}const p=PAGES.includes(h)&&!(NOALBUM&&h==='album')?h:'home';
   $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   $$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(p==='route')renderRoute();
@@ -1371,7 +1365,7 @@ document.addEventListener('click',ev=>{
     case 'edit-flight':{const f=state.flights.find(x=>x.id===id);openDlg('編輯航段',flightForm(f),fd=>saveFlight(f,fd));break}
     case 'del-flight':if(!armed(b))return;state.flights=state.flights.filter(f=>f.id!==id);commit();break;
     case 'del-crew':if(!armed(b))return;state.travelers=state.travelers.filter(t=>t.id!==id);commit();break;
-    case 'add-exp':openDlg('新增支出',expForm(null),fd=>saveExp(null,fd));if(!state.travelers.length)dlgSubmit=()=>{location.hash='#crew'};break;
+    case 'add-exp':openDlg('新增支出',expForm(null),fd=>saveExp(null,fd));if(!state.travelers.length)dlgSubmit=()=>{location.hash='#money';const c=$('#crewBlock');c&&c.scrollIntoView({behavior:'smooth'})};break;
     case 'edit-exp':{const e=state.expenses.find(x=>x.id===id);openDlg('編輯支出',expForm(e),fd=>saveExp(e,fd));break}
     case 'del-exp':if(!armed(b))return;state.expenses=state.expenses.filter(e=>e.id!==id);commit();break;
     case 'split-all':$$('#dlgBody input[name=split]').forEach(c=>c.checked=true);break;
@@ -1419,7 +1413,7 @@ $('#routeDay').addEventListener('change',e=>{ui.routeDay=e.target.value;saveUI()
 $('#routeZoom').addEventListener('change',e=>{ui.routeZoom=e.target.value;saveUI();renderRoute()});
 $('#mapSearch').addEventListener('submit',e=>{e.preventDefault();const q=$('#mapQ').value.trim();if(!q){$('#mapQ').focus();return}const w=window.open(gq(q),'_blank','noopener');if(!w){const a=document.createElement('a');a.href=gq(q);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}});
 $('#crewForm').addEventListener('submit',e=>{e.preventDefault();if(RO)return;const n=$('#crewName').value.trim();if(!n)return;state.travelers.push({id:uid(),name:n,color:$('#crewColor').value});$('#crewName').value='';
-  $('#crewColor').value=DAY_COLORS[state.travelers.length%DAY_COLORS.length];commit();toast(n+' 已加入船隊')});
+  $('#crewColor').value=DAY_COLORS[state.travelers.length%DAY_COLORS.length];commit();toast(n+' 已加入旅伴')});
 $('#todoForm').addEventListener('submit',e=>{e.preventDefault();if(RO)return;const t=$('#todoText').value.trim();if(!t)return;state.todos.push({id:uid(),text:t,due:$('#todoDate').value,done:false});$('#todoText').value='';$('#todoDate').value='';commit()});
 $('#packForm').addEventListener('submit',e=>{e.preventDefault();if(RO)return;const t=$('#packText').value.trim();if(!t)return;state.packing.push({id:uid(),text:t,group:$('#packGroup').value,done:false});$('#packText').value='';commit()});
 document.addEventListener('change',e=>{const t=e.target;if(RO&&(t.dataset.todo||t.dataset.pack||t.dataset.rate||t.dataset.rename||t.dataset.recolor))return;
