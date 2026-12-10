@@ -1,0 +1,258 @@
+{
+ "media": "/home/user/media/d0618",
+ "out": "/home/user/out/day02-0618-catania.mp4",
+ "music": "/home/user/out/d0618_raw.wav",
+ "target": 180,
+ "title": {
+  "day": "DAY 2",
+  "date": "18 GIUGNO 2026",
+  "zh": "黑色熔岩與巴洛克之都的初探",
+  "place": "Milano – Catania, Sicilia"
+ },
+ "end": {
+  "en": "A Domani, Sicilia",
+  "zh": "明天見，西西里"
+ },
+ "groups": [
+  {
+   "en": "Milano Malpensa",
+   "zh": "米蘭機場 → 飛往西西里",
+   "items": [
+    [
+     "1q_ERn0KFh8bJ_NqrkWIWg0RDGRJJui3K",
+     4
+    ],
+    [
+     "11yJdo7pwKX7RQVr1JOrhFWi2anF1Yipl",
+     4
+    ],
+    [
+     "1zIjZgcc9gYp1UO33kYmS_XcQU57EDToV",
+     null
+    ],
+    [
+     "14ch4Nv-8zrYzQhIe2aLVVGSEhw3TtXZ1",
+     null
+    ],
+    [
+     "1v_diXDF7jq2o994rJg_epKCztzlQunOw",
+     null
+    ],
+    [
+     "11nrS_aEbh-PakYmPUCkCh7aZD-LFAdO3",
+     5
+    ],
+    [
+     "1OLJdxeZNNEZCRGFVlkwoLKOQXxfTR5c7",
+     null
+    ]
+   ]
+  },
+  {
+   "en": "Catania · La Casa",
+   "zh": "卡塔尼亞 · 我們的家",
+   "items": [
+    [
+     "1KZQRhs73oiQrVDLYvaUxa3Rzr8w97BKy",
+     5
+    ],
+    [
+     "1kxmNHvR3s7r5hzld5opSak8VgcrbRe6M",
+     4
+    ]
+   ]
+  },
+  {
+   "en": "Le Strade di Catania",
+   "zh": "卡塔尼亞街頭",
+   "items": [
+    [
+     "1fsT-CD8whxIygR5V9dBqfqsx88aT66Ky",
+     5
+    ],
+    [
+     "1Ps3iIpb5wpgFppJ3yLQwfLNLweT8Mpnp",
+     null
+    ],
+    [
+     "12uXs9I0-N_55mTwiWlcRTNFtZ9NMbzXm",
+     null
+    ],
+    [
+     "1_Gk-T2sI9wiDL_d7LhZfIeSTiUMMKbhA",
+     5
+    ]
+   ]
+  },
+  {
+   "en": "Teatro Romano",
+   "zh": "古羅馬劇場",
+   "items": [
+    [
+     "1zf1AgdJDWx5FOXXWskBWAmJ7Gmufb9Aq",
+     6
+    ],
+    [
+     "1Ectqj9Uyknq38YCox4kS-cge5hbgtIDZ",
+     null
+    ],
+    [
+     "11PNqWnVeSYwU0ipsukKlJD5sb4qXcRg6",
+     null
+    ],
+    [
+     "1hOUf8KZSWAEF1rBkYalJ2FgFm0n2t0Ht",
+     null
+    ],
+    [
+     "1yCnmm-kefvqdM7pwYJgn11XZj2d2HHLr",
+     null
+    ],
+    [
+     "13BmJe2cyyyHfmEJ2Jd_q6iiYuBuP5yer",
+     null
+    ],
+    [
+     "1rFdFBq-CZ1Lx635_CQL3Syq2aVTMLyl7",
+     4
+    ],
+    [
+     "1pjG5r-YYNSKXN8G4oiNorFa-cwGxSoMf",
+     null
+    ],
+    [
+     "13QF-YugXQnfv6hKM3pg86uU_07pzy1Cm",
+     null
+    ],
+    [
+     "12V4uWWf2gQnMrOibQ6fnJDK7SRgeOd0G",
+     null
+    ],
+    [
+     "1VCZra_KgkYCrDlIaP_-a3SnHKwFbfXTO",
+     4
+    ],
+    [
+     "1IkGzn-Rajt9KmpyTTesPcMu7xkp40EaU",
+     4
+    ],
+    [
+     "1Tq6ne8B2Gi-gyqsDfR7Kr4F3bPYouJIN",
+     null
+    ]
+   ]
+  },
+  {
+   "en": "Monastero dei Benedettini",
+   "zh": "本篤會修道院",
+   "items": [
+    [
+     "1l0-SP9F33tRqQlQa0XsZ8Tnpl1W-mF53",
+     4
+    ],
+    [
+     "18snMM8Cwit8l0j5hbhp3uOpYzLFYz2PL",
+     null
+    ],
+    [
+     "1xfaredjCnY3cdmV0VRi91ByubD0p6G5n",
+     null
+    ],
+    [
+     "1OTkSPrVeYgcar0L7CF8q5-5IVgZJf84K",
+     4
+    ]
+   ]
+  },
+  {
+   "en": "Duomo di Catania",
+   "zh": "卡塔尼亞主教座堂",
+   "items": [
+    [
+     "1CiwmZYF3a51OrIHIlOQyFYqMO93DVV6-",
+     4
+    ],
+    [
+     "1TM1oUWhdPRalYhUZMlPcpLN6DF2do1nE",
+     null
+    ]
+   ]
+  },
+  {
+   "en": "Barocco Siciliano",
+   "zh": "巴洛克街頭漫步",
+   "items": [
+    [
+     "1AAkjKJhczk5wKCcfrEA3Yx0iwpJLd7Aj",
+     5
+    ],
+    [
+     "1aazk7c8L1Osy4ab4I48z9e3EjOf6HEai",
+     null
+    ],
+    [
+     "13V5PR2ksyyH_63RpoXkvbGkHapEujzmP",
+     null
+    ],
+    [
+     "1GwxoeZsbKJZDf0ZRaCLloTeUT8jMS6H4",
+     4
+    ],
+    [
+     "1yry7bVGr6IO3m4Vl2bwif6UmFLKyFHvg",
+     null
+    ],
+    [
+     "1w9YuXcFsMZM96SIcEGsQGL8aXxgU56VB",
+     null
+    ],
+    [
+     "1mTWxG8Gimm4eYmq-ywj1cvaVq7-fkE_L",
+     null
+    ]
+   ]
+  },
+  {
+   "en": "Castello Ursino",
+   "zh": "烏爾西諾城堡",
+   "items": [
+    [
+     "18pgMzJrIWBbmaxaBHAG6pW5z8yeplpl1",
+     4
+    ],
+    [
+     "1SM4JSOj6UyedNf-U6JeVFUXjaN0DIOvB",
+     null
+    ],
+    [
+     "17n71-jZPHNsSjMgJhCCU4ZZXTOxyUm3y",
+     null
+    ],
+    [
+     "1pBxjmsMoTqntuB-QbOqjOEIxilN5ZLTL",
+     4
+    ],
+    [
+     "14cSm299Llc9B-lc5tEptDLyT8Us4k3K5",
+     3
+    ],
+    [
+     "1So4BD6Vmz2Om9rYwGl1zMKKt2eou6hBE",
+     4
+    ],
+    [
+     "1_msjDZOXgHZxCDd7vwZ221jSzewUIyV5",
+     4
+    ],
+    [
+     "1AK4H9RnikELH19FSCyx6U69MVaY4Nn37",
+     null
+    ],
+    [
+     "1ZfMHOmMAp54mAxqts10CZ-P2ItYm-eGz",
+     5
+    ]
+   ]
+  }
+ ]
+}

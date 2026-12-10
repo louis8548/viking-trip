@@ -464,6 +464,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .al-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .al-hint{font-family:var(--f-cjk);font-size:13px;color:var(--muted);margin:6px 0 0}
 .me-pick{display:flex;align-items:center;gap:8px;font-family:var(--f-cjk);font-size:14px}
+.day-vid{margin:4px 0 12px}.day-vid video{width:100%;max-width:880px;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}.day-vid .cap{font-size:13px;margin-top:4px}
 .day-mem{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .day-mem h4{margin:0 0 6px;font-family:var(--f-cjk);font-size:15px;display:flex;align-items:center;gap:8px}
 .upl{font-family:var(--f-cjk);font-size:13px;color:var(--gold)}
@@ -1528,6 +1529,10 @@ let ALBUM_URL='',PHOTOS={},DRIVE={},photoRef=null,upDay=null,lbId=null,lbList=[]
 const DRIVE_FOLDER='https://drive.google.com/drive/folders/1pzNThFOgCXDfY893eHztpo_XooKSK0q7';
 const dOk=d=>typeof d==='string'&&/^[\w-]{20,60}$/.test(d);
 const phGet=pid=>PHOTOS[pid]||DRIVE[pid];
+/* Daily ~3 min memory videos (videos/videos.json: {date:{src,poster,title}}). Hidden with ?noalbum=1. */
+let VIDEOS={};
+async function loadVideos(){if(NOALBUM)return;try{const r=await fetch('videos/videos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,v]of Object.entries(j||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&/^[\w.-]+\.mp4$/.test(v.src||''))o[k]=v;VIDEOS=o;renderPlan();renderAlbum()}catch(e){}}
+function dayVideo(date){const v=!NOALBUM&&VIDEOS[date];if(!v)return '';return `<div class="day-vid"><video controls preload="none" playsinline src="videos/${esc(v.src)}" ${v.poster&&/^[\w.-]+\.jpg$/.test(v.poster)?`poster="videos/${esc(v.poster)}"`:''}></video><div class="cap muted cjk">🎬 這天的回憶影片${v.title?' · '+esc(v.title):''}</div></div>`}
 async function loadDrive(){if(NOALBUM)return;try{const r=await fetch('drive-photos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,p]of Object.entries(j||{}))if(p&&dOk(p.d)&&p.day)o[k]=p;DRIVE=o;renderPlan();renderAlbum();renderHome()}catch(e){}}
 function watchPhotos(ref){if(NOALBUM)return;photoRef=ref;ref.child('album').on('value',sn=>{const u=sn.val();ALBUM_URL=typeof u==='string'&&/^https:\/\/photos\.(google|app\.goo)\.[a-z.]+\//.test(u)?u:'';renderAlbum()},()=>{});
   ref.child('pt').on('value',sn=>{PHOTOS=sn.val()||{};renderPlan();renderAlbum();renderHome()},()=>{})}
@@ -1541,6 +1546,7 @@ function notesOf(date){return (state.memories||[]).filter(n=>n.date===date).sort
 function noteCard(n){return `<div class="note-card" style="border-left-color:${n.by?tColor(n.by):'var(--gold)'}"><div class="who"><b>${esc(n.by?tName(n.by):'旅伴')}</b><span class="sp"></span><button class="btn sm icon ghost" data-act="edit-note" data-id="${n.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon ghost danger" data-act="del-note" data-id="${n.id}" aria-label="刪除">${icon('i-del')}</button></div><p>${esc(n.text)}</p></div>`}
 function dayMemStrip(day){if(NOALBUM)return '';const ps=photosOf(day.date),ns=notesOf(day.date);
   return `<div class="day-mem"><h4>${icon('i-cam')}這天的回憶 <span class="muted num" style="font-size:12.5px">${ps.length} 張照片 · ${ns.length} 則心得</span></h4>
+   ${dayVideo(day.date)}
    ${ps.length?`<div class="ph-grid">${ps.slice(0,7).map(phThumb).join('')}${ps.length>7?`<a class="ph more" href="#album" data-album-day="${day.date}">+${ps.length-7}</a>`:''}</div>`:''}
    ${ns.slice(0,2).map(noteCard).join('')}
    <div class="al-tools"><button class="btn sm gold" data-act="add-photo" data-date="${day.date}">${icon('i-plus')}上傳照片</button><button class="btn sm" data-act="add-note" data-date="${day.date}">${icon('i-edit')}寫心得</button><a class="btn sm ghost" href="#album" data-album-day="${day.date}">到相簿看這天</a><span class="upl" id="upl-${day.date}"></span></div></div>`}
@@ -1553,6 +1559,7 @@ function renderAlbum(){const L=$('#alList');if(!L)return;const days=sortedDays()
   L.innerHTML=(!RO&&!shared?`<div class="banner" style="margin-bottom:14px"><span>照片存在雲端給大家一起看，要先在總覽頁建立「共同編輯」的共用行程才能上傳。心得可以先寫，會保存在這個瀏覽器。</span><a class="btn sm gold" href="#home">去建立共用行程</a></div>`:'')+
    days.map((d,i)=>{const ps=photosOf(d.date),ns=notesOf(d.date);
     return `<div class="panel al-day" id="album-${d.date}"><h3><span class="num">DAY ${i+1}</span> ${esc(fmtDate(d.date))} <span>${esc(d.title||'')}</span></h3>
+     ${dayVideo(d.date)}
      ${ns.length?`<div class="notes">${ns.map(noteCard).join('')}</div>`:''}
      ${ps.length?`<div class="ph-grid">${(alOpen.has(d.date)?ps:ps.slice(0,AL_SHOW)).map(phThumb).join('')}</div>${ps.length>AL_SHOW?`<button class="btn sm ghost" style="margin-top:6px" data-al-more="${d.date}">${alOpen.has(d.date)?'收起':`顯示這天全部 ${ps.length} 張`}</button>`:''}`:''}
      ${!ps.length&&!ns.length?`<p class="al-hint">${RO?'這天還沒有照片和心得。':'這天還沒有照片和心得，上傳幾張照片、寫下那天最難忘的事吧。'}</p>`:''}
@@ -1682,7 +1689,7 @@ function applyView(){const m=ui.view==='mobile'||(ui.view!=='desktop'&&mq.matche
 $('#viewTog').addEventListener('click',()=>{const m=document.documentElement.classList.contains('m');ui.view=m?'desktop':'mobile';
   if((ui.view==='mobile')===mq.matches)ui.view='auto';saveUI();applyView();toast(ui.view==='desktop'||(!mq.matches&&ui.view==='auto')?'已切換成電腦版':'已切換成手機版')});
 mq.addEventListener?.('change',applyView);applyView();
-renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();loadDrive();
+renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();loadDrive();loadVideos();
 if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false);
 const sv=$('#savedState');sv.innerHTML=storageOK?'<b>✓ 自動保存已開啟</b>':'';
 loadStories();loadDrama();
