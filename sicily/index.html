@@ -442,6 +442,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .ro .ro-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 14px;border:1px solid var(--fjord);border-radius:var(--r);background:color-mix(in srgb,var(--fjord) 12%,transparent);margin-bottom:16px;font-family:var(--f-cjk);font-size:14px}
 
 /* ---------- 回憶相簿 ---------- */
+.noalbum #tabs a[href="#album"],.noalbum #p-album{display:none!important}
 .al-jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .al-jump a,a.ph.more,.al-tools a{text-decoration:none}
 .al-day{margin-bottom:16px;scroll-margin-top:150px}
@@ -798,6 +799,8 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 const LS_KEY='sicily-trip-v1', UI_KEY='sicily-ui-v1';
 const VIEW_ID=(()=>{try{const v=new URLSearchParams(location.search).get('view');return v&&/^[A-Za-z0-9_-]{20,64}$/.test(v)?v:null}catch(e){return null}})();
 const RO=!!VIEW_ID; if(RO)document.documentElement.classList.add('ro');
+/* ?noalbum=1 hides the memory album (tab, page, photos and day memories) for sharing without personal photos. */
+const NOALBUM=(()=>{try{const v=new URLSearchParams(location.search).get('noalbum');return v!==null&&v!=='0'}catch(e){return false}})(); if(NOALBUM)document.documentElement.classList.add('noalbum');
 const CATS={
   sight:{label:'景點',color:'#3f8587',icon:'<path d="M3 20l6-10 4 6 2.5-3.5L21 20z"/><circle cx="17" cy="6" r="2"/>'},
   food:{label:'餐廳',color:'#b8612f',icon:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 1-3 4-3 7h3v11"/>'},
@@ -1028,7 +1031,7 @@ function armed(btn){if(btn.classList.contains('armed'))return true;
 
 /* ======================= router ======================= */
 const PAGES=['home','plan','album','route','flights','crew','money','memo','stories','drama'];
-function route(){const h=(location.hash||'').slice(1);const p=PAGES.includes(h)?h:'home';
+function route(){const h=(location.hash||'').slice(1);const p=PAGES.includes(h)&&!(NOALBUM&&h==='album')?h:'home';
   $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   $$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(p==='route')renderRoute();
@@ -1517,7 +1520,7 @@ function renderSync(err){
   box.innerHTML=`<p class="cjk" style="margin:0 0 8px;font-size:13.5px">${sync.online?'<b style="color:var(--ok)">● 同步中</b>':'<b style="color:var(--warn)">● 離線</b>（連線後自動同步）'}　把這個連結傳給旅伴，打開就能一起編輯：</p>
    <div class="row"><input type="text" id="shareLink" readonly value="${esc(link)}" style="flex:1;min-width:200px;font-family:monospace;font-size:13px"><button class="btn gold" data-act="share-copy">複製連結</button></div>
    <p class="cjk" style="margin:14px 0 8px;font-size:13.5px"><b>只能觀看的連結</b>：給家人朋友看行程，打開的人不能修改。</p>
-   ${sync.viewId&&!sync.viewErr?`<div class="row"><input type="text" id="viewLink" readonly value="${esc(location.origin+location.pathname+'?view='+sync.viewId)}" style="flex:1;min-width:200px;font-family:monospace;font-size:13px"><button class="btn" data-act="share-copy" data-target="viewLink">複製觀看連結</button></div>`:sync.viewErr?'<p class="err" style="margin:0">觀看連結還不能用：需要先更新 Firebase 的資料庫規則（見 Claude 的說明）。</p>':'<p class="muted cjk" style="margin:0;font-size:13px">產生中…</p>'}
+   ${sync.viewId&&!sync.viewErr?`<div class="row"><input type="text" id="viewLink" readonly value="${esc(location.origin+location.pathname+'?view='+sync.viewId)}" style="flex:1;min-width:200px;font-family:monospace;font-size:13px"><button class="btn" data-act="share-copy" data-target="viewLink">複製觀看連結</button></div>`+`<div class="row"><input type="text" id="viewLinkNA" readonly value="${esc(location.origin+location.pathname+'?view='+sync.viewId+'&noalbum=1')}" style="flex:1;min-width:200px;font-family:monospace;font-size:13px"><button class="btn" data-act="share-copy" data-target="viewLinkNA">複製不含相簿的觀看連結</button></div>`:sync.viewErr?'<p class="err" style="margin:0">觀看連結還不能用：需要先更新 Firebase 的資料庫規則（見 Claude 的說明）。</p>':'<p class="muted cjk" style="margin:0;font-size:13px">產生中…</p>'}
    <p class="muted cjk" style="margin:10px 0 0;font-size:12.5px">只有拿到連結的人看得到這份行程，請不要公開張貼。結算幣別與天氣城市是每支手機各自的設定。</p>
    <div class="row" style="margin-top:10px"><button class="btn sm ghost danger" data-act="share-leave">這支手機停止共用</button></div>`}
 
@@ -1527,7 +1530,7 @@ function renderSync(err){
 /* Photos are keyed by the view id (trips/<viewId>ph) so view-only links can show them without learning the edit id. */
 const photoKey=v=>v+'ph';
 let ALBUM_URL='',PHOTOS={},photoRef=null,upDay=null,lbId=null,lbList=[];const FULL={};
-function watchPhotos(ref){photoRef=ref;ref.child('album').on('value',sn=>{const u=sn.val();ALBUM_URL=typeof u==='string'&&/^https:\/\/photos\.(google|app\.goo)\.[a-z.]+\//.test(u)?u:'';renderAlbum()},()=>{});
+function watchPhotos(ref){if(NOALBUM)return;photoRef=ref;ref.child('album').on('value',sn=>{const u=sn.val();ALBUM_URL=typeof u==='string'&&/^https:\/\/photos\.(google|app\.goo)\.[a-z.]+\//.test(u)?u:'';renderAlbum()},()=>{});
   ref.child('pt').on('value',sn=>{PHOTOS=sn.val()||{};renderPlan();renderAlbum();renderHome()},()=>{})}
 /* Photos imported from the shared Google Photos album keep only the image address (g); sizes come from Google's URL suffixes. */
 const gPage=pid=>ALBUM_URL?ALBUM_URL.replace(/\?/,'/photo/'+encodeURIComponent(pid)+'?'):'#';
@@ -1537,7 +1540,7 @@ function photosOf(date){return Object.entries(PHOTOS).filter(([k,p])=>p&&p.day==
 function phThumb(p){return `<button class="ph" data-act="photo-open" data-pid="${esc(p.id)}" title="${esc(p.cap||'')}"><img src="${esc(phSrc(p))}" alt="${esc(p.cap||'旅行照片')}" loading="lazy" referrerpolicy="no-referrer">${p.v?'<span class="vid">▶</span>':''}${p.by&&travelerById(p.by)?`<span class="by" style="background:${tColor(p.by)}"></span>`:''}</button>`}
 function notesOf(date){return (state.memories||[]).filter(n=>n.date===date).sort((a,b)=>(a.at||0)-(b.at||0))}
 function noteCard(n){return `<div class="note-card" style="border-left-color:${n.by?tColor(n.by):'var(--gold)'}"><div class="who"><b>${esc(n.by?tName(n.by):'旅伴')}</b><span class="sp"></span><button class="btn sm icon ghost" data-act="edit-note" data-id="${n.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon ghost danger" data-act="del-note" data-id="${n.id}" aria-label="刪除">${icon('i-del')}</button></div><p>${esc(n.text)}</p></div>`}
-function dayMemStrip(day){const ps=photosOf(day.date),ns=notesOf(day.date);
+function dayMemStrip(day){if(NOALBUM)return '';const ps=photosOf(day.date),ns=notesOf(day.date);
   return `<div class="day-mem"><h4>${icon('i-cam')}這天的回憶 <span class="muted num" style="font-size:12.5px">${ps.length} 張照片 · ${ns.length} 則心得</span></h4>
    ${ps.length?`<div class="ph-grid">${ps.slice(0,7).map(phThumb).join('')}${ps.length>7?`<a class="ph more" href="#album" data-album-day="${day.date}">+${ps.length-7}</a>`:''}</div>`:''}
    ${ns.slice(0,2).map(noteCard).join('')}
