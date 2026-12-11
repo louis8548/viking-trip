@@ -316,5 +316,36 @@
         "title": "Visit Nordfjord · The Lodal Catastrophes"
       }
     ]
+  },
+  {
+    "id": "nigardsbreen-advance",
+    "introduced": "2026-12-11",
+    "title": "吞下農莊的冰川",
+    "era": "小冰期 · 18 世紀上半葉",
+    "summary": "尼加斯冰川的名字來自一座農莊。十八世紀上半葉，冰川一路往前推進，最後把這座叫 Nigard 的農莊壓在冰下；今天它則一年年往後退，在身後留下一座湖。",
+    "body": [
+      "你們 6/13 要走上的尼加斯冰川（Nigardsbreen），是約斯特達爾冰原（Jostedalsbreen）往東南伸出的一條冰舌，名字取自山谷裡一座叫 Nigard 的農莊。冰川以農莊為名，背後卻是一段不太愉快的往事：這座農莊，正是被它壓垮的。",
+      "十四世紀到十九世紀，歐洲經歷了氣候偏冷的「小冰期」。挪威西部的冰川在這段時間普遍變長，到十八世紀中葉前後達到最大範圍。尼加斯冰川在 1700 年到 1748 年間往前推進了大約四公里，而 1741 至 1744 年的冬天又格外寒冷。冰川前進時，像推土機一樣把土石和田地一起推走，約斯特達爾山谷裡的 Nigard 農莊就這樣毀在冰下。當時還有畫家把冰川的推進畫了下來，成為今天研究冰川變化的線索。",
+      "冰川並不只是災難。山谷裡的居民很早就把冰原當成通道，趕著牛馬越過冰面，到東邊的市集去賣。十九世紀下半葉，觀光客開始來到這一帶，冰川從擋路的巨物，變成人們專程來看的風景。",
+      "十八世紀以後，尼加斯冰川大致一路後退，中間偶有短暫前進。如今冰舌前方是一座冰川湖 Nigardsbrevatnet，夏天有小船把遊客送到冰川邊。你們穿上冰爪走進那片藍色裂隙時，腳下的冰正是當年吞下農莊的那條冰川，只是它已經退回山上很遠了。"
+    ],
+    "places": [
+      "尼加斯冰川",
+      "Nigardsbreen",
+      "Breheimsenteret",
+      "冰川中心"
+    ],
+    "relation": "6/13 上午的尼加斯冰川健行，以及下午的 Breheimsenteret 冰川中心。",
+    "lookFor": "搭船過冰川湖時回頭看看谷地：湖的位置，就是冰川兩百多年前還壓著的地方。到冰川中心時，可以找找冰川歷年位置的對照資料。",
+    "sources": [
+      {
+        "url": "https://jostedalsbreen.no/en/historical-usage/",
+        "title": "Jostedalsbreen National Park · Historical usage"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Nigardsbreen",
+        "title": "Wikipedia · Nigardsbreen"
+      }
+    ]
   }
 ]
