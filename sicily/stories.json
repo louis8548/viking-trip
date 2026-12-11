@@ -194,5 +194,55 @@
     "url": "https://enjoysicilia.it/en/siracusa-area/siracusa/acquedotto-galermi-a-siracusa"
    }
   ]
+ },
+ {
+  "id": "agrigento-kolymbethra",
+  "introduced": "2026-12-11",
+  "places": [
+   "Giardino della Kolymbethra, Agrigento",
+   "科林貝特拉花園",
+   "Valle dei Templi, Agrigento",
+   "神殿之谷・協和神廟"
+  ],
+  "title": "戰俘挖的大池子：科林貝特拉花園",
+  "era": "前 480 年起 · 希臘城邦阿克拉加斯",
+  "summary": "神殿之谷的谷底有一座柑橘園。兩千五百年前，這裡是一座周長七斯塔德的人工大池，由迦太基戰俘開鑿，城裡的地下水道都通到這裡。",
+  "relation": "我們在這裡",
+  "body": [
+   "6/23 早上看完協和神廟，我們走下神殿之谷，進了科林貝特拉花園（Giardino della Kolymbethra）。四周是赫拉克勒斯神廟與狄奧斯庫里神廟的斷柱，谷底卻是一片濃綠：檸檬、柳橙、橄欖、杏仁、角豆樹和石榴，在乾熱的阿格里真托顯得很不真實。這片綠的祕密是水。",
+   "Kolymbethra 是希臘文的「池子、游泳池」。西元前 480 年，阿克拉加斯（今阿格里真托）的僭主特隆和敘拉古的革隆聯手，在北岸的希梅拉大敗迦太基人。西西里的希臘史家狄奧多羅斯在《歷史叢書》第 11 卷記下戰後的事：大批俘虜分給各城當公家的勞力，阿克拉加斯分到的最多，有些人家一戶就分到五百名。城裡用他們採石，蓋起巨大的神廟，也挖了地下的水道。",
+   "主持水道工程的人叫費阿克斯（Phaeax），所以這些岩石裡鑿出來的地道，後來就照他的名字叫「費阿克斯渠」（Phaeaces）。地道把雨水和泉水收集起來，一路流到谷底一座大池子。狄奧多羅斯說，池子周長七斯塔德（一斯塔德約一百八十公尺），深二十肘，引進河水與泉水，養了各式各樣的魚，供人食用與享樂，還有成群的天鵝停在水面，是城裡人遊樂的去處。",
+   "可是池子太大，沒人肯花錢清淤。狄奧多羅斯寫道，它後來被泥沙填平；因為土地太肥，人們乾脆在上面種起葡萄和各種果樹，收益很好。一座戰俘挖出來的公共大池，就這樣變成了果園。",
+   "中世紀阿拉伯人治理西西里時，把柑橘和一整套灌溉技術帶到島上：用蓄水池（gebbia）存水，再用小渠（saia）一畦一畦輪流放水。誰家今天輪到幾個時辰的水，是村裡最要緊的規矩之一。科林貝特拉後來歸教會所有，十九世紀成了壯遊（Grand Tour）旅人必訪的「神廟腳下的伊甸園」。",
+   "二十世紀後半，老農一個個離開，花園荒廢成垃圾和雜草堆。1999 年起，義大利國民信託 FAI 接手整理，把古老的柑橘品種和灌溉渠一條條救回來。今天園區約五公頃，分成柑橘林、杏仁橄欖林、地中海灌木叢、溪岸植物和岩生植物幾區，渠道裡流的水，有一部分還是兩千多年前那些地道送來的。",
+   "《石榴與王冠》第三集，厄蒙用一季共曬的硬地，換來半袋麥給守泉的人；阿栗說「誰家有得曬誰就掃」。西西里人分水、分地的辦法，從希臘人的公共大池到阿拉伯人的輪流放水，都是在講同一件事：資源不多的時候，怎麼讓大家看得見、分得公平。"
+  ],
+  "images": [
+   {
+    "file": "Il Giardino della Kolymbethra, Bene FAI nella Valle dei Templi di Agrigento.jpg",
+    "caption": "科林貝特拉花園，FAI 管理的神殿之谷谷底果園",
+    "after": 0
+   },
+   {
+    "file": "Giardino della Kolymbetra Agrigento.JPG",
+    "caption": "花園裡的柑橘與橄欖。古代這裡是一座養魚、棲天鵝的人工大池",
+    "after": 3
+   }
+  ],
+  "lookFor": "找找園裡的灌溉小渠和石砌水口，順著水聲走，看水從哪個岩壁的洞口流出來；園區也有導覽可以下到古代的地下水道（hypogea）。抬頭往上看，赫拉克勒斯神廟和狄奧斯庫里神廟的柱子就在谷邊。",
+  "sources": [
+   {
+    "title": "The Kolymbetra Garden in the Valley of the Temples（Parco Valle dei Templi）",
+    "url": "https://www.lavalledeitempli.it/en/?p=9493"
+   },
+   {
+    "title": "Kolymbethra Garden（FAI – Fondo per l'Ambiente Italiano）",
+    "url": "https://fondoambiente.it/kolymbethra-garden-eng"
+   },
+   {
+    "title": "The Power of Urban Water: Akragas and Diodorus 11.25（Austria-Forum web-book）",
+    "url": "https://austria-forum.org/web-books/powerofurbanwater00en2020isds/000180"
+   }
+  ]
  }
 ]
