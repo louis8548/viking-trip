@@ -1,0 +1,12 @@
+TITLE_PLACE: Ortigia · Scala dei Turchi
+TARGET: 150
+Porto Grande di Siracusa | 錫拉庫薩・大港的早晨 | 0:6
+Tempio di Apollo | 阿波羅神廟遺址 | 1 2:5
+Vie di Ortigia | 奧提伽島街巷 | 3:5
+Lungomare di Ortigia | 奧提伽濱海步道 | 4:6 5:5 6:5 7:6
+Castello Maniace | 馬尼亞切城堡 | 8:5 9:6 10
+Fonte Aretusa | 阿瑞圖薩泉 | 11:6
+Piazza Duomo | 錫拉庫薩主教座堂廣場 | 12:7 13:5 14 16:6 17:6
+Statua di Archimede | 阿基米德像 | 18
+Verso la Scala dei Turchi | 沿海岸前往土耳其階梯 | 27:9
+Scala dei Turchi | 土耳其階梯（很像野柳！） | 25:5 19 20 22 24 28:8
