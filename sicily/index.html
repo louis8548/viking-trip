@@ -1671,7 +1671,7 @@ function renderDrama(){const L=$('#dList');if(!L)return;
       <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
       <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${dramaBody(e)}</div>
       ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.trip?`<aside class="story-look"><h4>和這趟旅程的連結</h4><p>${esc(e.trip)}</p></aside>`:''}${e.trivia?`<p class="note"><b>歷史冷知識：</b>${esc(e.trivia)}</p>`:''}${e.cast?`<p class="note"><b>人物關係：</b>${esc(e.cast)}</p>`:''}${e.note?`<p class="note"><b>史實對照：</b>${esc(e.note)}</p>`:''}
-      ${storySources(e)}${e.credit?`<p class="note">編劇：${esc(e.credit)}</p>`:''}</details></article>`}).join('')}
+      ${storySources(e)}</details></article>`}).join('')}
 function dramaImg(im){const file=String(im.file||'');const src=im.url&&/^https:\/\//.test(im.url)?im.url:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=900';
   const page=im.page||(file?'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_')):src);
   return `<figure class="ep-fig"><img src="${esc(src)}" alt="${esc(im.caption||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${esc(im.caption||'')} · <a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>`}
