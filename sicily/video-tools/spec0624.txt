@@ -1,0 +1,11 @@
+TITLE_PLACE: Cefalù · Monreale · Trapani
+TARGET: 90
+Cefalù | 切法盧老城 | 1
+Lavatoio Medievale | 中世紀洗衣池 | 2:5 3
+Bastione di Capo Marchiafava | 海邊的古城牆 | 4 5:6
+Duomo di Cefalù | 切法盧主教座堂 | 6:2 7 8:5
+Vicoli di Cefalù | 老城巷弄 | 9:4
+Pranzo a Cefalù | 切法盧的午餐 | 10:5 11:5
+Duomo di Monreale | 王室山主教座堂廣場 | 12 13 14:4 15:6
+Verso Trapani | 往西開向特拉帕尼 | 16:5
+Trapani | 特拉帕尼的傍晚 | 17:6
