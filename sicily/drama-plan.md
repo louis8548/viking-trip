@@ -7,7 +7,7 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 - 2026-12-09 Yi Ru 決定：以這份文件為正本（八季架構）。劇情、人物、季度、集數、標題、伏筆，一律以文件的最新版本為準。
 - 連載每晚依序接力（台灣時間，Yi Ru 2026-12-13 確認）：18:00 ChatGPT 起稿、18:30 Gemini 複核深化、20:00 Claude 綜合定稿並同步正本、分冊與網站。原文追加到文件的「正式原文、摘要與擴寫存檔」。
 - Yi Ru 2026-12-09 指示：「請你綜合參考並補充詳細劇情，適時補充圖片」。所以 Claude 的工作是綜合文件大綱、交接索引、ChatGPT 原文與可靠史料，主動補充詳細劇情（場景、對白、心理、政治權謀與感情線的細節、史料背景），寫成網站版放進 `sicily/drama.json`，每集 1–3 張圖。主線、人物關係、季度與伏筆仍依文件，不另立主線。
-- 當天的集數：文件有正式原文就以它為底綜合改寫；只有摘要就依摘要寫；到 21:47 文件還沒有當天這集，Claude 依文件的大綱、交接索引與前集預告自己寫好當天這集，在 drama.json 加 `"pending_original": true`（只在資料欄位標記，讀者看得到的 note 不寫「原文待補」）。之後文件出現該集原文時，下一次執行要把網站版改寫成與原文一致（保留補充的細節），移除 pending_original，並在下方修正紀錄記一筆。
+- 當天的集數：文件有正式原文就以它為底綜合改寫；只有摘要就依摘要寫；到 Claude 執行時（20:00）文件還沒有當天這集，Claude 依文件的大綱、交接索引與前集預告自己寫好當天這集，在 drama.json 加 `"pending_original": true`（只在資料欄位標記，讀者看得到的 note 不寫「原文待補」）。之後文件出現該集原文時，下一次執行要把網站版改寫成與原文一致（保留補充的細節），移除 pending_original，並在下方修正紀錄記一筆。
 - 網站資料：`sicily/drama.json`（八點檔）、`sicily/stories.json`（歷史故事，可有 images）。網站：https://louis8548.github.io/viking-trip/sicily/
 
 ## 2026-12-12 起的新做法（Yi Ru：「共同檔案目前是ChatGPT, gemini, Claude合作擴寫，請綜合改寫，並同步至網站」「檔案原文同步更動」「請刪除正文及網站中描述擴寫GPT.gemini內容的備註」）
