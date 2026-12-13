@@ -298,5 +298,55 @@
     "url": "https://edizionicafoscari.unive.it/en/edizioni4/riviste/axon/2017/1/iscrizioni-del-teatro-di-siracusa/"
    }
   ]
+ },
+ {
+  "id": "siracusa-ear-of-dionysius",
+  "introduced": "2026-12-13",
+  "places": [
+   "Orecchio di Dionisio",
+   "狄奧尼修斯之耳",
+   "Latomia del Paradiso",
+   "Parco Archeologico della Neapolis, Siracusa",
+   "尼亞波利考古公園"
+  ],
+  "title": "隔牆有耳：狄奧尼修斯之耳與卡拉瓦喬",
+  "era": "古希臘採石場；1608 年卡拉瓦喬命名 · 錫拉庫薩",
+  "summary": "錫拉庫薩尼亞波利考古公園裡，有一道高約 23 公尺、深約 65 公尺的石灰岩洞，洞口像一隻豎起來的耳朵，裡頭輕聲說話也聽得見回音。傳說僭主狄奧尼修斯一世把囚犯關在這裡，躲在上方偷聽他們的密謀。這個名字，是 1608 年逃亡到錫拉庫薩的畫家卡拉瓦喬取的。",
+  "relation": "我們在這裡",
+  "body": [
+   "6/22 早上，我們走進尼亞波利考古公園，在看希臘劇場之前，先經過一片長滿樹木的深谷，那是「天堂採石場」（Latomia del Paradiso）。谷底北側的崖壁上，裂開一道又高又窄的洞口，上窄下寬，微微彎曲，像一隻豎起來的耳朵，這就是「狄奧尼修斯之耳」（Orecchio di Dionisio）。",
+   "這個洞高約 23 公尺，往崖壁裡延伸約 65 公尺，平面彎成一個不太規則的 S 形，頂部收成尖拱。它不是天然山洞，而是古代採石留下的空間：石匠先從上方沿著一條輸水道開鑿，再順著石灰岩的岩層往下、往兩側挖寬，牆上至今還看得到鑿痕和取下石塊的痕跡。旁邊的「繩匠洞」（Grotta dei Cordari）也是同一類採石洞，後來曾有製繩匠在裡面搓麻繩，因此得名。",
+   "洞裡的聲音特別響。站在裡頭輕輕拍一下手、說一句悄悄話，回音就沿著彎曲的石壁一路傳開。於是有了那個流傳最廣的傳說：前 4 世紀統治敘拉古的僭主狄奧尼修斯一世，把政敵和戰俘關在這座採石場裡，自己躲在洞頂的一個小開口偷聽，囚犯在底下說的每一句密謀，都逃不過他的耳朵。另一個更陰森的版本說，他特地把洞鑿成這個形狀，好放大受刑者的哀號。這兩個說法都只是傳說，沒有古代史料能證明。",
+   "那麼「耳朵」這個名字是誰取的？1608 年秋天，畫家卡拉瓦喬（Caravaggio）從馬爾他的監獄逃出來，躲到錫拉庫薩。當地的學者兼考古愛好者文森佐．米拉貝拉（Vincenzo Mirabella）帶他去看這個洞，跟他講了狄奧尼修斯偷聽囚犯的故事。卡拉瓦喬說，這座監獄是照著耳朵的樣子造的。米拉貝拉在記錄錫拉庫薩古蹟的著作裡寫下了這件事，從此「狄奧尼修斯之耳」就成了它的名字。",
+   "卡拉瓦喬在錫拉庫薩只待了大約兩個月，留下一幅大畫《聖露西亞的埋葬》（Seppellimento di Santa Lucia）。聖露西亞是錫拉庫薩的守護聖人，這幅畫在 1608 年 12 月 13 日，也就是她的節日當天公開展示，那時畫家已經匆匆離開了這座城。今天剛好是 12 月 13 日，錫拉庫薩人照例會抬著聖露西亞的銀像遊行。",
+   "《石榴與王冠》第五集〈開著門的一瓢〉裡，婚宴清晨那句「今天換了新娘」，是隔著一扇門板說出來的，聽見的人看不見說話的人，只記得門閂咚的一聲。兩千多年前的錫拉庫薩人，也相信石牆後面有一隻耳朵在聽。隔著牆聽見的話，往往比當面說的更讓人睡不著。"
+  ],
+  "images": [
+   {
+    "file": "Orecchio di Dionisio (Siracusa).jpg",
+    "caption": "狄奧尼修斯之耳的洞口，上窄下寬，像一隻豎起來的耳朵",
+    "after": 1
+   },
+   {
+    "file": "Burial of Saint Lucy-Caravaggio (1608).jpg",
+    "caption": "卡拉瓦喬《聖露西亞的埋葬》（1608）。他在錫拉庫薩避難期間畫成，1608 年 12 月 13 日聖露西亞節公開展示",
+    "after": 4
+   }
+  ],
+  "lookFor": "走進洞裡，站到彎道的地方輕聲說一句話，聽聽回音怎麼沿著石壁傳開。再抬頭看洞頂：傳說中狄奧尼修斯偷聽的那個小開口，就在高處。出洞後往右走幾步，就是繩匠洞。",
+  "sources": [
+   {
+    "title": "Ear of Dionysius（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Denis's_Ear"
+   },
+   {
+    "title": "Ear of Dionysus in Syracuse（enjoysicilia.it）",
+    "url": "https://www.enjoysicilia.it/en/siracusa-area/siracusa/orecchio-dionisio-siracusa/"
+   },
+   {
+    "title": "Quando Siracusa fu il rifugio di Caravaggio（Balarm）",
+    "url": "https://www.balarm.it/news/quando-siracusa-fu-il-rifugio-di-caravaggio-fu-lui-a-dare-il-nome-all-orecchio-di-dionisio-126446"
+   }
+  ]
  }
 ]
