@@ -347,5 +347,35 @@
         "title": "Wikipedia · Nigardsbreen"
       }
     ]
+  },
+  {
+    "id": "hardanger-fiddle",
+    "introduced": "2026-12-13",
+    "title": "哈丹格提琴：會跟著共鳴的八根弦",
+    "era": "17–19 世紀",
+    "summary": "沿著哈丹格峽灣的果園公路，誕生了挪威最有代表性的民間樂器哈丹格提琴。它曾被當成「魔鬼的樂器」燒掉，後來又靠一位卑爾根小提琴家登上音樂廳。",
+    "body": [
+      "哈丹格提琴（Hardingfele）乍看像一把普通的小提琴，細看卻不一樣：琴頭常刻成龍頭或獅頭，琴身用貝母鑲嵌，再以墨線畫滿藤蔓花紋（稱為 rosing）。最特別的是指板底下還藏著四、五根「共鳴弦」。演奏者只拉上面四根弦，底下的弦會跟著振動，讓琴聲帶著一層像峽灣回音般的嗡鳴。",
+      "目前已知最古老的一把哈丹格提琴，是 1651 年前後出自哈丹格地區的「Jaastad 提琴」，現藏於卑爾根大學博物館。在鄉間，提琴手是婚禮和節慶的靈魂人物，一首首 slått（舞曲）靠師徒口耳相傳，很多曲子據說是從瀑布底下的水精（fossegrimen）那裡學來的。",
+      "十九世紀，虔信派復興運動席捲挪威鄉間，有些傳道者把提琴和舞蹈視為誘人墮落的罪，不少琴因此被藏起來，甚至被燒掉。扭轉形勢的是卑爾根出身的小提琴家歐雷・布爾（Ole Bull）。1849 年他在卑爾根舉辦音樂會，請來泰勒馬克的鄉村提琴手「磨坊少年」（Myllarguten）同台，讓城市聽眾第一次正視這種鄉間音樂。",
+      "今天，哈丹格提琴是挪威民俗音樂比賽與婚禮的常客。開車沿 Fv7 穿過哈丹格峽灣的果園，經過哈丹格大橋時，不妨想像這片土地上的婚禮曾經靠一把八弦琴，從黃昏拉到天亮。"
+    ],
+    "places": [
+      "哈丹格",
+      "Hardanger",
+      "Øystese"
+    ],
+    "relation": "Fv7 果園公路與哈丹格大橋正位於這種提琴的故鄉，卑爾根大學博物館則收藏著最古老的一把。",
+    "lookFor": "留意當地紀念品店或博物館裡琴頭刻成獸頭、琴身有貝母鑲嵌的提琴；在 Øystese 一帶也可能看到民俗音樂活動的海報。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Hardanger_fiddle",
+        "title": "Hardanger fiddle – Wikipedia"
+      },
+      {
+        "url": "https://www.thestrad.com/for-subscribers/norwegian-wood-the-history-of-the-hardanger-fiddle/16958.article",
+        "title": "Norwegian Wood: The history of the Hardanger fiddle – The Strad"
+      }
+    ]
   }
 ]
