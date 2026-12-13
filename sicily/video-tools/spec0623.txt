@@ -1,0 +1,12 @@
+TITLE_PLACE: Agrigento · Cefalù
+Valle dei Templi | 神殿之谷・入口 | 0
+Tempio di Giunone | 朱諾神廟 | 2 3 4 5:5 6
+Via Sacra | 聖道 | 7 8 9 10
+Tempio della Concordia | 協和神廟 | 11 12 13:6 14
+Icaro caduto | 墜落的伊卡洛斯 | 43:5 15:3
+Giardino della Kolymbethra | 科林貝特拉花園 | 16 17 18 19
+Tempio di Ercole | 海克力斯神廟 | 20 21 22 24 25
+Tempio di Zeus Olimpico | 奧林匹亞宙斯神廟遺址 | 26 27 28 29 30 31
+Tempio dei Dioscuri | 狄奧斯庫里神廟 | 32 33 35
+Verso Cefalù | 沿北岸開往切法盧 | 36:5 37:5 38:5 39
+Spiaggia di Cefalù | 切法盧海灘的夕陽 | 40 41 42:7
