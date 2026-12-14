@@ -15,7 +15,7 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 > 以讀者第一次閱讀就能理解情節為原則，保留值得推敲的權謀與伏筆，避免連基本劇情都需要額外解釋。
 > 共同檔案是由 1. chatgpt 2. gemini 3. claude 依序合作擴寫
 > 週一 chatgpt 08:00, Gemini 09:00, Claude 10:00撰寫，請每日檢視有無bug, 句子有無通順，並綜合改寫
-> 網路上架時間照舊（＝每天 20:00 上架當天一集）
+> 網路上架時間照舊（＝每天 20:00 上架當天一集，Yi Ru 12/14 在決策卡上定案）
 > 並同步更新於原檔案/網站中
 > 並刪除正文及網站中 描述擴寫GPT.gemini內容的備註!
 
