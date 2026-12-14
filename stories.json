@@ -25,7 +25,11 @@
         "url": "https://hanseatiskemuseum.museumvest.no/velkommen-til-schotstuene",
         "title": "漢薩博物館 · Schøtstuene"
       }
-    ]
+    ],
+    "image": {
+      "file": "Bryggen i Bergen refleksjoner.jpg",
+      "caption": "卑爾根布呂根的木造商館倒映在港灣裡"
+    }
   },
   {
     "id": "stockfish",
@@ -41,7 +45,23 @@
     "places": [
       "魚市場",
       "Fish Market"
-    ]
+    ],
+    "relation": "6/10 上午逛卑爾根魚市場時就能看到；布呂根的漢薩博物館也講這段鱈魚乾貿易。",
+    "lookFor": "在魚市場找找成束、硬得像木板的灰白色鱈魚乾，和旁邊的鹹鱈魚（klippfisk）比一比：鱈魚乾只靠風乾，鹹鱈魚則是先抹鹽再曬乾。逛布呂根時，想像這些魚乾從北方的船上卸下、堆進木造倉庫的樣子。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Stockfish",
+        "title": "Wikipedia：Stockfish"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Bryggen",
+        "title": "Wikipedia：Bryggen"
+      }
+    ],
+    "image": {
+      "file": "Codfish Drying Flake, Å i Lofoten 20150608 1.jpg",
+      "caption": "羅浮敦群島 Å 村的鱈魚曬架（2015 年攝）"
+    }
   },
   {
     "id": "fantoft",
@@ -63,7 +83,11 @@
         "url": "https://en.visitbergen.com/things-to-do/fantoft-stave-church-p824893",
         "title": "Visit Bergen · 凡托夫木板教堂歷史"
       }
-    ]
+    ],
+    "image": {
+      "file": "Stave church Fantoft.jpg",
+      "caption": "卑爾根的凡托夫木板教堂"
+    }
   },
   {
     "id": "rollo-alesund",
@@ -80,7 +104,23 @@
       "奧勒松",
       "Ålesund",
       "Fjellstua"
-    ]
+    ],
+    "relation": "6/16 下午到奧勒松，運河邊午餐後上 Fjellstua 觀景台；羅洛像在觀景台山腳下的市立公園。",
+    "lookFor": "從 Fjellstua 下山時可以順路到市立公園（Byparken）找那座羅洛雕像，看看底座上的文字與年份；再從觀景台俯瞰默勒一帶的島嶼，想像傳說中羅洛家族的據點就在這片海上。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Rollo",
+        "title": "Wikipedia：Rollo"
+      },
+      {
+        "url": "https://www.visitnorway.com/listings/gange-rolv/235151/",
+        "title": "Visit Norway：Gange Rolv"
+      }
+    ],
+    "image": {
+      "file": "Vista de Ålesund desde Aksla, Noruega, 2019-09-01, DD 16.jpg",
+      "caption": "從艾克斯拉山俯瞰奧勒松，羅洛像就在山腳下的市立公園"
+    }
   },
   {
     "id": "trollstigen",
@@ -96,7 +136,23 @@
     "places": [
       "精靈之路",
       "Trollstigen"
-    ]
+    ],
+    "relation": "6/15 下午開車上精靈之路。",
+    "lookFor": "在山頂的觀景平台往下看，數一數山壁上的髮夾彎，再找旁邊奔流而下的 Stigfossen 瀑布；路旁的「小心山妖」交通標誌也是熱門的拍照點。對面的山峰有些就以國王、皇后和主教命名。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Trollstigen",
+        "title": "Wikipedia：Trollstigen"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Troll",
+        "title": "Wikipedia：Troll"
+      }
+    ],
+    "image": {
+      "file": "Trollstigen HochPanno.jpg",
+      "caption": "精靈之路的髮夾彎山路"
+    }
   },
   {
     "id": "kaupang-trade",
@@ -150,7 +206,11 @@
         "url": "https://en.visitbergen.com/things-to-do/fantoft-stave-church-p824893",
         "title": "Visit Bergen · 凡托夫木板教堂"
       }
-    ]
+    ],
+    "image": {
+      "file": "Osebergskipet 2016.jpg",
+      "caption": "歐瑟堡船，原陳列於奧斯陸維京船博物館（2016 年攝）"
+    }
   },
   {
     "id": "alesund-1904",
@@ -173,7 +233,11 @@
         "url": "https://www.fjordnorway.com/en/inspiration/alesund--the-art-nouveau-town",
         "title": "Fjord Norway · 奧勒松新藝術城市"
       }
-    ]
+    ],
+    "image": {
+      "file": "General view, Ålesund, Norway LOC 3174173093.jpg",
+      "caption": "大火前的奧勒松全景（19 世紀末彩色照相版，美國國會圖書館藏）"
+    }
   },
   {
     "id": "munch-scream",
@@ -195,7 +259,11 @@
         "url": "https://www.munch.no/en/The-Scream/where-can-i-see-the-scream/",
         "title": "MUNCH · 《吶喊》在哪裡展出？"
       }
-    ]
+    ],
+    "image": {
+      "file": "Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg",
+      "caption": "孟克《吶喊》，1893 年，挪威國家美術館藏"
+    }
   },
   {
     "id": "flamsbana",
@@ -226,7 +294,11 @@
         "url": "https://www.visitflam.com/",
         "title": "Visit Flåm"
       }
-    ]
+    ],
+    "image": {
+      "file": "Flåmsbana - Crowned the most beautiful train journey in the world (31720075501).jpg",
+      "caption": "行駛在山谷間的弗洛姆鐵路列車"
+    }
   },
   {
     "id": "vigeland-park",
@@ -255,7 +327,11 @@
         "url": "https://vigeland.museum.no/en",
         "title": "The Vigeland Museum"
       }
-    ]
+    ],
+    "image": {
+      "file": "NOR-2016-Frogner Park-Vigeland Installation-The Monolith.jpg",
+      "caption": "維格蘭雕塑公園的「生命之柱」（2016 年攝）"
+    }
   },
   {
     "id": "valldal-olav",
@@ -315,7 +391,11 @@
         "url": "https://www.nordfjord.no/en/lodal-catastrophies",
         "title": "Visit Nordfjord · The Lodal Catastrophes"
       }
-    ]
+    ],
+    "image": {
+      "file": "Summer evening at Lovatnet, Stryn, Norway, 2013 June - 3.jpg",
+      "caption": "夏夜的羅恩湖（2013 年 6 月攝）"
+    }
   },
   {
     "id": "nigardsbreen-advance",
