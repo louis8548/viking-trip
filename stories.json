@@ -377,5 +377,34 @@
         "title": "Norwegian Wood: The history of the Hardanger fiddle – The Strad"
       }
     ]
+  },
+  {
+    "id": "steinsdalsfossen-kaiser",
+    "introduced": "2026-12-14",
+    "title": "斯坦達爾瀑布：德國皇帝每年夏天都來看的水簾",
+    "era": "1699 年至今",
+    "summary": "6/11 自駕第一站的斯坦達爾瀑布，相傳在 1699 年河道改道後才出現。從 1889 年起，德皇威廉二世幾乎每年夏天都坐船來看它，直到第一次世界大戰爆發。",
+    "body": [
+      "斯坦達爾瀑布（Steinsdalsfossen）位在哈丹格峽灣北岸的史坦內村，離諾爾黑姆松（Norheimsund）大約兩公里，總落差約 46 公尺，主瀑布約 20 公尺。它的水來自山上海拔 814 公尺的米克拉湖（Myklavatnet）。挪威的地方自然史記載，這道瀑布是在 1699 年河水另找新路之後才形成的，算起來還不到三百五十歲，在動輒以冰河時代計年的峽灣地形裡，算是很年輕的景點。",
+      "讓它出名的是一位外國皇帝。德意志皇帝威廉二世熱愛挪威峽灣，從 1889 年起，幾乎每年夏天都搭皇家遊艇北上巡遊。據記載，他除了兩年以外，年年都來斯坦達爾瀑布，一直持續到 1914 年第一次世界大戰爆發才中斷。當地也因此有人把它叫作「威廉皇帝瀑布」。皇帝年年造訪，也讓哈丹格峽灣在歐洲更加出名。",
+      "這道瀑布最特別的地方，是步道一路繞到水簾後方，人可以站在瀑布背後，身上幾乎不會淋濕。如今它每年大約有三十萬名訪客，是挪威最熱門的景點之一。2000 年德國漢諾威世界博覽會上，挪威館還做了一座 15 公尺高的斯坦達爾瀑布複製品，由藝術家瑪麗安娜．赫斯克（Marianne Heske）設計。"
+    ],
+    "places": [
+      "斯坦達爾瀑布",
+      "Steinsdalsfossen",
+      "Norheimsund"
+    ],
+    "relation": "6/11 哈丹格峽灣自駕的第一個景點，早上 10 點多抵達。",
+    "lookFor": "走到瀑布背後回頭看峽灣，水簾後的視角就是當年遊客最愛的明信片角度。6 月正是融雪季，水量最大。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Steinsdalsfossen",
+        "title": "Wikipedia：Steinsdalsfossen"
+      },
+      {
+        "url": "https://www.world-of-waterfalls.com/waterfalls/norway-steinsdalsfossen/",
+        "title": "World of Waterfalls：Steinsdalsfossen"
+      }
+    ]
   }
 ]
