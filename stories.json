@@ -29,7 +29,8 @@
     "image": {
       "file": "Bryggen i Bergen refleksjoner.jpg",
       "caption": "卑爾根布呂根的木造商館倒映在港灣裡"
-    }
+    },
+    "relation": "6/9 晚上抵達卑爾根後先漫步布呂根；6/10 早上參觀漢薩博物館與舒特斯圖恩。"
   },
   {
     "id": "stockfish",
@@ -87,7 +88,8 @@
     "image": {
       "file": "Stave church Fantoft.jpg",
       "caption": "卑爾根的凡托夫木板教堂"
-    }
+    },
+    "relation": "6/10 中午穿過森林步道參觀凡托夫木板教堂。"
   },
   {
     "id": "rollo-alesund",
@@ -237,7 +239,8 @@
     "image": {
       "file": "General view, Ålesund, Norway LOC 3174173093.jpg",
       "caption": "大火前的奧勒松全景（19 世紀末彩色照相版，美國國會圖書館藏）"
-    }
+    },
+    "relation": "6/16 下午到奧勒松，運河邊和 Fjellstua 觀景台看到的新藝術風格街區，就是大火後重建的。"
   },
   {
     "id": "munch-scream",
@@ -263,7 +266,8 @@
     "image": {
       "file": "Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg",
       "caption": "孟克《吶喊》，1893 年，挪威國家美術館藏"
-    }
+    },
+    "relation": "6/18 奧斯陸藝術日中午參觀孟克美術館。"
   },
   {
     "id": "flamsbana",
@@ -486,5 +490,38 @@
         "title": "World of Waterfalls：Steinsdalsfossen"
       }
     ]
+  },
+  {
+    "id": "fossli-grieg",
+    "introduced": "2026-12-15",
+    "title": "福斯利旅館：葛利格在瀑布邊寫民歌",
+    "era": "1880 年代至今",
+    "summary": "6/11 下午看沃林格大瀑布時，懸崖邊那棟白色木造旅館已經在那裡一百多年。1896 年夏天，作曲家葛利格住在這裡，在一架萊比錫製的鋼琴上完成了《挪威民歌》作品 66。",
+    "body": [
+      "沃林格大瀑布（Vøringsfossen）從哈當厄高原的邊緣一口氣落進莫博達倫（Måbødalen）峽谷，落差約 182 公尺。1880 年代，想上到瀑布頂端只能走一條步道。山下的農夫奧拉．加倫（Ola L. Garen）聽來訪的英國遊客說，要是在瀑布邊蓋一間旅館，一定會成為世界級的景點。他把這句話當真了。",
+      "問題是建材怎麼上山。加倫為了讓馬匹把木料一趟趟拉上莫博達倫，先修了一條新路，取名「木料路」（Tømmerløypet）。旅館在 1887 年迎來第一批客人，1891 年全部完工；開張時從艾德峽灣（Eidfjord）上來沒有車路，客人只能徒步或坐馬車。",
+      "最有名的房客是作曲家愛德華．葛利格（Edvard Grieg）。1896 年夏天他住在福斯利，在旅館裡一架萊比錫 Zimmermann 工廠製造的鋼琴上，完成了作品 66《挪威民歌》的鋼琴改編，把山谷裡流傳的歌謠寫成十九首小曲。那架鋼琴至今還在旅館裡。旅館也一直由加倫家族經營，現在已傳到創辦人的曾孫，第四代。"
+    ],
+    "places": [
+      "沃林格大瀑布",
+      "Vøringsfossen",
+      "Fossli"
+    ],
+    "relation": "6/11 下午 3 點左右到沃林格大瀑布，停車場旁的觀景台就在福斯利旅館腳下。",
+    "lookFor": "站在觀景台上回頭看，崖邊那棟白色的老旅館就是福斯利。若旅館開著（每年約 5 月中到 9 月中），可以進大廳找找葛利格彈過的那架鋼琴。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Fossli_Hotel",
+        "title": "Wikipedia：Fossli Hotel"
+      },
+      {
+        "url": "https://hardangerfjord.com/en/eidfjord/accommodation/fossli-hotel-792423",
+        "title": "Visit Hardangerfjord：Fossli Hotel"
+      }
+    ],
+    "image": {
+      "file": "Vøringfossen.jpg",
+      "caption": "沃林格大瀑布從哈當厄高原邊緣落入莫博達倫峽谷"
+    }
   }
 ]
