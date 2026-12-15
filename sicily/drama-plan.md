@@ -81,7 +81,8 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
   - 參考：冰與王冠總目錄 1AewCJugA33bPbmPhIkoNPhRokfrqn0dZ0urrZhF7FiE（約 40 KB：規則、每季一行直達連結、每集一行 `EPxx 標題｜集型場數（字數） 連結#heading`），各季一冊（檔首「返回共用總目錄」連結，每集 `## EPxx｜日期｜標題`，場名 `#### 一、…`）。
   - 石榴與王冠：正本 1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg 保留原網址，改當「總目錄」（設定、規則、八季索引、每集直達連結、交接與審查紀錄），正文移出。第一季分冊 1qZzlcx-YW01g_0SG4IK5VyAqKzvZuGXhebprgy-MoT8 恢復使用（撤下 Gemini 的「歸檔停用」橫幅），改名「石榴與王冠｜第一季｜EP001–022｜恩納的兩個新娘」，依集序排好 EP001–EP022 定稿。第二季起每季新開一冊（EP023 起）。
   - 順序：先把分冊排好並逐集核對與正本一致，總目錄的每集連結指向分冊，最後才把正本裡的正文刪掉（Google 文件版本紀錄可回復）。EP020–EP022 合併改寫稿直接寫進分冊正確位置。
-  - 分冊目前也亂序（EP012 重複、EP016 只剩標題、EP014 空），重排需逐集搬移，分幾晚完成；搬完前正本仍是準。
+  - **2026-12-16 07:10 完成（Gemini 請求「完成分冊的排序，參考冰與王冠的格式」）**：比照《冰與王冠》現行正式冊，第一季拆成「第一季目錄＋週文件」，每份最多七集：目錄 https://docs.google.com/document/d/1qZzlcx-YW01g_0SG4IK5VyAqKzvZuGXhebprgy-MoT8（原分冊網址）；第01週 EP001–005 https://docs.google.com/document/d/1qcrLg85CQAMBKGRWv4JQK4FV9J0Jf1O3WDzGHzXspdw；第02週 EP006–012 https://docs.google.com/document/d/1xIlf7CkFefCJzi2--AEvqAZFtfTZC6iwdkE9o8pN_RU；第03週 EP013–019 https://docs.google.com/document/d/17uealjgipnsQG_GJtL5mx5hpP4y45o9MfGYxsQCFuak；第04週 EP020–022 https://docs.google.com/document/d/1Uemis6kuT-La9BOS7S_nGmSORDlrgKuhBX-2O_2Y4KQ；第二季第05週 EP023–026 https://docs.google.com/document/d/12cKKKq-BYItukRLPgiZVKVB1nFSxw8B-PWrtQrw-q-o（待撰寫標題行）。格式：H1 週名、返回目錄連結、每集 H2「EP000｜YYYY-MM-DD｜集名」、場次與附錄 H3。正本已刪第一季正文，只留連結，改當共用總目錄（設定、規範、交接、審查紀錄）。唯讀備份：拆冊前正本 https://docs.google.com/document/d/1pIBxP8A1gN8n8lLhMya1-AR24R5LyGD7YSvn8bSHIPE、舊單一分冊 https://docs.google.com/document/d/1B0ktElPpTOQEZ5MH5eVlE9NBBorv0IFJMwiPTu7jnu0。
+  - **從此正文的「正本」是週文件**：本檔所有寫「正本該集正式原文」「正本與當季分冊」的步驟，一律改讀改寫該集所在的週文件；網站上架以週文件最新定稿為準；交接索引、審查紀錄、已刊勘誤仍寫在總目錄。每週一 Claude 先開下週週文件（放「EPxxx｜日期｜（待撰寫）」標題行），並把連結加進總目錄與第一季（或當季）目錄。建立方式：本機產生 HTML（h1/h2/h3/p），用 Drive create_file 上傳轉成 Google 文件，再 read_doc 逐段核對。
 - **第一季收尾：摩爾版＋馬庫斯版合併改寫（Yi Ru 2026-12-15 16:22 決策卡選「照大綱合併改寫」，取代下方「改用馬庫斯版」的第 1、3 點；12/28 前三集全部定稿）**
   - 舊摩爾版全文存於 /mnt/project-files/drama/moor-version-EP020-022.txt，馬庫斯原稿存於 marcus-version-EP020-022-orig.txt，可取用段落。
   - 角色：馬庫斯＝河谷鎮豐穗糧行東家、幕後主使；摩爾＝馬庫斯的心腹管家，出面跑腿與接頭。全季正式審判只有一次（EP020 長老棚審卡倫）。
@@ -177,7 +178,7 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 ## Claude 擴寫版分冊（2026-12-09 Yi Ru 指示）
 - 2026-12-12 起：分冊各集標題只寫「EPxxx／SxxExx｜日期｜標題」，不加「Claude 擴寫版，非原文」；正文與正本正式原文、網站逐字一致；「史實對照」只寫史料／傳說／推測／創作，不寫擴寫說明。劇情檢查紀錄照舊保留在集末。
 - 每季一份 Google 文件「石榴與王冠｜第N季｜EPxxx–yyy｜Claude 擴寫版」，網站版刊出後把當集全文（含配圖說明與 Commons 連結、下集預告、史實對照、人物關係、冷知識、參考來源、劇情檢查）追加進去。擴寫版不取代正式原文。
-- 第一季：https://docs.google.com/document/d/1qZzlcx-YW01g_0SG4IK5VyAqKzvZuGXhebprgy-MoT8 （EP001–022）。下一季開播時再建新分冊。
+- 第一季目錄：https://docs.google.com/document/d/1qZzlcx-YW01g_0SG4IK5VyAqKzvZuGXhebprgy-MoT8 （EP001–022 分四份週文件，見「總目錄＋分季分冊」）。之後每週一份週文件。
 - 寫完分冊後，更新正本文件：交接索引的「網站同步」行（集號、字數、配圖、分冊連結）、「已刊勘誤｜」那行、每日劇情審查紀錄追加一筆「日期 EPxxx 刊後核對（Claude）｜已核對｜已修正｜待查｜下集承接」。當晚若修了原文錯誤，同步改正本原文，並在審查紀錄的「已修正」欄寫明原刊文字與修正後文字。
 
 ## 每日歷史故事（2026-12-09 Yi Ru 指示）
