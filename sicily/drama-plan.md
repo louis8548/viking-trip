@@ -151,6 +151,8 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 - 西西里通史紀錄片逐字稿（英文清理版，八章：原住民 Sicani／Elymians／Sicels → 腓尼基與希臘殖民 → 羅馬與布匿戰爭 → 汪達爾、東哥德、拜占庭 → 伊斯蘭埃米爾國 → 諾曼王國 → 霍亨斯陶芬、安茹、亞拉岡）：專案檔案 drama/reference-sicily-history-transcript.md（原文另存 drama/reference-sicily-history-transcript-raw.txt）。
 - 用法：寫各季的時代背景、勢力、地名、制度與日常細節時參考，八季的時代設定以它為骨架核對；它是自動字幕，學者姓名與引文可能有誤，史實要寫進正文或「史實對照」前，另以原始文獻或可靠來源核對。不照抄句子。
 
+- 第二份參考（Yi Ru 2026-12-16 貼上）：西西里簡史逐字稿，古代到現代 9 章，整理稿在專案檔案 drama/reference-sicily-history-short-ancient-to-modern.md，文末有原字幕年份錯誤的查證提醒。
+
 ## 檔期與八季（與文件一致）
 2026/12/09–2027/06/28，全劇 202 集，總集號 EP001–EP202，同時保留季內集號 SxxExx（存在 drama.json 的 `code` 欄位，例如 "S01E01"）。
 
