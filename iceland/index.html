@@ -522,7 +522,6 @@ header.top{background:linear-gradient(180deg,var(--bg2),color-mix(in srgb,var(--
 .page-head{border-bottom:2px solid var(--line);padding-bottom:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 9%,transparent),transparent 60%)}
 nav.tabs a{border-radius:2px}
 nav.tabs a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--blood)}
-.ep .txt > p:first-of-type::first-letter,.story .txt > p:first-of-type::first-letter{float:left;font-size:3.1em;line-height:.9;padding:4px 8px 0 0;color:var(--gold);font-weight:900}
 .map-land{fill:color-mix(in srgb,var(--moss) 16%,var(--panel2))}
 .map-sea{fill:color-mix(in srgb,var(--fjord) 16%,var(--bg))}
 footer .rune{letter-spacing:.4em}
@@ -1142,7 +1141,7 @@ function osloToday(){const o=tzParts('Atlantic/Reykjavik',new Date());return `${
 function renderToday(){
   const P=$('#todayPanel');const days=sortedDays();if(!days.length){P.hidden=true;return}
   const td=osloToday();let d=days.find(x=>x.date===td),label='今日行程',en='TODAY';
-  if(!d){const nx=days.find(x=>x.date>td);if(nx){d=nx;label=nx===days[0]?'第一天預覽':'下一天';en='NEXT'}else{const md=td.slice(5);const same=days.find(x=>(x.date||'').slice(5)===md);if(same){d=same;label='那年今日';en='UN ANNO FA'}else{let h=0;for(const c of td)h=(h*31+c.charCodeAt(0))>>>0;d=days[h%days.length];label='今日回憶';en='RICORDO'}}}
+  if(!d){const nx=days.find(x=>x.date>td);if(nx){d=nx;label=nx===days[0]?'第一天預覽':'下一天';en='NEXT'}else{const md=td.slice(5);const same=days.find(x=>(x.date||'').slice(5)===md);if(same){d=same;label='那年今日';en='FYRIR ÁRI'}else{let h=0;for(const c of td)h=(h*31+c.charCodeAt(0))>>>0;d=days[h%days.length];label='今日回憶';en='MINNING'}}}
   P.hidden=false;const idx=days.indexOf(d);
   const items=[...d.items].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
   const stops=items.map(it=>it.loc||it.name).filter(Boolean);
