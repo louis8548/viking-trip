@@ -523,5 +523,43 @@
       "file": "Vøringfossen.jpg",
       "caption": "沃林格大瀑布從哈當厄高原邊緣落入莫博達倫峽谷"
     }
+  },
+  {
+    "id": "strynefjell-old-road",
+    "introduced": "2026-12-16",
+    "title": "老斯特林山路：一塊一塊砌出來的翻山路",
+    "era": "1880 至 1890 年代至今",
+    "summary": "6/14 傍晚開的老斯特林山路（Gamle Strynefjellsvegen），是十九世紀末靠人力一塊石頭一塊石頭砌出來的山路。路邊那一長排護欄石和乾砌石牆，都是一百三十多年前留下的。",
+    "body": [
+      "在這條路出現之前，從挪威東部內陸的古德布蘭斯谷地（Gudbrandsdalen）要到西海岸的斯特林（Stryn），得翻過斯特林山區的高原。十九世紀末，國家決定在這裡修一條像樣的車路。挪威大百科全書記載，工程由當時的道路局長漢斯．哈格魯普．克拉格（Hans Hagerup Krag）主持，從 1880 年代動工；完工的年份各家記載略有出入，大約在 1890 年代中期全線通車。",
+      "那個年代沒有怪手，路是一鏟一鎬開出來的。挪威國家觀光路線的介紹說，工人來自山腳的斯謝克（Skjåk）和附近村落、古德布蘭斯谷地，還有一批瑞典來的築路工，每天工作十個小時。他們把石頭切得方方正正，不用灰漿，一層層乾砌成高高的擋土牆，路邊再立起一長排大塊的護欄石。往西下到斯特林這一側，路在山壁上繞出 19 個髮夾彎。",
+      "這條路全長約 27 公里，從東邊的格羅特利（Grotli）到西邊的維德塞特（Videsæter），一路在海拔約 465 到 1,139 公尺之間起伏。1970 年代末，有隧道、全年可通行的新國道 15 號通車，老路從此只在夏天開放，反而原封不動地保存下來。1997 年它被選為國家觀光路線，2009 年列為受保護的道路；東段至今仍是碎石路面，每年大約 5、6 月雪清乾淨才開放，秋天再關閉。"
+    ],
+    "places": [
+      "老斯特林山路",
+      "Gamle Strynefjellsvegen",
+      "Grotli",
+      "Videsæter"
+    ],
+    "relation": "6/14 下午走完布里克斯達爾冰川步道後，傍晚約 4 點多開上老斯特林山路，再前往達爾斯尼巴觀景台。",
+    "lookFor": "留意路邊那排一顆顆方正的大石塊，那就是手工切好再排上去的護欄石；在髮夾彎處往下看，可以看到一層層不用灰漿的乾砌石牆。東段是碎石路，開電動車時放慢速度。",
+    "sources": [
+      {
+        "title": "Store norske leksikon：Gamle Strynefjellsvegen",
+        "url": "https://snl.no/Gamle_Strynefjellsvegen"
+      },
+      {
+        "title": "Nasjonale turistveger：Gamle Strynefjellsvegen",
+        "url": "https://www.nasjonaleturistveger.no/en/routes/gamle-strynefjellsvegen/"
+      },
+      {
+        "title": "Wikipedia：Norwegian County Road 258",
+        "url": "https://en.wikipedia.org/wiki/Norwegian_County_Road_258"
+      }
+    ],
+    "image": {
+      "file": "Norway Gamle Strynefjellsvegen 1.jpg",
+      "caption": "老斯特林山路在高原上蜿蜒，路邊是一長排手工排列的護欄石"
+    }
   }
 ]
