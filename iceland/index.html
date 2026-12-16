@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141519"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="尋找維京人"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>尋找維京人</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141519"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冰火之島"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>冰火之島</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -558,7 +558,7 @@ footer .rune{letter-spacing:.4em}
     <div class="brand">
       <svg aria-hidden="true"><use href="#i-ship"/></svg>
       <div class="grow">
-        <h1>尋找維京人</h1>
+        <h1>冰火之島</h1>
         <div class="sub">Leitin að víkingunum · Ísland 2023</div>
       </div>
       <div class="saved" id="savedState" aria-live="polite">資料自動保存</div>
@@ -768,6 +768,7 @@ footer .rune{letter-spacing:.4em}
     <div class="page-head"><h2>熔岩與王冠 <span class="en">HRAUN OG KÓRÓNA</span></h2>
       <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新一集在上</button></div>
     </div>
+    <p class="story-intro" style="color:#9b1c1c;font-weight:600">⚠ 18 禁：本劇含成人情節（情慾、暴力），未滿 18 歲請勿閱讀。</p>
     <p class="story-intro">原創冰島歷史八點檔《熔岩與王冠》，每天晚上八點一集，從迷霧中的極北之島、渡海拓荒、沒有國王的議會、皈依與內戰，一路演到火山灰下的饑荒、獨立與今天的共和國。2026/12/16 首播，2027/8/29 大結局，共八季 257 集。劇中很多地方，都是我們 2023 年夏天開車環島走過的。</p>
     <div class="arcs" id="dArcs"></div>
     <div class="ep-list" id="dList"></div>
@@ -802,7 +803,7 @@ footer .rune{letter-spacing:.4em}
   </section>
 </main>
 
-<footer class="wrap"><span class="rune">ÍSLAND · SÖGUEYJAN · MMXXIII</span><br>尋找維京人 · 天氣資料 Open-Meteo · 地圖連結 Google Maps</footer>
+<footer class="wrap"><span class="rune">ÍSLAND · SÖGUEYJAN · MMXXIII</span><br>冰火之島 · 天氣資料 Open-Meteo · 地圖連結 Google Maps</footer>
 
 <div class="music" id="music"><div class="music-player" id="musicPlayer" hidden><div id="ytBox"></div></div>
   <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" title="播放背景音樂"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">背景音樂</span></button></div>
@@ -854,7 +855,7 @@ function sampleRaw(){
   const TPE=[25.077,121.233],DXB=[25.253,55.365],CDG=[49.009,2.547],KEF=[63.985,-22.605],CPH=[55.618,12.656],OLD=[64.1475,-21.9470];
   return {
     sample:false, seedVersion:SEED_VERSION,
-    trip:{name:'尋找維京人',start:'2023-08-15',end:'2023-08-29'},
+    trip:{name:'冰火之島',start:'2023-08-15',end:'2023-08-29'},
     travelers:t,
     days:[
       day('2023-08-15','從桃園出發',[
@@ -1487,7 +1488,7 @@ async function loadFx(manual){
 /* ======================= import / export ======================= */
 function doExport(){
   const json=JSON.stringify(state,null,1);
-  if(!/claude/.test(location.hostname)){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='尋找維京人-備份-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('已下載備份檔');return}
+  if(!/claude/.test(location.hostname)){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='冰火之島-備份-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('已下載備份檔');return}
   const box=$('#exportBox');box.hidden=false;box.value=json;box.select();
   if(navigator.clipboard?.writeText){navigator.clipboard.writeText(json).then(()=>toast('備份內容已複製，可貼到記事本存成 .json 檔'),()=>toast('請全選下方文字並複製保存'))}else toast('請全選下方文字並複製保存');
 }
