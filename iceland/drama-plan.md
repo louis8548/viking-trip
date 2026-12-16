@@ -32,7 +32,7 @@
      - 新上架那集與今天的歷史故事有沒有出現。
    - 殘留字樣：在 iceland/index.html 搜尋西西里、挪威版的字眼（希臘神廟、阿拉伯花園、諾曼、巴洛克、西西里、錫拉庫薩、巴勒莫、埃特納、峽灣王國等），畫面上看得到的都改成冰島內容。變數名和註解不算。
    - 工具：用雲端瀏覽器（remote-browser）；容器本身連不到 github.io。沒有瀏覽器時，在容器內用 Playwright 開本機 http.server 的 iceland/ 做同樣檢查，Firebase 連不到的部分略過，並在回報裡說明。
-   - 修法：index.html 是從 sicily/index.html 加 /home/claude/build 的 make.py、seed.js 產生的。容器裡沒有這個資料夾時，直接改 iceland/index.html；改完用 node --check 檢查 script。
+   - 修法：index.html 是從 sicily/index.html 加 make.py、seed.js 產生的（兩檔的副本在 /mnt/project-files/iceland-build/，要放到 /home/claude/build/ 才能跑）。容器裡沒有這個資料夾時，直接改 iceland/index.html；改完用 node --check 檢查 script。
    - 記錄：修了什麼記在本檔「上架與修正紀錄」，回報時一併說「網站檢查：正常／修了 N 處」。
 ### 每週一 10:00：整週定稿
 1. 讀本週週文件：ChatGPT（08:00）與 Gemini（09:00）寫的稿依序綜合成定稿；沒交的集由 Claude 代筆並記錄。不得短於前兩版最高字數。
