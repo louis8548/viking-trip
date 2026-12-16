@@ -1118,7 +1118,7 @@ function renderHome(){
   $('#stats').innerHTML=[['天數',state.days.length],['行程點',items],['航段',state.flights.length],['旅伴',state.travelers.length],['總支出 '+state.settleCur,Math.round(total).toLocaleString('en-US')],['未完成待辦',tdone]]
     .map(a=>`<div class="stat"><div class="k">${a[0]}</div><div class="v">${a[1]}</div></div>`).join('');
   const now=new Date();const fl=[...state.flights].filter(f=>f.dep).sort((a,b)=>a.dep.localeCompare(b.dep));
-  const nx=fl.find(f=>new Date(f.dep)>now)||fl[0];
+  const nx=fl.find(f=>new Date(f.dep)>now);
   $('#nextFlight').innerHTML=nx?`<a href="#flights" class="row" style="text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--bg);gap:10px">${icon('i-plane')}<span class="cjk" style="font-size:13px;color:var(--muted)">下一個航段</span><b class="num">${esc(nx.no)}</b><span class="num">${esc(nx.fromCode)} → ${esc(nx.toCode)}</span><span class="num muted">${fmtDT(nx.dep).d} ${fmtDT(nx.dep).t}</span></a>`:'';
   $('#nextFlight svg')?.setAttribute('style','width:18px;height:18px;color:var(--gold)');
   const wx=$('#wxCity');if(!wx.options.length){WX_CITIES.forEach(c=>wx.add(new Option(c[1]+' '+c[0],c[0])))}wx.value=state.wxCity;
