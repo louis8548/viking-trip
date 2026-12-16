@@ -758,7 +758,7 @@ footer .rune{letter-spacing:.4em}
     <div class="page-head"><h2>歷史故事 <span class="en">SÖGUR</span></h2>
       <div class="row"><button class="chip on" data-stview="story" aria-pressed="true">依故事</button><button class="chip" data-stview="day" aria-pressed="false">依行程</button></div>
     </div>
-    <p class="story-intro">希臘神廟、阿拉伯花園、諾曼金箔與巴洛克廢墟重生，把我們走過的地方背後的故事整理在這裡。展開全文可閱讀歷史脈絡、現場觀察提示與資料來源，也能切換「依行程」找到每天走過的故事。</p>
+    <p class="story-intro">火山、冰川、薩迦與草皮屋：把我們走過的冰島景點背後的故事整理在這裡，從維京人登陸、阿爾庭到拉基火山。展開全文可閱讀歷史脈絡、現場觀察提示與資料來源，也能切換「依行程」找到每天走過的故事。</p>
     <div class="st-sum" id="stSum"></div>
     <div class="grid" id="stList"></div>
   </section>
@@ -1747,11 +1747,11 @@ async function startView(id){
   try{await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js')}
   catch(e){$('#roState').textContent='無法載入（請確認網路）';return}
   const app=firebase.apps.length?firebase.app():firebase.initializeApp(FIREBASE_CONFIG);
-  app.database().ref('views/'+id+'/d').on('value',snap=>{const raw=snap.val();if(!raw){$('#roState').textContent='找不到這份行程，連結可能有誤';return}
+  app.database().ref('views/'+id+'/d').on('value',snap=>{const raw=snap.val();if(raw){try{localStorage.setItem('roCache:'+id,raw)}catch(e){}}if(!raw){$('#roState').textContent='找不到這份行程，連結可能有誤';return}
     try{const keep={settleCur:state.settleCur,wxCity:state.wxCity};state=Object.assign(normalize(JSON.parse(raw)),keep,{sample:false});dedupe(state);$('#roState').textContent='更新於 '+hm(new Date());renderAll()}catch(e){$('#roState').textContent='資料格式有誤'}},
     ()=>$('#roState').textContent='無法讀取（連結可能有誤）');
   watchPhotos(app.database().ref('trips/'+photoKey(id)))}
-if(RO){state=Object.assign(blank(),{days:[],seedVersion:SEED_VERSION});renderAll();if(FIREBASE_CONFIG)startView(VIEW_ID)}
+if(RO){state=Object.assign(blank(),{days:[],seedVersion:SEED_VERSION});try{const c=localStorage.getItem('roCache:'+VIEW_ID);if(c){state=Object.assign(normalize(JSON.parse(c)),{sample:false});dedupe(state);document.getElementById('roState').textContent='先顯示上次的內容，更新中…'}}catch(e){}renderAll();if(FIREBASE_CONFIG)startView(VIEW_ID)}
 else{renderSync();const tid=tripIdFromUrl()||storedTripId();if(tid)startSync(tid)}
 })();
 </script>
