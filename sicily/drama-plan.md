@@ -152,7 +152,7 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 - 用法：寫各季的時代背景、勢力、地名、制度與日常細節時參考，八季的時代設定以它為骨架核對；它是自動字幕，學者姓名與引文可能有誤，史實要寫進正文或「史實對照」前，另以原始文獻或可靠來源核對。不照抄句子。
 
 - 第二份參考（Yi Ru 2026-12-16 貼上）：西西里簡史逐字稿，古代到現代 9 章，整理稿在專案檔案 drama/reference-sicily-history-short-ancient-to-modern.md，文末有原字幕年份錯誤的查證提醒。
-- 第三至第六份參考（Yi Ru 2026-12-16）：中世紀義大利史 drama/reference-italy-history-medieval.md；西西里通史（古代到西班牙總督，諾曼到亞拉岡最詳細）drama/reference-sicily-history-ancient-to-spanish.md；低優先：義大利通史概說 drama/reference-italy-history-overview.md、西西里傳說與雜史（可信度低，只當傳說與地方色彩）drama/reference-sicily-legends-lowreliability.md。各檔開頭有中文摘要與查證提醒。
+- 第三至第六份參考（Yi Ru 2026-12-16）：中世紀義大利史 drama/reference-italy-history-medieval.md；西西里通史（古代到西班牙總督，諾曼到亞拉岡最詳細）drama/reference-sicily-history-ancient-to-spanish.md；西西里簡史概說（短片）drama/reference-sicily-history-short-overview.md；低優先：義大利通史概說 drama/reference-italy-history-overview.md、西西里傳說與雜史（可信度低，只當傳說與地方色彩）drama/reference-sicily-legends-lowreliability.md。各檔開頭有中文摘要與查證提醒。
 
 ## 檔期與八季（與文件一致）
 2026/12/09–2027/06/28，全劇 202 集，總集號 EP001–EP202，同時保留季內集號 SxxExx（存在 drama.json 的 `code` 欄位，例如 "S01E01"）。
