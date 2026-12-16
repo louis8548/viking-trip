@@ -1,0 +1,6 @@
+TITLE_PLACE: Palermo · Milano
+TARGET: 45
+END_EN: Arrivederci, Sicilia
+END_ZH: 再見了，西西里
+Aeroporto di Palermo | 破曉的巴勒摩機場 | 0:16 1:8
+Milano Malpensa | 米蘭馬爾彭薩，準備回家 | 2:17
