@@ -848,7 +848,7 @@ function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+
 const SEED_VERSION='2026-12-16-iceland1';
 /* Real trip seed: Yi Ru's Google Doc「Iceland冰島」(August 2023). Booking codes intentionally NOT included: this page is public on GitHub Pages. */
 function sampleRaw(){
-  const t=[{id:'t1',name:'易儒',color:'#a8361f'},{id:'t2',name:'弟弟',color:'#2f6f9f'},{id:'t3',name:'媽媽',color:'#6b8a3a'},{id:'t4',name:'第四位旅伴',color:'#8a6fc0'}];
+  const t=[{id:'t1',name:'易儒',color:'#a8361f'},{id:'t2',name:'弟弟',color:'#2f6f9f'},{id:'t3',name:'媽媽',color:'#6b8a3a'}];
   const I=(time,cat,name,loc,lat,lon,note)=>({id:uid(),time,cat,name,loc,note:note||'',lat,lon});
   const day=(date,title,items)=>({id:uid(),date,title,items});
   const TPE=[25.077,121.233],DXB=[25.253,55.365],CDG=[49.009,2.547],KEF=[63.985,-22.605],CPH=[55.618,12.656],OLD=[64.1475,-21.9470];
