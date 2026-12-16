@@ -2,7 +2,27 @@
 
 網站：https://louis8548.github.io/viking-trip/iceland/
 資料：`iceland/drama.json`（八點檔，每集一筆）、`iceland/stories.json`（歷史故事，標示與行程景點的關聯）。
-正本：Yi Ru 的 Google 文件「熔岩與王冠｜共用總目錄」＋各季目錄＋週文件（連結見總目錄；建立後補在下方）。
+正本：Yi Ru 的 Google 文件（都在 Drive 資料夾「冰島」1P-iwQ6MnjAt-ORhQehDi2rjEbhllw2ae）
+- 共用總目錄：1jEAYwEwzljDiaNEt3_wG3xZ4hhW9Dh_oYmQqY4rc5OY（規則、八季架構、交接索引、各集索引、審查紀錄）
+- 第一季目錄：1RQE5mqfO_nbIXopYsFCCsssqDsAMZeKJubXc5R_1h1I
+- 第01週 EP001–005：1Udp2_YimSzil9KCQPBirq330cTUfdYkx3AIL2eBdy58
+- 第02週 EP006–012：1r3KdHkp2jI61lckxdfY7eldURlBNZbIRS08YNlI4H5M
+- 第03週 EP013–019：189f4_ssviswU1uAk0RSMT_qkq47QVRqc50umVOusFzQ
+- 第04週起：每週一新開，週文件從週一開始、最多七集。
+週文件格式：H1 週名、「返回第一季目錄」連結、每集 H2「EPxxx｜YYYY-MM-DD｜集名」、場次 H3「一、…」、最後 H3「附錄」（下集預告、人物關係、史實對照、歷史冷知識、和這趟旅程的連結）。**週文件是正文正本**；網站以週文件最新定稿為準。
+
+## 例行工作
+### 每天 19:30（台灣時間）：當天一集上架（20:00 前完成 push）
+1. EP 號 n = （今天 − 2026-12-16）＋1。到第一季目錄找該集所在週文件，讀該集（Drive read_file_content）。
+2. 週文件已有定稿：以它為準轉成 drama.json 一筆（欄位比照 EP001：id `ep%03d-s%02de%02d`、ep、code、introduced、arc、tier、era、title、format novel、recap、summary、review、body（段落陣列，場次標題「一、…」獨立一段）、next、trip、trivia、cast、note、images（Commons 檔名須先確認存在）、sources）。
+3. 週文件還沒有這集（前人未交）：Claude 依總目錄交接索引、前集預告與史料自己寫成定稿（字數達集型最低標），寫進週文件該集標題下（只插入，不覆蓋別集），在總目錄審查紀錄最上面記「代筆（前人未交）」，再上架。
+4. 同一天新增一則歷史故事到 stories.json（places 用行程裡的地名，relation「我們在這裡」或「附近」），與當集或行程景點相關，內容不得與挪威版重複。
+5. 每日檢視：從 EP001 讀到今天，查劇情 bug、稱謂、時間線、伏筆、重複情節、時代錯置；修週文件並同步 drama.json，記在總目錄審查紀錄與本檔紀錄。
+6. commit 訊息 `iceland: publish EPxxx 集名`，push 到 main（先 fetch --depth=5 再 rebase）。
+### 每週一 10:00：整週定稿
+1. 讀本週週文件：ChatGPT（08:00）與 Gemini（09:00）寫的稿依序綜合成定稿；沒交的集由 Claude 代筆並記錄。不得短於前兩版最高字數。
+2. 確保週文件寫到「今天＋14 天」：缺的週文件要新建（Drive create_file 上傳 HTML，放進冰島資料夾），連結補進第一季（或當季）目錄與總目錄各集索引。
+3. 補完稿從頭檢查通順、合理、精彩；不提前上網站。
 
 ## Yi Ru 的規則（2026-12-16，常設）
 - 全劇 257 集：EP001 = 2026/12/16，EP257 大結局 = 2027/8/29（2023 年冰島之旅回到台灣那天）。每天台灣時間 20:00 只上架當天一集，未到日期不提前上網站。
