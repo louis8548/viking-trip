@@ -174,6 +174,7 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 
 - 第二份參考（Yi Ru 2026-12-16 貼上）：西西里簡史逐字稿，古代到現代 9 章，整理稿在專案檔案 drama/reference-sicily-history-short-ancient-to-modern.md，文末有原字幕年份錯誤的查證提醒。
 - 第三至第六份參考（Yi Ru 2026-12-16）：中世紀義大利史 drama/reference-italy-history-medieval.md；西西里通史（古代到西班牙總督，諾曼到亞拉岡最詳細）drama/reference-sicily-history-ancient-to-spanish.md；西西里簡史概說（短片）drama/reference-sicily-history-short-overview.md；中世紀義大利全史（20 章到文藝復興）drama/reference-italy-history-medieval-2.md；低優先：中世紀教會史 drama/reference-church-history-medieval.md、中世紀義大利長篇敘述 drama/reference-italy-history-medieval-3.md、義大利通史概說 drama/reference-italy-history-overview.md、西西里傳說與雜史（可信度低，只當傳說與地方色彩）drama/reference-sicily-legends-lowreliability.md。各檔開頭有中文摘要與查證提醒。
+- Podcast 參考（Yi Ru 2026-12-17，語音辨識後整理）：《時間的女兒》波吉亞、斯福爾扎、凱薩琳·梅迪奇、法國長公主 8 集 drama/reference-podcast-borgia-sforza-medici.md（15–18 世紀，只借權謀手法、懸案結構與八點檔感情線，不搬人名年代）；低優先：《旅行快門》西西里旅遊三集 drama/reference-podcast-sicily-travel.md（地方色彩）。逐字稿在 drama/podcast/。
 
 ## 跨劇彩蛋：與《冰與王冠》《熔岩與王冠》交會（Yi Ru 2026-12-16「與熔岩與王冠、冰與王冠故事線交集…當成小彩蛋」「拿已上架的…核對彩蛋」「劇情要合理」）
 - 原則：同一時代、同一件事，換本劇的人來看；只當客串或側寫，不改任何一部的主線、結局與伏筆。讀者不知道另外兩部也看得懂，彩蛋拿掉本集照樣成立。
