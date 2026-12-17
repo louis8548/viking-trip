@@ -188,6 +188,17 @@ https://docs.google.com/document/d/1AewCJugA33bPbmPhIkoNPhRokfrqn0dZ0urrZhF7FiE
 
 - Podcast《乖，你聽畫｜藝術的故事》S3EP1〈北歐創世神話〉（2023-06-08，約 33 分鐘；Yi Ru 12/17 分享 https://open.spotify.com/episode/5L4BgyUcHRDLAu5oxW0NXb ；只讀得到標題與簡介開頭）。講尤彌爾、母牛歐德姆布拉、布里、博爾與奧丁三兄弟，配阿比爾高（Nicolai Abildgaard）約 1777 年的畫《尤彌爾吸吮母牛歐德姆布拉》。本劇 EP01 正文已有這段，網站 EP01 第一張插圖就是這幅畫，不需改動。可借的做法：之後各集挑插圖時，優先用與劇情同一場景的名畫（Abildgaard、Frølich、Doepler 等 19 世紀以前的公有領域作品），圖說寫畫家與年代。
 
+- Podcast《乖，你聽畫｜藝術的故事》第三季北歐神話 S3EP2–10（Yi Ru 12/17 連續分享；只讀得到標題與簡介開頭，細節依原典查證）。每集配一幅畫，可當網站插圖的候選（用前要在 Commons 確認檔名與公有領域狀態）：
+  - S3EP2 命運女神諾倫，Alois Delug《諾倫》 https://open.spotify.com/episode/7cA3WhBWmAUCZJ2Lls2fsv → EP05 已寫烏爾德之泉與三女刻木，網站 EP05 目前沒有插圖，可補這幅。
+  - S3EP3 奧丁與冬夜狂獵，挪威畫家 Peter Nicolai Arbo《奧斯哥雷亞》（Åsgårdsreien，1872，藏奧斯陸國家博物館，旅程 6/9 在奧斯陸可看）https://open.spotify.com/episode/0xL9rdAeO1cFrdzozrbXG6 → EP17（12/24 耶誕夜）若寫到冬夜、仲冬祭，旁白可帶出後世挪威人說耶誕夜聽得見奧丁的狂獵，配這幅畫。
+  - S3EP4 女武神，Hans Makart《女武神與垂死英雄》 https://open.spotify.com/episode/1WOWYe7H8x0GRQ516Y5lhL → EP25–26：女武神挑選戰死者、英靈殿的英靈戰士（einherjar）為諸神黃昏備戰（〈格里姆尼爾之歌〉、〈欺騙吉爾菲〉第 36 章）；簡介提到華格納《指環》，那是 19 世紀改編，不照它寫。
+  - S3EP5 愛神弗蕾亞，John Bauer《弗蕾雅》 https://open.spotify.com/episode/5cv9reonelBraMRsHh7I1M → 巨人爭娶她的喜劇（築城石匠、索列姆）已排進 EP24–25；她收一半戰死者到弗爾克范格（〈格里姆尼爾之歌〉第 14 節）可補。
+  - S3EP6 巴德爾，Eckersberg《巴德爾之死》 https://open.spotify.com/episode/1P5tNtiWK8vvjWYP0CX4lF → EP26。
+  - S3EP7 洛基，Eckersberg《洛基與西格恩》 https://open.spotify.com/episode/6p6nXBAjkPGGdSmq30w29x → EP26 洛基被縛、西格恩捧碗接毒液（已規劃），配這幅畫。
+  - S3EP8 青春女神伊登，Penrose《伊登與蘋果》 https://open.spotify.com/episode/6ek4HYpG7hM6TGByu7G83i → 新題材：巨人夏基逼洛基騙走伊登與金蘋果，眾神迅速衰老，洛基借弗蕾亞的鷹羽衣化成鷹把她變成堅果帶回，夏基追來被燒死；女兒斯卡蒂（滑雪女神，挪威山地色彩濃）上門討命，眾神讓她「只看腳挑丈夫」，挑中海神尼奧爾德，山與海住不慣而分居，洛基拿山羊鬍子逗她笑（《散文埃達》〈詩語法〉第 56 章、〈秋長〉Haustlöng）。尼奧爾德已在劇中，可放 EP24–25 的「多年」段落，八點檔味足，也合「當地特色」：斯卡蒂穿滑雪板打獵。
+  - S3EP9 托爾大戰世界蛇，Fuseli《托爾大戰米德加爾德之蛇》 https://open.spotify.com/episode/0duMsUJQw1ayWdTe7X4AN4 → 托爾與巨人希米爾出海、以牛頭為餌釣起耶夢加得（〈希米爾之歌〉、〈欺騙吉爾菲〉第 48 章），EP25 托爾長大的段落可用，伏筆諸神黃昏兩者同歸於盡。
+  - S3EP10 諸神黃昏與維京時代，Roerich《海外來的客人》（龍頭船駛入河口） https://open.spotify.com/episode/3myvBbBBXY6QVatWnscBOH → EP26 結尾接第二季；這幅畫適合當 EP27 第二季開場插圖。
+
 ## 跨劇彩蛋：與《石榴與王冠》《熔岩與王冠》交會（Yi Ru 2026-12-16「與熔岩與王冠、石榴與王冠故事線交集…當成小彩蛋」「劇情要合理」）
 - 原則：同一時代、同一件事，換本劇的人來看；只當客串或側寫，不改任何一部的主線、結局與伏筆。讀者不知道另外兩部也看得懂，彩蛋拿掉本集照樣成立。
 - 劇情要合理（Yi Ru 12/16）：每個彩蛋都說得出「誰、怎麼知道、怎麼到得了那裡」；遠方的事靠商船、傭兵、朝聖、書信帶回來；跨時代的連結只放在旁白或附錄，不讓角色預知。
@@ -287,3 +298,4 @@ https://docs.google.com/document/d/1AewCJugA33bPbmPhIkoNPhRokfrqn0dZ0urrZhF7FiE
 - 2026-12-17 Yi Ru 分享 Podcast《時間的女兒》北歐神話 01–04 四集，記入「參考材料」：可用題材（西芙金髮、索列姆之歌托爾扮新娘、烏特加─洛基、弗蕾亞與布里辛嘉曼、洛基的爭吵、諸神黃昏的繼承者）與原典出處；分配到 EP25 擴寫與 EP26 季終，由每日任務照此撰寫。Spotify 頁面只給標題與簡介開頭，沒有逐字稿。
 - 2026-12-17 Yi Ru 分享 Podcast《解鎖地球》Ep.169 盧恩文字與維京人迷思，記入「參考材料」：不寫牛角頭盔、盧恩字母照時代、EP25 奧丁倒掛學盧恩照〈至高者箴言〉。已查網站 EP01–09 沒有角盔。
 - 2026-12-17 Yi Ru 分享 Podcast《乖，你聽畫》北歐創世神話，記入「參考材料」；內容與 EP01 相同，網站 EP01 已用同一幅 Abildgaard 畫作，不改。
+- 2026-12-17 Yi Ru 連續分享《乖，你聽畫》北歐神話 S3EP2–10，記入「參考材料」，逐集對到 EP05、EP17、EP24–27；新增可用題材：伊登金蘋果與斯卡蒂選夫（〈詩語法〉第 56 章）、托爾釣世界蛇（〈希米爾之歌〉）、女武神與英靈戰士；各集配畫列為插圖候選。
