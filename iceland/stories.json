@@ -95,5 +95,57 @@
     "url": "https://en.wikipedia.org/wiki/Helgusta%C3%B0ir"
    }
   ]
+ },
+ {
+  "id": "breida-jokulsarlon-tide",
+  "introduced": "2026-12-18",
+  "places": [
+   "Jökulsárlón Glacier Lagoon",
+   "Diamond Beach",
+   "傑古沙龍冰河湖",
+   "鑽石沙灘"
+  ],
+  "title": "被冰川吃掉的農莊，和每天兩次走進冰河湖的大海",
+  "era": "薩迦時代到 20 世紀 · 南部的布雷扎梅克沙原（Breiðamerkursandur）",
+  "summary": "冰河湖旁那條冰川，名字裡藏著一座消失的農莊：布雷扎（Breiðá）。《尼雅爾薩迦》的最後一位英雄在這裡終老，幾百年後冰川推進，把農莊埋了；等冰川在上個世紀退回去，留下來的坑變成了冰河湖，大海每天漲潮時都會走進來。",
+  "relation": "我們在這裡",
+  "body": [
+   "8/19 傍晚，我們在傑古沙龍冰河湖看冰山，再走到對面的鑽石沙灘看冰塊被沖上黑沙。湖後面那條又寬又平的冰舌，叫布雷扎梅克冰川（Breiðamerkurjökull），意思大約是「布雷扎地界的冰川」。這個「布雷扎」，原本是一座農莊的名字。",
+   "在薩迦時代，這片沙原比今天綠得多。布雷扎是當地的大農莊，到 1362 年以前還有自己的教堂。《尼雅爾薩迦》的結尾就落在這裡：尼雅爾一家在焚屋中喪命後，女婿卡里（Kári Sölmundarson）追殺縱火的人好幾年，最後和縱火主謀弗洛西和解，娶了弗洛西的姪女希爾迪貢，在布雷扎度過餘生。一部從血仇開始的薩迦，在冰川腳下用一樁婚事收尾。",
+   "可是好地方守不住。大約從 1700 年前後，冰島進入更冷的年代，冰川一年一年往前推，布雷扎在 17、18 世紀之交被放棄，附近的農地也被冰磧和冰川河的洪水吞掉。西邊不遠的法爾（Fell）農莊，在 1868 年被一場冰川洪水沖毀，如今只剩低矮的殘牆。對當地人來說，冰川不是風景，是會往家門口爬的鄰居。",
+   "到了 20 世紀，氣候轉暖，冰川開始往後退。1930 年代中期，冰舌退出來的凹地積了水，冰河湖才第一次出現，此後越來越大，今天最深處將近 300 公尺，是冰島最深的湖。湖和大海只隔一條短短的出海口，漲潮時海水會倒灌進湖裡，鯡魚、毛鱗魚跟著流進來，海豹和北極燕鷗也追著魚進來覓食；退潮時，碎冰再順著水流出海，被浪推上鑽石沙灘。",
+   "所以那天我們看到的，不只是漂亮的冰山。腳下這片沙原埋著一座薩迦裡的農莊，眼前這片湖是冰川退走才留下的空位，而每天兩次走進湖裡的海水，就是《熔岩與王冠》這一集裡讓皮西亞斯看傻了的潮汐。"
+  ],
+  "lookFor": "翻 8/19 冰河湖的照片，看看有沒有拍到浮冰上或出海口附近的海豹；再對照鑽石沙灘的照片，冰塊多半是退潮時從湖裡漂出來的。",
+  "images": [
+   {
+    "file": "020 Wild harbor seal at Jökulsárlón (Iceland) Photo by Giles Laurent.jpg",
+    "caption": "冰河湖裡的港海豹。漲潮時魚群隨海水流進湖裡，海豹也跟著進來。",
+    "after": 3
+   },
+   {
+    "file": "Jokulsarlon Panorama.jpg",
+    "caption": "傑古沙龍冰河湖全景。後方的布雷扎梅克冰川，名字來自一座被冰川吞掉的農莊。",
+    "after": 0
+   }
+  ],
+  "sources": [
+   {
+    "title": "Jökulsárlón（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/J%C3%B6kuls%C3%A1rl%C3%B3n"
+   },
+   {
+    "title": "Breiðamerkurjökull（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Brei%C3%B0amerkurj%C3%B6kull"
+   },
+   {
+    "title": "Mt Breiðamerkurfjall（nat.is）",
+    "url": "https://nat.is/mt-breidamerkurfjall"
+   },
+   {
+    "title": "Life under the mountain（Vatnajökull National Park）",
+    "url": "https://www.vatnajokulsthjodgardur.is/en/news/life-under-the-mountain"
+   }
+  ]
  }
 ]
