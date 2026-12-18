@@ -472,7 +472,7 @@ body{padding-bottom:64px}
 .al-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .al-hint{font-family:var(--f-cjk);font-size:13px;color:var(--muted);margin:6px 0 0}
 .me-pick{display:flex;align-items:center;gap:8px;font-family:var(--f-cjk);font-size:14px}
-.day-vid{margin:4px 0 12px}.day-vid video{width:100%;max-width:880px;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}.day-vid .cap{font-size:13px;margin-top:4px}
+.recap{margin:0 0 16px}.recap h3{margin:0 0 8px}.recap video{width:100%;max-width:960px;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}.recap .chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.recap .chap.on{border-color:var(--gold);color:var(--gold)}.day-vid{margin:4px 0 12px}.day-vid video{width:100%;max-width:880px;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}.day-vid .cap{font-size:13px;margin-top:4px}
 .day-mem{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .day-mem h4{margin:0 0 6px;font-family:var(--f-cjk);font-size:15px;display:flex;align-items:center;gap:8px}
 .upl{font-family:var(--f-cjk);font-size:13px;color:var(--gold)}
@@ -659,6 +659,7 @@ body{padding-bottom:64px}
     </div>
     <p class="story-intro">每天的照片和心得都收在這裡。大家用同一個共同編輯連結打開，就能一起上傳照片、寫下那天最難忘的事。</p>
     <div class="row" id="alOrig" style="margin:-6px 0 12px"></div>
+    <div id="recapBox"></div>
     <div class="al-jump" id="alJump"></div>
     <div id="alList"></div>
   </section>
@@ -1538,8 +1539,15 @@ const DRIVE_FOLDER='https://drive.google.com/drive/folders/1pzNThFOgCXDfY893eHzt
 const dOk=d=>typeof d==='string'&&/^[\w-]{20,60}$/.test(d);
 const phGet=pid=>PHOTOS[pid]||DRIVE[pid];
 /* Daily ~3 min memory videos (videos/videos.json: {date:{src,poster,title}}). Hidden with ?noalbum=1. */
-let VIDEOS={};
-async function loadVideos(){if(NOALBUM)return;try{const r=await fetch('videos/videos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,v]of Object.entries(j||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&/^[\w.-]+\.mp4$/.test(v.src||''))o[k]=v;VIDEOS=o;renderPlan();renderAlbum()}catch(e){}}
+let VIDEOS={},RECAP=null;
+async function loadVideos(){if(NOALBUM)return;try{const r=await fetch('videos/videos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,v]of Object.entries(j||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&/^[\w.-]+\.mp4$/.test(v.src||''))o[k]=v;VIDEOS=o;const rc=j&&j.recap;RECAP=rc&&Array.isArray(rc.parts)?{title:String(rc.title||''),dur:String(rc.dur||''),parts:rc.parts.filter(x=>x&&/^[\w./-]+\.mp4$/.test(x.src||'')&&!/\.\./.test(x.src))}:null;renderPlan();renderAlbum()}catch(e){}}
+function renderRecap(){const B=$('#recapBox');if(!B)return;if(NOALBUM||!RECAP||!RECAP.parts.length){B.innerHTML='';B.dataset.k='';return}
+  const P=RECAP.parts,key=JSON.stringify(RECAP);if(B.dataset.k===key&&$('#recapVid'))return;B.dataset.k=key;B.innerHTML=`<div class="panel recap"><h3 class="cjk">🎬 整趟旅程回憶影片${RECAP.dur?` <span class="muted num" style="font-size:14px">${esc(RECAP.dur)}</span>`:''}</h3>${RECAP.title?`<p class="muted cjk" style="margin:-2px 0 8px;font-size:14px">${esc(RECAP.title)}</p>`:''}
+  <video id="recapVid" controls preload="metadata" playsinline src="videos/${esc(P[0].src)}" ${P[0].poster&&/^[\w./-]+\.jpg$/.test(P[0].poster)?`poster="videos/${esc(P[0].poster)}"`:''}></video>
+  <div class="chaps">${P.map((x,i)=>`<button class="btn sm chap${i?'':' on'}" data-recap="${i}"><b class="num">${i+1}</b> ${esc(x.title||'')}${x.dur?` <span class="muted num">${esc(x.dur)}</span>`:''}</button>`).join('')}</div>
+  <div class="cap muted cjk" style="font-size:13px;margin-top:6px">五個章節各配一首原創曲，播完會自動接下一章。</div></div>`;
+  const v=$('#recapVid');let cur=0;const go=(i,play)=>{cur=i;const x=P[i];v.src='videos/'+x.src;if(x.poster&&/^[\w./-]+\.jpg$/.test(x.poster))v.poster='videos/'+x.poster;B.querySelectorAll('.chap').forEach((b,k)=>b.classList.toggle('on',k===i));if(play)v.play().catch(()=>{})};
+  B.querySelectorAll('[data-recap]').forEach(b=>b.onclick=()=>go(+b.dataset.recap,true));v.onended=()=>{if(cur+1<P.length)go(cur+1,true)}}
 function dayVideo(date){const v=!NOALBUM&&VIDEOS[date];if(!v)return '';return `<div class="day-vid"><video controls preload="none" playsinline src="videos/${esc(v.src)}" ${v.poster&&/^[\w.-]+\.jpg$/.test(v.poster)?`poster="videos/${esc(v.poster)}"`:''}></video><div class="cap muted cjk">🎬 這天的回憶影片${v.title?' · '+esc(v.title):''}</div></div>`}
 async function loadDrive(){if(NOALBUM)return;try{const r=await fetch('drive-photos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,p]of Object.entries(j||{}))if(p&&dOk(p.d)&&p.day)o[k]=p;DRIVE=o;renderPlan();renderAlbum();renderHome()}catch(e){}}
 function watchPhotos(ref){if(NOALBUM)return;photoRef=ref;ref.child('album').on('value',sn=>{const u=sn.val();ALBUM_URL=typeof u==='string'&&/^https:\/\/photos\.(google|app\.goo)\.[a-z.]+\//.test(u)?u:'';renderAlbum()},()=>{});
@@ -1560,7 +1568,7 @@ function dayMemStrip(day){if(NOALBUM)return '';const ps=photosOf(day.date),ns=no
    <div class="al-tools"><button class="btn sm gold" data-act="add-photo" data-date="${day.date}">${icon('i-plus')}上傳照片</button><button class="btn sm" data-act="add-note" data-date="${day.date}">${icon('i-edit')}寫心得</button><a class="btn sm ghost" href="#album" data-album-day="${day.date}">到相簿看這天</a><span class="upl" id="upl-${day.date}"></span></div></div>`}
 const AL_SHOW=24,alOpen=new Set();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-al-more]');if(!b)return;const d=b.dataset.alMore;alOpen.has(d)?alOpen.delete(d):alOpen.add(d);renderAlbum()});
-function renderAlbum(){const L=$('#alList');if(!L)return;const days=sortedDays();
+function renderAlbum(){const L=$('#alList');if(!L)return;renderRecap();const days=sortedDays();
   const ms=$('#meSel');ms.innerHTML='<option value="">（選擇）</option>'+state.travelers.map(t=>`<option value="${t.id}" ${t.id===ui.me?'selected':''}>${esc(t.name)}</option>`).join('');$('#mePick').hidden=RO;
   $('#alJump').innerHTML=days.map((d,i)=>{const n=photosOf(d.date).length;return `<a class="chip" href="#album" data-album-day="${d.date}"><b class="num" style="color:var(--gold)">DAY ${i+1}</b>${fmtDate(d.date,false)}${n?`<span class="num muted">${n}</span>`:''}</a>`}).join('');
   const shared=!!photoRef;$('#alOrig').innerHTML=(ALBUM_URL?`<a class="btn sm gold" href="${esc(ALBUM_URL)}" target="_blank" rel="noopener">${icon('i-cam')}開啟 Google 相簿原始相簿</a> <span class="muted cjk" style="font-size:13px">共 ${Object.keys(PHOTOS).length} 張照片與影片</span>`:'')+(Object.keys(DRIVE).length?` <a class="btn sm" href="${DRIVE_FOLDER}" target="_blank" rel="noopener">${icon('i-cam')}開啟 Drive 共享資料夾</a> <span class="muted cjk" style="font-size:13px">Drive 共 ${Object.keys(DRIVE).length} 張照片與影片</span>`:'');

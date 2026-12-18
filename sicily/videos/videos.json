@@ -48,5 +48,41 @@
   "src": "2026-06-27.mp4",
   "poster": "2026-06-27.jpg",
   "title": "破曉的撤離與伴手禮的終極採購"
+ },
+ "recap": {
+  "title": "6/17–6/27 全程，五首原創配樂，畫面切在拍點上",
+  "dur": "17:46",
+  "parts": [
+   {
+    "src": "recap/recap-1.mp4",
+    "poster": "recap/recap-1.jpg",
+    "title": "出發 6/17–18",
+    "dur": "2:40"
+   },
+   {
+    "src": "recap/recap-2.mp4",
+    "poster": "recap/recap-2.jpg",
+    "title": "埃特納塔朗泰拉 6/19–20",
+    "dur": "4:19"
+   },
+   {
+    "src": "recap/recap-3.mp4",
+    "poster": "recap/recap-3.jpg",
+    "title": "海與神殿 6/21–23",
+    "dur": "4:34"
+   },
+   {
+    "src": "recap/recap-4.mp4",
+    "poster": "recap/recap-4.jpg",
+    "title": "島嶼 6/24–25",
+    "dur": "3:37"
+   },
+   {
+    "src": "recap/recap-5.mp4",
+    "poster": "recap/recap-5.jpg",
+    "title": "告別圓舞曲 6/26–27",
+    "dur": "2:36"
+   }
+  ]
  }
 }
