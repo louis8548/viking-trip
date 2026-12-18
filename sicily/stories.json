@@ -564,5 +564,53 @@
     "url": "https://www.vatican.va/content/benedict-xvi/it/letters/2007/documents/hf_ben-xvi_let_20070615_cattedrale-noto.html"
    }
   ]
+ },
+ {
+  "id": "cefalu-lavatoio",
+  "introduced": "2026-12-18",
+  "places": [
+   "切法盧中世紀洗衣場",
+   "Lavatoio Medievale, Cefalù",
+   "Cefalù"
+  ],
+  "title": "仙女的眼淚流進石槽：切法盧的中世紀洗衣場",
+  "era": "中世紀–1991 年 · 切法盧",
+  "summary": "切法盧老城的街邊，一道石階往下，底下藏著一條被蓋住的河。城裡的女人在這裡洗了幾百年衣服；傳說這條河，是一位被負心的仙女哭出來的。",
+  "relation": "我們在這裡",
+  "lookFor": "數一數牆上的獅子頭出水口；找找石階頂上 1655 年的石碑，再低頭看石階上的貝殼化石。",
+  "body": [
+   "6/24 早上我們從切法盧岩下來，沿著老城的主街維托里奧．埃馬努埃萊街（Via Vittorio Emanuele）往海邊走。街邊一道往下的石階，走到底，忽然涼了：一間半露天的石室裡，一排石槽並列，水從牆上的鑄鐵出水口嘩嘩流出，出水口大多鑄成獅子頭的樣子，數一數有二十二個。這裡是切法盧的中世紀洗衣場（Lavatoio Medievale）。",
+   "流進來的水，是切法盧城外的切法利諾河（Cefalino）。它的源頭在城西南方、往格拉泰里（Gratteri）方向的瑪多涅山區，到了城邊鑽進地下，在這裡冒出來，洗過衣服之後再從一個小洞穴流進海裡。據說大約在 1600 年前後，城裡的這一段河就被蓋了起來，所以今天走在街上，完全看不出腳底下有一條河。",
+   "洗衣場的歷史比眼前的模樣更老。中世紀這裡就有一處讓城裡婦女洗衣的地方，1514 年拆掉，改建在稍微往城裡退的位置；牆上有一塊 1655 年的石碑，刻著一句拉丁文，意思大約是：「切法利諾在此流過，比任何河都更益於健康，比銀更純，比雪更冷。」往下走的石階用的是當地一種叫「lumachella」的石頭，細看石面上有一點一點的貝殼化石。遮蓋石槽的那道尖拱，有人說帶著阿拉伯時期建築的影子。",
+   "對切法盧的女人來說，這裡不只是洗衣的地方。沒有自來水的年代，一家人的床單、衣服都得抱下來洗，誰家先佔哪一格石槽、誰的肥皂水別沖到別人的衣服上、哪家媳婦手腳慢，全在這裡講定，也全在這裡傳開。當地人一直用到二十世紀才漸漸沒人來洗。1991 年夏天整個地方修整過，現在是老城裡最安靜的一個角落。",
+   "這條河還有一個淒涼的身世。當地流傳，切法利諾河是一位水澤仙女的眼淚化成的：她愛上了牧人達佛尼斯（Daphnis），兩人立過誓，他卻負了她，她在傷心與報復之後日夜哭泣，淚水流成了這條河。各家說法對細節講得不太一樣，有的說是仙女害死了情人才後悔痛哭。",
+   "達佛尼斯是古希臘人心目中西西里的牧歌英雄。西元前一世紀的西西里史家狄奧多羅斯記載：他是在西西里山間長大的牧牛人，一位仙女愛上他，警告他若和別的女人親近就會失明；後來他被一位公主灌醉，違了誓，果然瞎了雙眼。希臘人說，牧歌就是從他開始唱的。把這位牧人和切法盧的一條小河連在一起，是民間的說法，史料上找不到，聽聽就好。",
+   "這一天我們在《石榴與王冠》第十集裡讀到的，正好也是水：恩納的守泉人家要先灌滿誰家的牛槽，倉前誰多舀了一罐水。三千年前山上的女人為了一擔水講價，幾百年前海邊的女人為了一格石槽搶位置，水從哪裡來、先給誰，從來都是一件要大家坐下來講清楚的事。"
+  ],
+  "images": [
+   {
+    "file": "Lavatoio Medievale Cefalù 01.jpg",
+    "caption": "切法盧的中世紀洗衣場。切法利諾河的水從牆上的出水口流進一排石槽",
+    "after": 0
+   }
+  ],
+  "sources": [
+   {
+    "title": "Lavatoio Medievale（Atlas Obscura）",
+    "url": "https://www.atlasobscura.com/places/lavatoio-medievale"
+   },
+   {
+    "title": "Cefalù and its wash house（PalermoViva）",
+    "url": "https://www.palermoviva.it/cefalu-and-its-wash-house-a-journey-into-the-medieval-heart-of-this-sicilian-village/"
+   },
+   {
+    "title": "Medieval Washhouse in Cefalù（EnjoySicilia）",
+    "url": "https://www.enjoysicilia.it/en/cefalu-parco-madonie/cefalu/lavatoio-medievale-cefalu/"
+   },
+   {
+    "title": "Daphnis（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Daphnis"
+   }
+  ]
  }
 ]
