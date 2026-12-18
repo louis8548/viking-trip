@@ -181,7 +181,11 @@
         "url": "https://whc.unesco.org/en/list/59",
         "title": "UNESCO · Bryggen"
       }
-    ]
+    ],
+    "image": {
+      "file": "Kaupang, Vestfold site 22jun2005.jpg",
+      "caption": "考帕恩維京時代貿易城遺址現況（挪威韋斯特福爾郡，2005 年攝）"
+    }
   },
   {
     "id": "oseberg-women",
@@ -364,7 +368,11 @@
         "url": "https://www.nidarosdomen.no/en/historie-og-arkitektur/olav-den-hellige",
         "title": "尼達洛斯主教座堂 · 聖奧拉夫"
       }
-    ]
+    ],
+    "image": {
+      "file": "Sylte i Valldal med Syltefjellet.JPG",
+      "caption": "瓦爾達爾的 Sylte 村與後方的 Syltefjellet 山（挪威默勒－魯姆斯達爾郡）"
+    }
   },
   {
     "id": "loen-lovatnet",
@@ -430,7 +438,11 @@
         "url": "https://en.wikipedia.org/wiki/Nigardsbreen",
         "title": "Wikipedia · Nigardsbreen"
       }
-    ]
+    ],
+    "image": {
+      "file": "'Nigard Glacier, Norway' by Johan Christian Dahl, Bergen Kunstmuseum.JPG",
+      "caption": "〈挪威尼加斯冰川〉，約翰．克里斯蒂安．達爾繪（藏於卑爾根美術館）"
+    }
   },
   {
     "id": "hardanger-fiddle",
@@ -460,7 +472,11 @@
         "url": "https://www.thestrad.com/for-subscribers/norwegian-wood-the-history-of-the-hardanger-fiddle/16958.article",
         "title": "Norwegian Wood: The history of the Hardanger fiddle – The Strad"
       }
-    ]
+    ],
+    "image": {
+      "file": "Hardanger Fiddle MET DP167428.jpg",
+      "caption": "一把哈丹格提琴，琴身鑲貝並繪有花紋（紐約大都會藝術博物館藏）"
+    }
   },
   {
     "id": "steinsdalsfossen-kaiser",
@@ -489,7 +505,11 @@
         "url": "https://www.world-of-waterfalls.com/waterfalls/norway-steinsdalsfossen/",
         "title": "World of Waterfalls：Steinsdalsfossen"
       }
-    ]
+    ],
+    "image": {
+      "file": "Steinsdalsfossen waterfall, Norheimsund, Norway julesvernex2.jpg",
+      "caption": "斯坦達爾瀑布，步道從瀑布後方穿過（挪威諾爾海姆松）"
+    }
   },
   {
     "id": "fossli-grieg",
@@ -596,6 +616,41 @@
     "image": {
       "file": "Storseisundet bridge.jpg",
       "caption": "大西洋海濱公路上的斯托爾塞桑德橋，挪威默勒－魯姆斯達爾郡艾沃島（Averøy）一帶"
+    }
+  },
+  {
+    "id": "floibanen-1918",
+    "introduced": "2026-12-18",
+    "title": "弗洛伊恩山纜車：一場大火與一次大戰之後才開動的上山鐵道",
+    "era": "1895–1918 年籌建；2022 年最新一次翻新",
+    "summary": "卑爾根人從 1895 年就想蓋一條上山的纜索鐵道，卻因為湊不到錢、碰上第一次世界大戰和 1916 年的城市大火，拖到 1918 年 1 月 15 日才通車。今天的藍色「Blåmann」和紅色「Rødhette」，是第五代車廂。",
+    "body": [
+      "1895 年，卑爾根本地人、國會議員約翰．倫德（John Lund）第一次提議：蓋一條纜索鐵道，把市中心和城東的弗洛伊恩山（Fløyen）連起來，讓市民上山散步、看港灣。市議會同意了，資金卻湊不齊，計畫只好擱下。1907 年又有人提了一次，到 1912 年才終於成立專門建造和經營這條線的 Fløibanen 公司。設計參考了德國、瑞士和義大利的山區纜車，最像的是德國巴登巴登的梅庫爾纜車。",
+      "工程在 1914 年秋天開工，原本預計一年到一年半完工，結果碰上第一次世界大戰。車廂要在德國埃斯林根的工廠製造，鐵軌要從瑞士運來，戰時物資一缺，進度就卡住；1916 年卑爾根又發生大火，市區燒掉一大片。一直拖到 1918 年 1 月 15 日，纜車才正式開動。第一代車廂用上了油的柚木做成，一部分是開放式的，可以坐 65 人，由山頂的操作員控制。",
+      "第二次世界大戰時，德軍拿這條纜車運送補給和人員。戰後，兩節車廂被漆成一紅一藍，下站漆成白色，湊成挪威國旗的三個顏色。藍色那節叫 Blåmann，紅色那節叫 Rødhette，也就是「小紅帽」。車廂後來換過好幾代：1954 年、1974 年、2002 年，最近一次是 2022 年，新車廂一次可以載 120 人，最高時速提高到每秒 7 公尺，顏色和名字照舊。",
+      "整條線長 848 公尺，下站在海拔 18 公尺的 Vetrlidsallmenningen，上站在海拔 320 公尺，高差 302 公尺，坡度在 15 到 26 度之間。單線軌道中間有一段會車區，兩節車廂在這裡交錯而過；中途還有 Promsgate、Fjellveien、Skansemyren 三個小站，下站出發後的頭 150 公尺在隧道裡。現在每年將近兩百萬人次搭乘，弗洛伊恩官網稱它是挪威唯一一條這種鐵道。"
+    ],
+    "places": [
+      "弗洛伊恩山纜車",
+      "Fløibanen",
+      "弗洛伊恩",
+      "Fløyen"
+    ],
+    "relation": "6/10 卑爾根漫遊日搭弗洛伊恩山纜車上山；行程建議 6 月晚上 8 點半後再上山，避開郵輪人潮看永晝晚霞。",
+    "lookFor": "上下車時看一下車廂是藍的 Blåmann 還是紅的 Rødhette。坐在下山方向的窗邊，到中段的會車區時，另一節顏色相反的車廂會從旁邊擦身而過。中途的 Fjellveien、Skansemyren 小站也可以提前下車，沿步道走一段再搭。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Fl%C3%B8ibanen",
+        "title": "Wikipedia · Fløibanen"
+      },
+      {
+        "url": "https://floyen.no/en/floibanen/about-floibanen",
+        "title": "Fløyen 官網 · About Fløibanen"
+      }
+    ],
+    "image": {
+      "file": "Fløibanen as seen from Fløyen.jpg",
+      "caption": "從弗洛伊恩山頂往下看纜車軌道與卑爾根市區（挪威卑爾根）"
     }
   }
 ]
