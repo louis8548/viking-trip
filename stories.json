@@ -652,5 +652,46 @@
       "file": "Fløibanen as seen from Fløyen.jpg",
       "caption": "從弗洛伊恩山頂往下看纜車軌道與卑爾根市區（挪威卑爾根）"
     }
+  },
+  {
+    "id": "stegastein-2006",
+    "introduced": "2026-12-19",
+    "title": "斯特格斯坦觀景台：把人送到懸崖外 30 公尺的木頭跳板",
+    "era": "2006 年完工；挪威國家觀光公路計畫",
+    "summary": "斯特格斯坦這塊山岩幾百年來就是看艾於蘭峽灣的好地方，可直到 2006 年以前，現場什麼設施都沒有。建築師陶德．桑德斯與湯米．威廉森在這裡蓋了一座長 30 公尺、寬 4 公尺的木造平台，從山壁伸出去，懸在峽灣上方 650 公尺。",
+    "body": [
+      "從艾於蘭（Aurland）往拉爾達爾（Lærdal）翻山的那條路，當地人叫它「雪路」（Snøvegen），是挪威國家觀光公路之一。路才爬出村子沒多遠，有一處叫斯特格斯坦（Stegastein）的山岩，往下正好俯瞰艾於蘭峽灣和山腳下的艾於蘭村。挪威國家觀光公路的介紹說，這裡幾百年來都是人們愛停下來看風景的地方，但一直到 2006 年以前，現場沒有任何給遊客的設施。",
+      "挪威公路署推動的國家觀光公路計畫，請建築師在沿途的景點設計觀景台、休息站和廁所，讓「停下來看風景」本身也成為旅程的一部分。斯特格斯坦的設計交給了陶德．桑德斯（Todd Saunders）與挪威建築師湯米．威廉森（Tommie Wilhelmsen），2006 年完工。",
+      "兩人的設計很簡單：一條寬 4 公尺、長 30 公尺的平台，用膠合木和鋼材做成，從山壁直直伸出去，最外端以一整片厚玻璃收尾，像一塊跳水板懸在空中。站到盡頭，腳下的艾於蘭峽灣在 650 公尺以下。旁邊的服務建築則用黑色混凝土和木頭蓋成，刻意低調，不和風景搶戲。",
+      "今天它是這一帶被拍最多次的觀景點之一。也因為太受歡迎，上山的路又窄又陡，夏天停車有時間限制，官方旅遊網站建議從弗洛姆經艾於蘭搭接駁巴士上去。"
+    ],
+    "places": [
+      "斯特格斯坦觀景台",
+      "Stegastein",
+      "艾於蘭峽灣",
+      "Aurlandsfjord",
+      "雪路",
+      "Aurlandsfjellet"
+    ],
+    "relation": "6/12 傍晚約 7:50 開上斯特格斯坦觀景台，之後繼續走 Aurlandsfjellet 雪路到 Flotane 休息站。",
+    "lookFor": "走到平台最外端的玻璃前往下看，找山腳的艾於蘭村和峽灣裡的船；再回頭看看這條木頭平台怎麼從山壁伸出來。夏天停車有時間限制，留意現場告示。",
+    "sources": [
+      {
+        "url": "https://www.nasjonaleturistveger.no/en/architects-and-artist/todd-saunders-og-tommie-wilhelmsen/",
+        "title": "挪威國家觀光公路 · Todd Saunders og Tommie Wilhelmsen"
+      },
+      {
+        "url": "https://fjordnorway.com/en/see-and-do/stegastein-viewpoint",
+        "title": "Fjord Norway · Stegastein viewpoint"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Stegastein",
+        "title": "Wikipedia · Stegastein"
+      }
+    ],
+    "image": {
+      "file": "Stegastein Aurlandsfjorden.JPG",
+      "caption": "斯特格斯坦觀景台伸出山壁，下方是艾於蘭峽灣（挪威艾於蘭）"
+    }
   }
 ]
