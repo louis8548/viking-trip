@@ -5,6 +5,7 @@
 
 ## 正本（Yi Ru 的 Google 雲端資料夾「土耳其」1PbGitmwMqtakMJhGkaOIi_KLCA_-wBiL）
 - 共用總目錄：1jPjuO8rxkKUzfFuaDa5oLDHTueJajM0vkqMRh2v-lIs（規則、八季架構、人物、交接索引、各集索引、審查紀錄）
+- 寫作與維護原則（與三劇相同，含記憶點表）：18lDCDvN-r6HY6Bj1pYMz_bo_stajuDG3jm7Pu8vsgM0（總目錄「五之一」連過去；改原則時本檔與該文件一起改）
 - 第一季目錄：19NEbABTiGFxUAeHYKwkKTZfizRQThsEyRat1jSLmruw
 - 第01週 EP001–007（12/21–12/27）：1rLcjat3alD4Ksw4OEYjHhTOMruRFRT1wsn6MEg7kZfo
 - 第02週 EP008–014（12/28–1/3）：1jlG_puhOfnE-nGYN3rI8wNDeM3mzMStgI3XIz1kxe14
