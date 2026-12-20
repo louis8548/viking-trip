@@ -693,5 +693,46 @@
       "file": "Stegastein Aurlandsfjorden.JPG",
       "caption": "斯特格斯坦觀景台伸出山壁，下方是艾於蘭峽灣（挪威艾於蘭）"
     }
+  },
+  {
+    "id": "kjosfossen-huldra",
+    "introduced": "2026-12-20",
+    "title": "科約斯瀑布：火車停五分鐘，看紅衣的胡爾德拉在水霧裡唱歌",
+    "era": "挪威民間傳說；弗洛姆鐵路沿線的觀光表演",
+    "summary": "弗洛姆鐵路從米達爾往下開沒多久，會在科約斯瀑布前停車約五分鐘。夏天時，瀑布旁的岩坡上會出現一位紅衣長髮的女子，隨著民謠又唱又跳，她扮的是挪威民間傳說裡用歌聲把人引進山裡的胡爾德拉（Huldra）。",
+    "body": [
+      "科約斯瀑布（Kjosfossen）在艾於蘭（Aurland）境內，離山上的米達爾車站（Myrdal）大約一公里半。弗洛姆鐵路從海拔 867 公尺的米達爾往峽灣邊的弗洛姆開，鐵道正好從瀑布前面和上段經過。瀑布分好幾層落下，總落差約 225 公尺，從車站看到的主瀑布約 93 公尺。火車在這裡停約五分鐘，全年都停，讓乘客下車站上月台拍照，水霧常常直接撲到臉上。",
+      "瀑布旁有一座小水力發電站，發的電供弗洛姆鐵路使用。換句話說，帶你下山的火車，有一部分是被眼前這道水推著走的。",
+      "夏季旅遊旺季，火車進站時，瀑布旁的岩坡上會出現一位穿紅衣、留長髮的女子，隨著挪威民謠在水霧前又唱又跳，一會兒在這塊岩石上，一會兒又出現在另一頭。她扮的是胡爾德拉，挪威民間故事裡住在森林和山裡的女子，生得極美，用歌聲把男人引進山裡，再也回不了家。據維基百科與旅遊業者的介紹，演出的人是挪威芭蕾舞學校的學生。表演只在夏天，而且不保證每班都有。",
+      "維基百科說這座瀑布一年有多達 90 萬名訪客，是挪威最多人造訪的自然景點之一，幾乎全是坐火車來的。月台很窄，車一停大家都往前擠，聽到列車長廣播就要回車上。"
+    ],
+    "places": [
+      "科約斯瀑布",
+      "Kjosfossen",
+      "米達爾車站",
+      "Myrdal",
+      "弗洛姆鐵路",
+      "Flåmsbana"
+    ],
+    "relation": "6/12 上午 9:15 搭弗洛姆鐵路上山，約 10:47 在科約斯瀑布停車；6 月正好是胡爾德拉表演的季節。",
+    "lookFor": "火車一停就下車站到月台邊，先看主瀑布，再往瀑布左右的岩坡上找紅衣的胡爾德拉，她會在不同的岩石間出現。只有約五分鐘，聽到廣播就回車上；水霧很大，鏡頭和手機記得擦乾。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Kjosfossen",
+        "title": "Wikipedia · Kjosfossen"
+      },
+      {
+        "url": "https://www.fjordtours.com/en/norway/transportation/scenic-train-rides/the-flam-railway/kjosfossen-waterfall",
+        "title": "Fjord Tours · Kjosfossen: the waterfall on the Flåm Railway"
+      },
+      {
+        "url": "https://www.nordicvisitor.com/blog/dancing-waterfall-woman-of-flam-railway-in-norway/",
+        "title": "Nordic Visitor · Dancing waterfall woman of Flåm Railway"
+      }
+    ],
+    "image": {
+      "file": "Kjosfossen waterfall (31912317532).jpg",
+      "caption": "弗洛姆鐵路沿線的科約斯瀑布（挪威艾於蘭）"
+    }
   }
 ]
