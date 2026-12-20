@@ -9,7 +9,17 @@
 - 第一季目錄：19NEbABTiGFxUAeHYKwkKTZfizRQThsEyRat1jSLmruw
 - 第01週 EP001–007（12/21–12/27）：1rLcjat3alD4Ksw4OEYjHhTOMruRFRT1wsn6MEg7kZfo
 - 第02週 EP008–014（12/28–1/3）：1jlG_puhOfnE-nGYN3rI8wNDeM3mzMStgI3XIz1kxe14
-- 之後的週文件：每週一建立（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
+- 第03週 EP015–021（1/4–1/10）：1m4fuv4OXZFMAuOdhbeBqxEgD-zSMZmw0vlaBrd4vd8Q
+- 第04週 EP022–028（1/11–1/17）：1fCGvf7yM15mb1CGLvC8FSVAzF1rUF62Kw5I0tMVPl84
+- 第05週 EP029–035（1/18–1/24）：1LA1WNE-NarccFv3C3gj2yPKg7QEbPlGg4Du3nZjtW_E
+- 第二季目錄：1wcwk5HfEDp2MtoyK3cHa09PfsPujMZ4EbjFVczEgG2Y
+- 第06週 EP036–042（1/25–1/31）：1-BM05A3LGFLwzIpcXNZKnmYAUk8i5pvsXMIuWjlIHMM
+- 第07週 EP043–049（2/1–2/7）：12yaRq0MetQqcEc6VKmQ2v_jaNPXQLzvYxpc7ljei9WI
+- 第08週 EP050–056（2/8–2/14）：1BB85I7oKElI0cnA6vSopvgpH5vMXKoCvVCcuWvwBZZw
+- 第09週 EP057–063（2/15–2/21）：1ihb-AASVm_Oz9LhguKbB5PpSB2L_e85rVRgBCYLCIHU
+- 第10週 EP064–070（2/22–2/28）：1uA1Bt5KQsTkYILoSByOoBc9p216CU8zbaGXOHSp3t-4
+- 權限：土耳其資料夾與其中文件都是「知道連結的任何人可編輯」（Yi Ru 2026-12-20「文件可以開放權限編輯」）；新文件放進資料夾即繼承。
+- 第11週起的週文件：每週一建立（第三季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
 - 同一資料夾裡的 IMG_*.HEIC／JPG 是 Yi Ru 的旅遊照片，不要動。
 
 ## Yi Ru 的指示（2026-12-20）
@@ -239,4 +249,5 @@ Yi Ru 2026-12-20 在本專案重貼同一份清單（不重複、性行為過程
 - 2026-12-20 22:40：依 Yi Ru 指示新增「跨劇彩蛋總表」（伊尼亞斯西航、福西亞人西遷、貝利薩留取西西里、老瓦良格衛兵講哈拉爾與哈爾多、十字軍王西居爾到君士坦丁堡）。
 - 2026-12-20：依 Yi Ru 在西西里專案的指示，「八、跨劇與跨季彩蛋」加入與《石榴與王冠》的六個交會點（S1、S3、S4、S5、S7、S8），只當客串、傳聞或附錄，主線不動。
 - 2026-12-20 22:45：依 Yi Ru 指示套用三部前作的寫作與維護原則（第一次讀就懂、旁白感官、角色記憶點與另一面、成人劇情尺度、女性權謀、不重複、習俗飲食服裝生活、跨劇彩蛋、每日檢視與註解、網站檢查），新增第一季主要角色記憶點表；drama.json 不再列 credit 欄位。
+- 2026-12-20 22:55：依 Yi Ru「可先建立第01-10週正式冊建立並掛上目錄頁連結」，建立第03–10週週文件（EP015–070 標題、等級、大綱）與第二季目錄，連進第一季目錄、總目錄；總目錄各集索引補到 EP070。
 - 2026-12-20：建立網站 turkey/、總目錄、第一季目錄、第01–02週文件（EP001–014 大綱），第一則歷史故事〈聖索菲亞〉。
