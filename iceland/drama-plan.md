@@ -16,7 +16,11 @@
 - 第08週 EP041–047：1MA7TPJ8-5i6gNxRkQDMZF20q6PiOaPmXAXKg6rS8EJ8
 - 第09週 EP048–054：1OubP4M0hGysE80SQWuBNuD-sYI0-M_rjUUCPpgda8MA
 - 第10週 EP055–061（到 2/14）：1BGVyXENpoSqzaKsxO30YFZb08Jns8ZO6t6X8joNI7Kw
-- 第11週 EP062–064 起：之後再開，週文件從週一開始、最多七集；新季先開季目錄。
+- 第11週 EP062–064（S2 收尾）：1Y9YTcAv9qN-JTgMr4LU-No9I-EXjS_oWtdbwoKjfr1s
+- 第三季目錄：1zCv5PPq0SFZZUAUI5wOoeR-QvztNcmi6BTSYebFFf0M；第四季目錄：1YXvBgIfHuBatLsFjYhAVJ5seYYIotrld27tYDmQyapY（12/20 建）
+- 第12週 EP065–068：1XSTT37Lxj9AlG1IBbwOytYq4nC-iTpAjGKbm07j9Zeo；第13週：1bxT-SzQ-CDn3eJ8WmRQx24QfTcfbtQpywb7pXbUT4Ww；第14週：1bK8fSkxcbCFL2xwPnM3UqWYO0cAQcrYUpltgkRs3PUM；第15週：1jSQLeNhbQ2d7JiAmAdRWoo4a57lKkTaWWe2fUvizp0Q；第16週：1Bo9fUiDbAP8VYAZFR503RmCEJ2nZA7a65JIL5f84dv0；第17週 EP097–098：1uzHCbELtl3WPS5EGRqE1pfmNWvOlb-f449DgD8zQHEI
+- 第18週 EP099–103（S4）：1zzwRyIP4X8lmv9UDV_0OHFflLyB7Ehx40AVIRAt5cps；第19週：12VtNB-WxSbZcFmHGwAybuvrORqN6wiUpUdDpLxDeXBY；第20週 EP111–117：1qV5g0hfJGS8ffKfpahAZ_QJxE8lmGXlbROznoyIid7Y
+- 之後的週文件從週一開始、最多七集；新季先開季目錄。
 週文件格式：H1 週名、「返回第一季目錄」連結、每集 H2「EPxxx｜YYYY-MM-DD｜集名」、場次 H3「一、…」、最後 H3「附錄」（下集預告、人物關係、史實對照、歷史冷知識、和這趟旅程的連結）。**週文件是正文正本**；網站以週文件最新定稿為準。
 
 ## 例行工作
@@ -227,6 +231,7 @@
 - 2026-12-17｜不重複規則再審 EP002–005｜旁白段末驚嘆號 191 處改句號（對白保留）。第02週提醒：前四集都靠密信推動、EP004–005 連兩集海上追擊收尾，EP006 起換橋段。
 - 2026-12-17｜重複用語審查 EP002–005｜「聲音壓得極低」四處、「心頭一震」兩處、「那個戴金環的」三處、「灰綠色的眼睛」三處改成不同說法；EP001 已上架未動。
 - 2026-12-17｜從頭審查 EP001–005（依 12/17 新規則）｜EP001 已上架句「會量緯度」改「會量影子」（網站同步）。EP004：刪「算盤」改「心裡早有盤算」、「阿維尼翁河段」改「羅納河中游的急灘」、第七場補水手把斷帆桁推下海；結尾波斯塔爾台詞改為「撈到海鷗號扔下的斷木桁，可見他們活著過了阿摩里卡」，與 EP005 第四場對上。EP005：霧之島航路來自塔拉的曾外祖父（莫伊拉的外祖父），修正四處「老父親／外祖父」稱謂；布莉格年齡「十七八歲」改「十七歲」。EP002–003 前次已審，無新問題；EP005 篝火一場維持克制（伊蓮約定在先，不硬加床戲）。
+- 2026-12-20｜EP005／S01E05〈錫島的迷霧〉｜照第01週定稿上架（正文約 18,700 漢字），無代筆。今日歷史故事〈四塊舉重石：沉船灣漁夫的入行考試〉（8/25 沉船灣）。每晚檢視 EP001–030：EP001「我十九歲」改「二十歲」（35 歲、父親 15 年前出海才對得上）、EP005 結尾木板來源改成狄翁在碼頭交付，兩處網站同步；EP005「高濃度」與三處「精準」換說法；未上架集修時代錯置共 30 處（馬薩利亞的「茶」、EP011「牛皮紙」、EP020–030「週六」改「沐浴日」、「心理／神經質／冰點／程序」）。備稿已到 EP053，今晚不補寫。
 
 ## 參考資料 6：Podcast《時間的女兒：八卦歷史》〈北歐神話〉01–04（易儒 2026-12-17 提供）
 四集連結：#253 https://open.spotify.com/episode/5RHYIhafkRSRUV3K17ambu ／#254 https://open.spotify.com/episode/4jcJWqlpD1HRAXoy3jvkul ／#255 https://open.spotify.com/episode/2I5e6asqradB4qsjaU4aAV ／#256 https://open.spotify.com/episode/6g4nmdj4eHXn5KxkNUs3H2 。Spotify 沒有逐字稿，只讀了標題、節目說明與章節：
