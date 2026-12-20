@@ -839,11 +839,11 @@ const SICILY=[[[29.10,41.25],[30.30,41.20],[31.40,41.30],[32.60,41.85],[33.90,42
 /* ======================= state ======================= */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-const SEED_VERSION='2026-12-20-turkey1';
+const SEED_VERSION='2026-12-20-turkey2';
 /* Trip seed: a classic 11-day Türkiye loop (Istanbul → Cappadocia → Konya → Pamukkale → Ephesus → Troy → Istanbul).
    Dates and flights are placeholders until Yi Ru confirms them; change TRIP_START and every day moves with it.
    Booking codes intentionally NOT included: this page is public on GitHub Pages. */
-const TRIP_START='2026-03-01';
+const TRIP_START='2025-04-02';
 function sampleRaw(){
   const t=[{id:'t1',name:'易儒',color:'#d0503f'},{id:'t2',name:'媽媽',color:'#2fb0b0'}];
   const I=(time,cat,name,loc,lat,lon,note)=>({id:uid(),time,cat,name,loc,note:note||'',lat,lon});
@@ -929,7 +929,7 @@ function sampleRaw(){
     expenses:[],
     rates:{...DEFAULT_RATES}, ratesAt:null, ratesSrc:'default', settleCur:'TWD',
     todos:[
-      {id:uid(),text:'確認實際出發與回程日期，修改行程日期',due:'',done:false},
+      
       {id:uid(),text:'補上去回程與國內線的航空公司、航班編號與時間',due:'',done:false},
       {id:uid(),text:'把旅途中的支出補記到分帳，結清誰該付給誰',due:'',done:false},
       {id:uid(),text:'挑出每天最喜歡的照片',due:'',done:false}
