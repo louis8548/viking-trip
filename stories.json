@@ -734,5 +734,46 @@
       "file": "Kjosfossen waterfall (31912317532).jpg",
       "caption": "弗洛姆鐵路沿線的科約斯瀑布（挪威艾於蘭）"
     }
+  },
+  {
+    "id": "naeroyfjord-njord",
+    "introduced": "2026-12-21",
+    "title": "納柔依峽灣：最窄只有 250 公尺，名字可能來自海神尼奧爾德",
+    "era": "冰河時期形成；2005 年列入世界遺產；名稱相傳與北歐海神有關",
+    "summary": "納柔依峽灣全長約 17 公里，最窄處只有約 250 公尺，兩岸山壁高達一千多公尺。2005 年它和蓋朗厄爾峽灣一起列入聯合國世界遺產。旅遊業者介紹，峽灣的名字一般認為和北歐神話裡掌管海與航行的神尼奧爾德（Njord）有關。",
+    "body": [
+      "納柔依峽灣（Nærøyfjord）是艾於蘭峽灣的一條支流，再往外接上挪威最長的松恩峽灣。它長約 17 公里，在巴卡（Bakka）村以南收窄到不到 500 公尺，最窄處只有約 250 公尺。兩岸的山壁據維基百科最高約海拔 1,761 公尺，船走在中間，抬頭只看得見一條窄窄的天。這道深谷是第四紀冰河一次次刨出來的，冰退之後海水灌進來，才成了今天的峽灣。2005 年，它和北邊的蓋朗厄爾峽灣一起，以「西挪威峽灣」之名列入聯合國教科文組織世界遺產。",
+      "峽灣的名字，旅遊業者 Fjord Tours 的說法是「一般認為與尼奧爾德有關」。尼奧爾德是北歐神話裡華納神族的海神，掌管航海、漁獲與財富，也是弗雷爾和弗蕾亞的父親。這個說法沒有附出處，只能當作一種傳統解釋來聽。不過在一條靠船進出的窄峽灣，把名字和保佑行船的神連在一起，並不難想像。",
+      "從前這條峽灣也是卑爾根和奧斯陸之間郵路的一段。冬天峽灣結冰、船過不去時，當地農民會揹著郵件，從斯蒂維（Styvi）沿岸邊小路走到布萊克林迪（Bleiklindi），這段路今天稱為「皇家郵路」，單程約 5.2 公里。維基百科也記載，1920 年代幾個嚴冬和 1962 年，整條峽灣曾經結凍。峽灣盡頭的古德萬根（Gudvangen）有一座重建的維京村落 Njardarheimr，名字裡也藏著尼奧爾德。",
+      "2013 年迪士尼動畫《冰雪奇緣》的艾倫戴爾王國，維基百科說取景靈感之一就是這條峽灣。夏天搭船進去，兩岸瀑布一條接一條落下，水氣裡常常聞得到青草和濕石頭的味道。"
+    ],
+    "places": [
+      "納柔依峽灣",
+      "Nærøyfjord",
+      "Nærøyfjorden",
+      "FjordSafari",
+      "古德萬根",
+      "Gudvangen"
+    ],
+    "relation": "6/12 下午 14:51 從弗洛姆搭 FjordSafari 快艇進納柔依峽灣。這幾週《冰與王冠》裡剛登場的華納神族，正是尼奧爾德的族人。",
+    "lookFor": "船過巴卡村之後留意峽灣收窄的那一段，兩岸山壁最近，抬頭看天空只剩一條縫。巴卡村有一座 1859 年的白色小木教堂，岸邊也找找看當年郵路的小徑。快艇上風大水花多，記得帶防風外套。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/N%C3%A6r%C3%B8yfjord",
+        "title": "Wikipedia · Nærøyfjord"
+      },
+      {
+        "url": "https://www.fjordtours.com/en/norway/places-to-visit/fjords/naeroyfjord",
+        "title": "Fjord Tours · The Nærøyfjord"
+      },
+      {
+        "url": "https://riksantikvaren.no/en/world-heritage/west-norwegian-fjords",
+        "title": "Riksantikvaren · West Norwegian Fjords (World Heritage)"
+      }
+    ],
+    "image": {
+      "file": "Nærøyfjord - The world's most beautiful fjord (32060543965).jpg",
+      "caption": "夏天的納柔依峽灣，兩岸山壁幾乎貼在一起"
+    }
   }
 ]
