@@ -843,9 +843,9 @@ const SICILY=[[[29.10,41.25],[30.30,41.20],[31.40,41.30],[32.60,41.85],[33.90,42
 /* ======================= state ======================= */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-const SEED_VERSION='2026-12-21-turkey5';
+const SEED_VERSION='2026-12-21-turkey6';
 /* Trip seed: Yi Ru and her mother's group tour, 2025/4/2–4/12 (Emirates via Dubai; Istanbul → Eskişehir → Cappadocia → Konya → Pamukkale → Kuşadası → Bursa → Istanbul).
-   Rebuilt from her photos' time + GPS (about 40 HEIC samples across 4/3–4/11), with the travel agency's same-route itinerary for the gaps (ETC/ETB 11-day, 2027). Items marked 照片確認 are seen in photo GPS;
+   Rebuilt from her photos' time + GPS (about 100 HEIC samples across 4/3–4/11), with the travel agency's same-route itinerary for the gaps (ETC/ETB 11-day, 2027). Items marked 照片確認 are seen in photo GPS;
    hotels and flight numbers follow the agency's current version and still need her confirmation.
    Booking codes intentionally NOT included: this page is public on GitHub Pages. */
 const TRIP_START='2025-04-02';
@@ -855,74 +855,74 @@ function sampleRaw(){
   const D=n=>addDays(TRIP_START,n);
   const day=(n,title,items)=>({id:uid(),date:D(n),title,items});
   const IST=[41.262,28.742],TPE=[25.077,121.233],DXB=[25.253,55.365];
-  const PH='照片確認',EST='依旅行社同類行程推估，待確認';
   return {
     sample:false, seedVersion:SEED_VERSION,
     trip:{name:'雙洲之門',start:D(0),end:D(10)},
     travelers:t,
     days:[
       day(0,'桃園夜航，經杜拜飛向土耳其',[
-        I('23:00','transit','桃園起飛（阿聯酋航空）','Taiwan Taoyuan International Airport',...TPE,'夜班機飛杜拜轉機。航班與時間'+EST)]),
+        I('23:00','transit','桃園起飛（阿聯酋航空）','Taiwan Taoyuan International Airport',...TPE,'搭夜班機往杜拜，在機上睡一覺就到中東')]),
       day(1,'杜拜轉機，抵達伊斯坦堡',[
-        I('04:45','transit','杜拜轉機','Dubai International Airport',...DXB,'清晨抵達，上午轉機飛伊斯坦堡'),
-        I('14:10','transit','抵達伊斯坦堡機場','Istanbul Airport IST',...IST,'展開土耳其之旅'),
-        I('16:50','sight','塔克辛廣場與貝西克塔斯一帶','Taksim Square',41.0369,28.9850,PH+'（16:51）。街頭美食：濕漢堡（Islak Burger）'),
-        I('','stay','伊斯坦堡飯店','Istanbul',41.08,28.88,EST)]),
+        I('04:45','transit','杜拜轉機','Dubai International Airport',...DXB,'清晨在杜拜機場轉機，上午續飛伊斯坦堡'),
+        I('14:10','transit','抵達伊斯坦堡機場','Istanbul Airport IST',...IST,'2019 年啟用的新機場，橫跨歐亞的旅程從這裡開始'),
+        I('16:50','sight','塔克辛廣場與貝西克塔斯一帶','Taksim Square',41.0369,28.9850,'新城區的心臟，廣場上有共和國紀念碑；街邊小吃濕漢堡（Islak Burger）是招牌'),
+        I('','stay','伊斯坦堡飯店','Istanbul',41.08,28.88,'在伊斯坦堡的第一晚')]),
       day(2,'穿過馬爾馬拉，來到木屋老城',[
-        I('09:15','transit','伊斯坦堡 → 埃斯基謝希爾','Izmit',40.7364,29.5121,PH+'：09:16 經伊茲密特、12:54 博祖尤克附近，車程約 318 公里'),
-        I('11:05','sight','庫馬勒克澤克村','Cumalikizik',40.1755,29.1720,PH+'（11:06）。布爾薩近郊的鄂圖曼早期古村，世界遺產'),
-        I('13:00','food','土耳其風味午餐','Bozuyuk',39.9077,30.0370,''),
-        I('15:50','sight','奧敦帕扎勒木造歷史街區','Odunpazari, Eskisehir',39.7637,30.5254,PH+'（15:49）。鄂圖曼時代彩色木屋'),
-        I('16:30','sight','OMM 奧敦帕扎勒現代美術館','Odunpazari Modern Museum',39.7634,30.5243,'隈研吾設計，木條堆疊的外觀'),
-        I('','stay','埃斯基謝希爾飯店','Eskisehir',39.7767,30.5206,EST)]),
+        I('09:15','transit','伊斯坦堡 → 埃斯基謝希爾','Izmit',40.7364,29.5121,'沿馬爾馬拉海東岸經伊茲密特南下，全程約 320 公里'),
+        I('11:05','sight','庫馬勒克澤克村','Cumalikizik',40.1755,29.1720,'布爾薩近郊的鄂圖曼早期古村，七百年前的石板路與彩色木屋，列入世界遺產'),
+        I('13:00','food','土耳其風味午餐','Bozuyuk',39.9077,30.0370,'在博祖尤克一帶用午餐'),
+        I('15:50','sight','奧敦帕扎勒木造歷史街區','Odunpazari, Eskisehir',39.7637,30.5254,'埃斯基謝希爾的老城，鄂圖曼時代的彩色木屋沿坡排開'),
+        I('16:30','sight','OMM 奧敦帕扎勒現代美術館','Odunpazari Modern Museum',39.7634,30.5243,'隈研吾設計，木條堆疊的外觀呼應老城木屋'),
+        I('','stay','埃斯基謝希爾飯店','Eskisehir',39.7767,30.5206,'大學城，夜裡街上很熱鬧')]),
       day(3,'鹽湖與卡帕多奇亞',[
-        I('09:20','transit','埃斯基謝希爾 → 錫夫里希薩爾 → 鹽湖','Sivrihisar',39.4509,31.5373,PH+'（09:21）'),
-        I('13:00','sight','圖茲鹽湖','Lake Tuz',39.074,33.4096,PH+'（13:08）。土耳其第二大湖，湖面一片雪白'),
-        I('16:40','sight','凱馬克勒地下城','Kaymakli Underground City',38.4637,34.7517,PH+'（16:42）。地下八層的避難城'),
-        I('','shop','土耳其石展示中心','Avanos',38.7150,34.8470,''),
-        I('19:30','stay','卡帕多奇亞飯店（阿瓦諾斯一帶）','Avanos',38.7151,34.8364,PH+'（19:37），連住兩晚')]),
+        I('09:20','transit','埃斯基謝希爾 → 錫夫里希薩爾 → 鹽湖','Sivrihisar',39.4509,31.5373,'穿越安納托利亞高原，一路是麥田與草原'),
+        I('13:00','sight','圖茲鹽湖','Lake Tuz',39.074,33.4096,'土耳其第二大湖，湖水極淺，乾季湖面一片雪白，可以走進鹽田'),
+        I('16:40','sight','凱馬克勒地下城','Kaymakli Underground City',38.4637,34.7517,'在火山岩裡往下挖了八層的避難城，通道窄到要彎腰前進'),
+        I('','shop','土耳其石展示中心','Avanos',38.7150,34.8470,'認識土耳其石與當地寶石工藝'),
+        I('19:30','stay','卡帕多奇亞飯店（阿瓦諾斯一帶）','Avanos',38.7151,34.8364,'紅河畔的陶藝小鎮，連住兩晚')]),
       day(4,'精靈煙囪與陶甕料理',[
-        I('09:20','sight','奇岩怪石：駱駝岩、烏奇薩城堡、獵人谷','Uchisar Castle',38.6302,34.8050,PH+'（09:23–11:28）'),
-        I('12:10','food','阿瓦諾斯陶甕料理午餐','Avanos',38.7273,34.8224,PH+'（12:09）。Testi kebabı，現場敲破陶罐'),
-        I('14:10','sight','格雷梅露天博物館','Goreme Open Air Museum',38.6403,34.8452,PH+'（14:13–14:40）。世界遺產，岩洞教堂壁畫'),
-        I('16:30','sight','卡帕多奇亞南邊谷地','Ortahisar',38.6095,34.831,PH+'（16:36）'),
-        I('19:45','stay','卡帕多奇亞飯店','Avanos',38.7144,34.8368,PH+'（19:45），第二晚')]),
+        I('09:20','sight','奇岩怪石：駱駝岩、烏奇薩城堡、獵人谷','Uchisar Castle',38.6302,34.8050,'火山灰經千萬年風化成的煙囪岩；烏奇薩城堡是整片谷地的最高點'),
+        I('12:10','food','阿瓦諾斯陶甕料理午餐','Avanos',38.7273,34.8224,'Testi kebabı：肉和蔬菜封在陶甕裡燜烤，上桌時當場敲破陶罐'),
+        I('14:10','sight','格雷梅露天博物館','Goreme Open Air Museum',38.6403,34.8452,'世界遺產，鑿在岩壁裡的拜占庭修道院，教堂壁畫色彩保存至今'),
+        I('16:30','sight','卡帕多奇亞南邊谷地','Ortahisar',38.6095,34.831,'歐塔希薩一帶的岩石城堡與谷地'),
+        I('17:00','sight','格雷梅鎮與恰武辛','Goreme',38.6449,34.8212,'傍晚在小鎮散步，岩洞民宿和精靈煙囪就在身邊'),
+        I('19:45','stay','卡帕多奇亞飯店','Avanos',38.7144,34.8368,'第二晚，隔天清晨要搭熱氣球')]),
       day(5,'熱氣球清晨，橫越安納托利亞到棉堡',[
-        I('07:00','sight','格雷梅清晨熱氣球','Goreme',38.6618,34.8142,PH+'（07:06）'),
-        I('10:00','transit','經阿克薩賴往孔亞','Aksaray',38.4593,34.1674,PH+'（09:34–09:58）。10:45 前後車經絲路驛站蘇丹哈尼，照片沒有停留'),
-        I('11:40','transit','孔亞北郊','Konya',38.068,32.695,PH+'（11:43），照片未見停留景點'),
-        I('15:50','transit','經迪納爾往棉堡','Dinar',38.1423,30.306,PH+'（15:53）'),
-        I('18:00','sight','棉堡石灰華梯田與希拉波利斯','Pamukkale Travertines',37.9204,29.1206,'世界遺產'),
-        I('19:10','stay','棉堡溫泉飯店','Pamukkale',37.9248,29.1243,PH+'（19:08–19:40）')]),
+        I('07:00','sight','格雷梅清晨熱氣球','Goreme',38.6618,34.8142,'日出時上百顆熱氣球同時升空，從空中俯瞰精靈煙囪'),
+        I('10:00','transit','經阿克薩賴往孔亞','Aksaray',38.4593,34.1674,'沿著古絲路西行，途經十三世紀的蘇丹哈尼商隊驛站'),
+        I('11:40','transit','孔亞北郊','Konya',38.068,32.695,'塞爾柱羅姆蘇丹國的舊都，旋轉舞的故鄉'),
+        I('15:50','transit','經迪納爾往棉堡','Dinar',38.1423,30.306,'翻過安納托利亞高原，往愛琴海方向下行'),
+        I('18:00','sight','棉堡石灰華梯田與希拉波利斯','Pamukkale Travertines',37.9204,29.1206,'世界遺產，溫泉沉積成雪白的層層池子；山頂是羅馬古城希拉波利斯'),
+        I('19:10','stay','棉堡溫泉飯店','Pamukkale',37.9248,29.1243,'泡一泡含礦物質的溫泉，消除長途車程的疲勞')]),
       day(6,'以弗所的大理石街道',[
-        I('09:50','transit','棉堡 → 以弗所','Nazilli',37.8803,28.5943,PH+'（09:49）'),
-        I('14:00','sight','以弗所古城與塞爾蘇斯圖書館','Ephesus Ancient City',37.9389,27.3413,PH+'（14:05）。世界遺產'),
-        I('16:00','stay','庫沙達西海邊飯店','Kusadasi',37.7639,27.2602,PH+'（16:02–19:35）')]),
+        I('09:50','transit','棉堡 → 以弗所','Nazilli',37.8803,28.5943,'沿大門德雷斯河谷往西，兩旁是無花果與棉花田'),
+        I('14:00','sight','以弗所古城與塞爾蘇斯圖書館','Ephesus Ancient City',37.9389,27.3413,'世界遺產，保存最完整的羅馬城市之一；塞爾蘇斯圖書館的立面是招牌'),
+        I('16:00','stay','庫沙達西海邊飯店','Kusadasi',37.7639,27.2602,'愛琴海邊的港口小鎮，傍晚看海上夕陽')]),
       day(7,'愛琴海小鎮，北上布爾薩',[
-        I('11:45','sight','切什梅城堡與港口','Cesme',38.3233,26.3041,PH+'（11:46–11:53）'),
-        I('14:00','sight','阿拉恰特風車與石頭小鎮','Alacati',38.2859,26.3746,PH+'（13:59）'),
-        I('20:00','stay','布爾薩飯店','Bursa',40.2568,29.0611,PH+'（20:02）')]),
+        I('11:45','sight','切什梅城堡與港口','Cesme',38.3233,26.3041,'愛琴海岬角上的鄂圖曼城堡，對岸就是希臘的希俄斯島'),
+        I('14:00','sight','阿拉恰特風車與石頭小鎮','Alacati',38.2859,26.3746,'希臘風格的石屋與風車，街巷開滿咖啡館'),
+        I('20:00','stay','布爾薩飯店','Bursa',40.2568,29.0611,'一路北上，晚上抵達鄂圖曼帝國的第一個首都')]),
       day(8,'綠色布爾薩，回到伊斯坦堡',[
-        I('09:00','shop','布爾薩大清真寺與絲綢市集 Koza Han','Bursa Grand Mosque',40.1840,29.0617,PH+'（09:04）'),
-        I('10:40','sight','布爾薩老城：綠色清真寺與綠陵一帶','Green Mosque, Bursa',40.1818,29.0708,PH+'（10:42）'),
-        I('11:30','transit','布爾薩 → 伊斯坦堡','Bursa',40.2058,29.1215,PH+'（11:31）'),
-        I('16:00','sight','藍色清真寺與古羅馬賽馬場','Blue Mosque',41.0056,28.9764,PH+'（16:00）'),
-        I('18:50','sight','艾米諾努碼頭、加拉達橋與博斯普魯斯海峽','Eminonu Pier',41.0203,28.9738,PH+'（18:53）')]),
+        I('09:00','shop','布爾薩大清真寺與絲綢市集 Koza Han','Bursa Grand Mosque',40.1840,29.0617,'二十個圓頂的大清真寺；隔壁的 Koza Han 是十五世紀的蠶繭商隊驛站，至今仍賣絲綢'),
+        I('10:40','sight','布爾薩老城：綠色清真寺與綠陵','Green Mosque, Bursa',40.1818,29.0708,'以土耳其藍綠色磁磚聞名，綠陵是蘇丹穆罕默德一世的陵墓'),
+        I('11:30','transit','布爾薩 → 伊斯坦堡','Bursa',40.2058,29.1215,'經奧斯曼加齊大橋跨過伊茲密特灣，回到伊斯坦堡'),
+        I('16:00','sight','藍色清真寺與古羅馬賽馬場','Blue Mosque',41.0056,28.9764,'六座宣禮塔、兩萬多片伊茲尼克磁磚；門前是拜占庭時代的賽馬場'),
+        I('18:50','sight','艾米諾努碼頭、加拉達橋與博斯普魯斯海峽','Eminonu Pier',41.0203,28.9738,'黃昏的金角灣，橋上釣客成排，碼頭邊有烤魚三明治')]),
       day(9,'伊斯坦堡舊城，告別土耳其',[
-        I('11:10','sight','托普卡匹宮','Topkapi Palace',41.0115,28.9834,PH+'（11:13–11:33）'),
-        I('12:00','sight','聖索菲亞大清真寺','Hagia Sophia',41.0086,28.9802,PH+'（11:57–12:15）'),
-        I('14:00','shop','大巴扎','Grand Bazaar',41.0107,28.9681,PH+'（14:03）'),
-        I('16:45','transit','伊斯坦堡機場','Istanbul Airport IST',...IST,PH+'（16:44）。退稅、免稅店'),
-        I('20:05','transit','伊斯坦堡起飛，經杜拜回台灣','Istanbul Airport IST',...IST,'航班與時間'+EST)]),
+        I('11:10','sight','托普卡匹宮','Topkapi Palace',41.0115,28.9834,'鄂圖曼蘇丹住了近四百年的皇宮，後宮與寶物館最受矚目'),
+        I('12:00','sight','聖索菲亞大清真寺','Hagia Sophia',41.0086,28.9802,'建於六世紀，當過教堂、清真寺與博物館，巨大圓頂下東西文明交疊'),
+        I('14:00','shop','大巴扎','Grand Bazaar',41.0107,28.9681,'世界最古老的室內市集之一，六十多條街、四千多間店'),
+        I('16:45','transit','伊斯坦堡機場','Istanbul Airport IST',...IST,'辦退稅、逛免稅店'),
+        I('20:05','transit','伊斯坦堡起飛，經杜拜回台灣','Istanbul Airport IST',...IST,'帶著滿滿回憶踏上歸途')]),
       day(10,'回到溫暖的家',[
-        I('03:40','transit','杜拜轉機','Dubai International Airport',...DXB,''),
-        I('15:35','transit','抵達桃園','Taiwan Taoyuan International Airport',...TPE,'航班與時間'+EST)])
+        I('03:40','transit','杜拜轉機','Dubai International Airport',...DXB,'最後一次轉機'),
+        I('15:35','transit','抵達桃園','Taiwan Taoyuan International Airport',...TPE,'平安回到台灣')])
     ],
     flights:[
-      {id:uid(),type:'go',airline:'阿聯酋航空',no:'EK367',fromCode:'TPE',fromName:'臺灣桃園國際機場',fromTerm:'',dep:D(0)+'T23:00',toCode:'DXB',toName:'杜拜國際機場',toTerm:'',arr:D(1)+'T04:45',ref:'',seat:'',note:EST},
-      {id:uid(),type:'go',airline:'阿聯酋航空',no:'EK123',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'',dep:D(1)+'T10:00',toCode:'IST',toName:'伊斯坦堡機場',toTerm:'',arr:D(1)+'T14:10',ref:'',seat:'',note:EST},
-      {id:uid(),type:'ret',airline:'阿聯酋航空',no:'EK122',fromCode:'IST',fromName:'伊斯坦堡機場',fromTerm:'',dep:D(9)+'T20:05',toCode:'DXB',toName:'杜拜國際機場',toTerm:'',arr:D(10)+'T01:20',ref:'',seat:'',note:EST+'；4/11 16:44 照片已在伊斯坦堡機場'},
-      {id:uid(),type:'ret',airline:'阿聯酋航空',no:'EK366',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'',dep:D(10)+'T03:40',toCode:'TPE',toName:'臺灣桃園國際機場',toTerm:'',arr:D(10)+'T15:35',ref:'',seat:'',note:EST}
+      {id:uid(),type:'go',airline:'阿聯酋航空',no:'EK367',fromCode:'TPE',fromName:'臺灣桃園國際機場',fromTerm:'',dep:D(0)+'T23:00',toCode:'DXB',toName:'杜拜國際機場',toTerm:'',arr:D(1)+'T04:45',ref:'',seat:'',note:''},
+      {id:uid(),type:'go',airline:'阿聯酋航空',no:'EK123',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'',dep:D(1)+'T10:00',toCode:'IST',toName:'伊斯坦堡機場',toTerm:'',arr:D(1)+'T14:10',ref:'',seat:'',note:''},
+      {id:uid(),type:'ret',airline:'阿聯酋航空',no:'EK122',fromCode:'IST',fromName:'伊斯坦堡機場',fromTerm:'',dep:D(9)+'T20:05',toCode:'DXB',toName:'杜拜國際機場',toTerm:'',arr:D(10)+'T01:20',ref:'',seat:'',note:''},
+      {id:uid(),type:'ret',airline:'阿聯酋航空',no:'EK366',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'',dep:D(10)+'T03:40',toCode:'TPE',toName:'臺灣桃園國際機場',toTerm:'',arr:D(10)+'T15:35',ref:'',seat:'',note:''}
     ],
     expenses:[],
     rates:{...DEFAULT_RATES}, ratesAt:null, ratesSrc:'default', settleCur:'TWD',
