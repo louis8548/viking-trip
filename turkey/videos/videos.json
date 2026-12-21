@@ -46,38 +46,38 @@
   "title": "聖索菲亞的穹頂與告別的鬱金香"
  },
  "recap": {
-  "title": "配樂：蕭邦、葛利格、舒曼、舒伯特鋼琴曲（MAESTRO 演奏錄音，CC BY-NC-SA 4.0）",
-  "dur": "19:18",
+  "title": "配樂：Kevin MacLeod 輕快器樂（incompetech.com，CC BY 4.0）",
+  "dur": "18:24",
   "parts": [
    {
     "src": "recap/recap-1/index.m3u8",
     "poster": "recap/recap-1.jpg",
     "title": "出發・伊斯坦堡與老村落 4/3–4/4",
-    "dur": "3:51"
+    "dur": "3:26"
    },
    {
     "src": "recap/recap-2/index.m3u8",
     "poster": "recap/recap-2.jpg",
     "title": "鹽湖與卡帕多奇亞 4/5–4/6",
-    "dur": "4:58"
+    "dur": "4:54"
    },
    {
     "src": "recap/recap-3/index.m3u8",
     "poster": "recap/recap-3.jpg",
     "title": "熱氣球・棉堡・以弗所 4/7–4/8",
-    "dur": "4:31"
+    "dur": "4:23"
    },
    {
     "src": "recap/recap-4/index.m3u8",
     "poster": "recap/recap-4.jpg",
     "title": "愛琴海到博斯普魯斯 4/9–4/10",
-    "dur": "3:10"
+    "dur": "3:00"
    },
    {
     "src": "recap/recap-5/index.m3u8",
     "poster": "recap/recap-5.jpg",
     "title": "告別伊斯坦堡 4/11–4/12",
-    "dur": "2:49"
+    "dur": "2:42"
    }
   ]
  }
