@@ -1,38 +1,84 @@
 {
-  "recap": {
-    "title": "配樂：蕭邦、葛利格、舒曼、舒伯特鋼琴曲（MAESTRO 演奏錄音，CC BY-NC-SA 4.0）",
-    "dur": "19:18",
-    "parts": [
-      {
-        "src": "recap/recap-1/index.m3u8",
-        "poster": "recap/recap-1.jpg",
-        "title": "出發・伊斯坦堡與老村落 4/3–4/4",
-        "dur": "3:51"
-      },
-      {
-        "src": "recap/recap-2/index.m3u8",
-        "poster": "recap/recap-2.jpg",
-        "title": "鹽湖與卡帕多奇亞 4/5–4/6",
-        "dur": "4:58"
-      },
-      {
-        "src": "recap/recap-3/index.m3u8",
-        "poster": "recap/recap-3.jpg",
-        "title": "熱氣球・棉堡・以弗所 4/7–4/8",
-        "dur": "4:31"
-      },
-      {
-        "src": "recap/recap-4/index.m3u8",
-        "poster": "recap/recap-4.jpg",
-        "title": "愛琴海到博斯普魯斯 4/9–4/10",
-        "dur": "3:10"
-      },
-      {
-        "src": "recap/recap-5/index.m3u8",
-        "poster": "recap/recap-5.jpg",
-        "title": "告別伊斯坦堡 4/11–4/12",
-        "dur": "2:49"
-      }
-    ]
-  }
+ "base": "https://louis8548.github.io/trip-videos/turkey/",
+ "2025-04-03": {
+  "src": "2025-04-03.mp4",
+  "poster": "2025-04-03.jpg",
+  "title": "博斯普魯斯畔的第一個夜晚"
+ },
+ "2025-04-04": {
+  "src": "2025-04-04.mp4",
+  "poster": "2025-04-04.jpg",
+  "title": "鄂圖曼老村落與木屋街區的午後"
+ },
+ "2025-04-05": {
+  "src": "2025-04-05.mp4",
+  "poster": "2025-04-05.jpg",
+  "title": "白色鹽湖與地下城的幽暗"
+ },
+ "2025-04-06": {
+  "src": "2025-04-06.mp4",
+  "poster": "2025-04-06.jpg",
+  "title": "奇岩谷地與精靈煙囪的童話"
+ },
+ "2025-04-07": {
+  "src": "2025-04-07.mp4",
+  "poster": "2025-04-07.jpg",
+  "title": "熱氣球日出與棉堡的雪白梯田"
+ },
+ "2025-04-08": {
+  "src": "2025-04-08.mp4",
+  "poster": "2025-04-08.jpg",
+  "title": "以弗所的大理石大道與愛琴海夕陽"
+ },
+ "2025-04-09": {
+  "src": "2025-04-09.mp4",
+  "poster": "2025-04-09.jpg",
+  "title": "切什梅城堡與阿拉恰特的白色小巷"
+ },
+ "2025-04-10": {
+  "src": "2025-04-10.mp4",
+  "poster": "2025-04-10.jpg",
+  "title": "布爾薩絲綢市集與藍色清真寺"
+ },
+ "2025-04-11": {
+  "src": "2025-04-11.mp4",
+  "poster": "2025-04-11.jpg",
+  "title": "聖索菲亞的穹頂與告別的鬱金香"
+ },
+ "recap": {
+  "title": "配樂：蕭邦、葛利格、舒曼、舒伯特鋼琴曲（MAESTRO 演奏錄音，CC BY-NC-SA 4.0）",
+  "dur": "19:18",
+  "parts": [
+   {
+    "src": "recap/recap-1/index.m3u8",
+    "poster": "recap/recap-1.jpg",
+    "title": "出發・伊斯坦堡與老村落 4/3–4/4",
+    "dur": "3:51"
+   },
+   {
+    "src": "recap/recap-2/index.m3u8",
+    "poster": "recap/recap-2.jpg",
+    "title": "鹽湖與卡帕多奇亞 4/5–4/6",
+    "dur": "4:58"
+   },
+   {
+    "src": "recap/recap-3/index.m3u8",
+    "poster": "recap/recap-3.jpg",
+    "title": "熱氣球・棉堡・以弗所 4/7–4/8",
+    "dur": "4:31"
+   },
+   {
+    "src": "recap/recap-4/index.m3u8",
+    "poster": "recap/recap-4.jpg",
+    "title": "愛琴海到博斯普魯斯 4/9–4/10",
+    "dur": "3:10"
+   },
+   {
+    "src": "recap/recap-5/index.m3u8",
+    "poster": "recap/recap-5.jpg",
+    "title": "告別伊斯坦堡 4/11–4/12",
+    "dur": "2:49"
+   }
+  ]
+ }
 }
