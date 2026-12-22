@@ -72,5 +72,51 @@
     "url": "https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+4.144"
    }
   ]
+ },
+ {
+  "id": "cappadocia-land-of-horses",
+  "introduced": "2026-12-22",
+  "places": [
+   "Goreme",
+   "Uchisar",
+   "Avanos",
+   "格雷梅",
+   "烏奇薩",
+   "阿瓦諾斯"
+  ],
+  "title": "卡帕多奇亞：拿馬繳稅的高原",
+  "era": "約西元前 1400 年至西元 17 年 · 赫梯、波斯與卡帕多奇亞王國",
+  "summary": "今晚劇中的色雷斯王子牽著二十匹名馬來求親。在古代的安納托利亞，好馬真的能換來盟約與和平，而最出名的產馬地，就是我們住了兩晚的卡帕多奇亞。",
+  "relation": "我們在這裡",
+  "body": [
+   "在卡帕多奇亞，導遊常說這個地名的意思是「美麗的馬之鄉」。這個說法很動人，語言學家卻多半不贊成。最早的寫法「卡特帕圖卡」（Katpatuka）出現在西元前六世紀末波斯大王大流士的銘文裡，現在較受支持的解釋，是它來自更早的赫梯語或盧維語，意思接近「下方的地方」。",
+   "不過，馬的名聲是真的。這片高原在西元前兩千紀是赫梯帝國的心臟地帶，國都哈圖沙就在北邊。考古學家在哈圖沙挖出一套約西元前 1400 年前後的泥板，開頭寫著：「米坦尼的馴馬師基庫里如是說。」接下來一千多行，逐日記下怎麼訓練拉戰車的馬：哪天該跑多遠、什麼時候餵大麥、跑完怎麼讓馬慢慢緩下來，整套課程長達兩百多天。它是現存最古老的馴馬手冊之一。",
+   "到了波斯帝國時代，馬成了稅。地理學家斯特拉波記載，卡帕多奇亞每年除了繳銀子，還要送給波斯一千五百匹馬、兩千頭騾子和五萬隻羊。波斯波利斯王宮的石階浮雕上，各地使者排隊獻禮，其中被認為是卡帕多奇亞人的那一隊，手裡就牽著一匹套好韁繩的公馬。",
+   "西元前四世紀，亞歷山大擊敗波斯，卡帕多奇亞的波斯總督阿里阿拉特不肯低頭，八十歲上下還領兵抵抗，約西元前 322 年兵敗被殺。他的後代後來奪回故土，建立了卡帕多奇亞王國，在塞琉古、本都與羅馬之間周旋了三百多年，直到西元 17 年才被羅馬併成行省。",
+   "今天住在洞穴旅館裡的旅客，早晨抬頭看的是熱氣球。兩千五百年前，同一片谷地間走過的，是要送去波斯王宮的馬隊。"
+  ],
+  "lookFor": "站在烏奇薩城堡高處往外看，谷地之間有大片平緩的高原草地，那就是古代養馬的地方。格雷梅一帶至今仍有馬場，傍晚常能看見騎馬的隊伍穿過精靈煙囪之間。",
+  "sources": [
+   {
+    "title": "Cappadocia（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Cappadocia"
+   },
+   {
+    "title": "Strabo, Geography 11.13（LacusCurtius）",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/11M*.html"
+   },
+   {
+    "title": "Cappadocia（Livius）",
+    "url": "https://www.livius.org/articles/place/cappadocia/"
+   },
+   {
+    "title": "Cappadocia（Encyclopaedia Iranica）",
+    "url": "https://iranicaonline.org/articles/cappadocia"
+   },
+   {
+    "title": "Kikkuli（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Kikkuli"
+   }
+  ]
  }
 ]
