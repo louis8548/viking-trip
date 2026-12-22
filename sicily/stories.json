@@ -760,5 +760,52 @@
     "url": "https://en.wikipedia.org/wiki/Grotta_del_Genovese"
    }
   ]
+ },
+ {
+  "id": "taormina-stone-accounts",
+  "introduced": "2026-12-22",
+  "places": [
+   "陶爾米納",
+   "陶爾米納古劇場",
+   "Teatro Antico di Taormina"
+  ],
+  "title": "把公帳刻上石牆：陶爾米納的錢與豆子",
+  "era": "約公元前 2–1 世紀 · 陶爾米納",
+  "summary": "6/21 我們在陶爾米納古劇場看海、看火山。兩千多年前，這座希臘人的城把公家每個月收了多少、花了多少、還剩多少，刻在城裡的石牆上，連庫房裡的豆子和小米都記了進去。",
+  "relation": "我們在這裡",
+  "lookFor": "看完舞台後面的海景，回頭想想這座劇場之外的城：市場、公庫、管糧的官員。牛津大學整理的資料說，刻著公帳的石塊收在劇場的文物陳列室（antiquarium），是否開放參觀要以現場為準。",
+  "body": [
+   "6/21 早上，我們坐在陶爾米納古劇場的石階上。紅磚舞台牆中間缺了一塊，缺口外頭就是海和埃特納火山。大家來這裡都為了這片風景，很少人會問：蓋得起劇場的這座城，錢是誰在管？",
+   "答案刻在石頭上。古城陶羅墨尼昂（Tauromenion）留下十三塊刻滿希臘文的大石塊，內容是城裡的公家帳目，年代大約落在公元前最後兩百年。它們原本屬於一座公共建築的牆面，可能就在市集廣場附近，那座建築如今已經認不出來了。帳用當地的多利斯方言寫，早期的錢數用西西里自己的單位：一塔蘭同等於一百二十里特拉。",
+   "帳記得很細。每個月先寫收入，再寫支出，最後寫結餘，結餘接著帶進下一個月。神廟的錢和城裡的錢分開記，各有各的司庫，任期一年，期滿就交給下一任。管糧食的官員叫「西托菲拉克斯」（sitophylakes），意思是看守穀物的人，他們經手的除了現錢，還有庫房裡的豆子和小米。每個月末尾另外列著一筆買糧的專款，數目多年幾乎不動，研究者認為那是留著應急的。",
+   "不過，這面牆並不是司庫們每天翻的帳本。平日記帳用的是莎草紙或木板，刻上石頭的是整理過的版本。為什麼要這麼費工，沒有哪塊石頭寫明原因。研究這批銘文的學者只說，刻上牆以後，這些數字變得人人看得見。一位市民未必看得懂每一行，可是他知道數字就擺在那裡，哪天覺得不對，可以走過去指著問。",
+   "今晚的連載裡，恩納的公倉還沒有這樣一面牆。種袋上的陶片叫人換了，袋裡的好麥變成陳麥，要等兩戶人家親手解開繩結才知道。索芙和蜜拉能做的，是把那隻紅碟端到長桌上，讓全村的人一起看。陶爾米納人後來把同一件事刻進了石頭：大家的東西，要放在大家看得見的地方。"
+  ],
+  "images": [
+   {
+    "file": "Ancient theatre of Taormina - Teatro Antico di Taormina.jpg",
+    "caption": "陶爾米納古劇場。今日所見以羅馬時代改建的磚砌結構為主。",
+    "after": 0
+   },
+   {
+    "file": "Etna vanaf het Griekse theater in Taormina.JPG",
+    "caption": "從古劇場望向埃特納火山。刻著公帳的石塊就收在劇場的文物陳列室。",
+    "after": 2
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Taormina Financial Inscriptions（牛津大學，PDF）",
+    "url": "https://users.ox.ac.uk/~corp1223/Taormina.pdf"
+   },
+   {
+    "title": "Battistoni、Martinez, Rome and the Polis: Tradition and Change in the Financial Accounts of Tauromenion（2022，PDF）",
+    "url": "https://annalsfondazioneluigieinaudi.it/images/LVI/2022-1-010-Battistoni-Martinez.pdf"
+   },
+   {
+    "title": "Tauromenium（The Ancient Theatre Archive）",
+    "url": "https://ancienttheatrearchive.com/theatre/tauromenium"
+   }
+  ]
  }
 ]

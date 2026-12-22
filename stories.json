@@ -775,5 +775,45 @@
       "file": "Nærøyfjord - The world's most beautiful fjord (32060543965).jpg",
       "caption": "夏天的納柔依峽灣，兩岸山壁幾乎貼在一起"
     }
+  },
+  {
+    "id": "oslo-opera-roof",
+    "introduced": "2026-12-22",
+    "title": "奧斯陸歌劇院：一棟讓所有人都能走上屋頂的冰山",
+    "era": "2000 年國際競圖；2008 年 4 月啟用；2009 年獲歐盟密斯・凡德羅當代建築獎",
+    "summary": "奧斯陸歌劇院是挪威國家歌劇院與芭蕾舞團的家，由挪威建築事務所 Snøhetta 設計，2008 年 4 月啟用。它最特別的地方是屋頂：一大片傾斜的白色大理石從峽灣水邊一路升上去，任何人不用買票都能走上去，在屋頂上看海港、曬太陽。",
+    "body": [
+      "2000 年，挪威政府為新的國家歌劇院舉辦國際建築競圖，最後由奧斯陸本地的事務所 Snøhetta 勝出。基地選在比約維卡（Bjørvika），那裡原本是一片碼頭和貨櫃區，被高速公路和鐵道切開，市民很少到海邊來。歌劇院成了整片舊港區更新的第一棟建築，2008 年 4 月正式啟用。",
+      "Snøhetta 的想法，是把屋頂當成一塊「地毯」攤開來：屋頂從峽灣的水面緩緩斜上去，人可以從廣場一直走到屋頂最高處，不必經過任何一道門。屋頂鋪的是義大利產的白色大理石，切成大大小小的石板，表面刻意做出不同的紋路和高低，讓腳下不打滑，陽光照上去也不會一片死白。從峽灣上看過來，整棟建築像一座斜斜浮在水上的冰山。",
+      "這個「讓大家都能走上來」的設計，正好合挪威人的脾氣。挪威法律裡有「自由通行權」，人人都能在野外散步；歌劇院把這種精神搬進了城市。2009 年，它拿下了歐盟的密斯・凡德羅當代建築獎。屋頂上常見有人坐著吃冰淇淋、拍照，夏天傍晚還有人帶著啤酒來看夕陽。",
+      "歌劇院旁邊的海面上，漂著一座玻璃和不鏽鋼做的雕塑〈她躺著〉（She Lies），是義大利藝術家莫妮卡・波維奇尼的作品，2010 年放下水。它的造型取自德國畫家弗里德里希的名畫《冰海》，會隨著潮水和風慢慢轉動，每次看都朝著不同的方向。"
+    ],
+    "places": [
+      "奧斯陸歌劇院",
+      "Oslo Opera House",
+      "Operahuset",
+      "比約維卡",
+      "Bjørvika"
+    ],
+    "relation": "6/17 從卑爾根飛抵奧斯陸後，下午 13:37 的第一站就是歌劇院，接著到阿克爾碼頭坐桑拿船，晚餐也在比約維卡海港。",
+    "lookFor": "沿著斜坡走上屋頂最高處，回頭看腳下的大理石：每塊石板的紋路和高低都不一樣。往峽灣看，找找水面上那座玻璃冰山雕塑〈她躺著〉，記下它現在朝哪個方向，晚餐後再看一次。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Oslo_Opera_House",
+        "title": "Wikipedia · Oslo Opera House"
+      },
+      {
+        "url": "https://snohetta.com/projects/norwegian-national-opera-and-ballet",
+        "title": "Snøhetta · Norwegian National Opera and Ballet"
+      },
+      {
+        "url": "https://www.visitnorway.com/places-to-go/eastern-norway/oslo/oslo-opera-house/",
+        "title": "Visit Norway · Oslo Opera House"
+      }
+    ],
+    "image": {
+      "file": "People walking up the Oslo Opera House slopped roof (29765655312).jpg",
+      "caption": "遊客沿著奧斯陸歌劇院的白色大理石斜坡走上屋頂（奧斯陸比約維卡）"
+    }
   }
 ]
