@@ -18,7 +18,14 @@
 - 第10週 EP055–061（到 2/14）：1BGVyXENpoSqzaKsxO30YFZb08Jns8ZO6t6X8joNI7Kw
 - 第11週 EP062–064（S2 收尾）：1Y9YTcAv9qN-JTgMr4LU-No9I-EXjS_oWtdbwoKjfr1s
 - 第三季目錄：1zCv5PPq0SFZZUAUI5wOoeR-QvztNcmi6BTSYebFFf0M；第四季目錄：1YXvBgIfHuBatLsFjYhAVJ5seYYIotrld27tYDmQyapY（12/20 建）
-- 第12週 EP065–068：1XSTT37Lxj9AlG1IBbwOytYq4nC-iTpAjGKbm07j9Zeo；第13週：1bxT-SzQ-CDn3eJ8WmRQx24QfTcfbtQpywb7pXbUT4Ww；第14週：1bK8fSkxcbCFL2xwPnM3UqWYO0cAQcrYUpltgkRs3PUM；第15週：1jSQLeNhbQ2d7JiAmAdRWoo4a57lKkTaWWe2fUvizp0Q；第16週：1Bo9fUiDbAP8VYAZFR503RmCEJ2nZA7a65JIL5f84dv0；第17週 EP097–098：1uzHCbELtl3WPS5EGRqE1pfmNWvOlb-f449DgD8zQHEI
+- 第12週 EP065–068：1XSTT37Lxj9AlG1IBbwOytYq4nC-iTpAjGKbm07j9Zeo
+- 第13–16週字數太多，各分成上／下兩份（Yi Ru 12/22，形式同《冰與王冠》；都開放編輯），上架與檢視要照集數找對那一份：
+  - 第13週上 EP069–072：1bxT-SzQ-CDn3eJ8WmRQx24QfTcfbtQpywb7pXbUT4Ww；第13週下 EP073–075：1Cj7Irdk5eJuKvWV--LprkTyJq8TS_O0ACFuCeT2n1Pw
+  - 第14週上 EP076–079：1bK8fSkxcbCFL2xwPnM3UqWYO0cAQcrYUpltgkRs3PUM；第14週下 EP080–082：1LRjTjrfBFAdvrcYdZCYSGm3esgPJR1VmzYhNQ3Govx0
+  - 第15週上 EP083–086：1jSQLeNhbQ2d7JiAmAdRWoo4a57lKkTaWWe2fUvizp0Q；第15週下 EP087–089：1DkUdaS4jsHSjsnkI8hdJS9pzxLpNcmbgllPxaCWhZNA
+  - 第16週上 EP090–093：1Bo9fUiDbAP8VYAZFR503RmCEJ2nZA7a65JIL5f84dv0；第16週下 EP094–096：1ETd9V9ZmuaBP1M-bZCzGzvXsfHZRxYsPJ0xNisnB2Hk
+- 第17週 EP097–098：1uzHCbELtl3WPS5EGRqE1pfmNWvOlb-f449DgD8zQHEI
+- EP063–100 初稿由 Claude 依 Yi Ru 12/22 指示寫好（例外，不影響「Claude 不撰新稿」的規矩）；ChatGPT／Gemini 從 EP101（2027-03-26，第18週）接寫。
 - 第18週 EP099–103（S4）：1zzwRyIP4X8lmv9UDV_0OHFflLyB7Ehx40AVIRAt5cps；第19週：12VtNB-WxSbZcFmHGwAybuvrORqN6wiUpUdDpLxDeXBY；第20週 EP111–117：1qV5g0hfJGS8ffKfpahAZ_QJxE8lmGXlbROznoyIid7Y
 - 之後的週文件從週一開始、最多七集；新季先開季目錄。
 週文件格式：H1 週名、「返回第一季目錄」連結、每集 H2「EPxxx｜YYYY-MM-DD｜集名」、場次 H3「一、…」、最後 H3「附錄」（下集預告、人物關係、史實對照、歷史冷知識、和這趟旅程的連結）。**週文件是正文正本**；網站以週文件最新定稿為準。
