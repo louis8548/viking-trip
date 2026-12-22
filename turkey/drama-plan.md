@@ -10,15 +10,24 @@
 - 第01週 EP001–007（12/21–12/27）：1rLcjat3alD4Ksw4OEYjHhTOMruRFRT1wsn6MEg7kZfo
 - 第02週 EP008–014（12/28–1/3）：1jlG_puhOfnE-nGYN3rI8wNDeM3mzMStgI3XIz1kxe14
 - 第03週 EP015–021（1/4–1/10）：1m4fuv4OXZFMAuOdhbeBqxEgD-zSMZmw0vlaBrd4vd8Q
-- 第04週 EP022–028（1/11–1/17）：1fCGvf7yM15mb1CGLvC8FSVAzF1rUF62Kw5I0tMVPl84
-- 第05週 EP029–035（1/18–1/24）：1LA1WNE-NarccFv3C3gj2yPKg7QEbPlGg4Du3nZjtW_E
+- 第04週（上）EP022–025（1/11–1/14）：1fCGvf7yM15mb1CGLvC8FSVAzF1rUF62Kw5I0tMVPl84
+- 第04週（下）EP026–028（1/15–1/17）：1Ql48zIVmstLGRnBS14ZhZbf7DITxqOJiMO0SMnu9nyg
+- 第05週（上）EP029–032（1/18–1/21）：1LA1WNE-NarccFv3C3gj2yPKg7QEbPlGg4Du3nZjtW_E
+- 第05週（下）EP033–035（1/22–1/24）：1_-ze156xNWcNDUiGY8dSape3m8vT-3nS9FysiJRStEw
 - 第二季目錄：1wcwk5HfEDp2MtoyK3cHa09PfsPujMZ4EbjFVczEgG2Y
-- 第06週 EP036–042（1/25–1/31）：1-BM05A3LGFLwzIpcXNZKnmYAUk8i5pvsXMIuWjlIHMM
-- 第07週 EP043–049（2/1–2/7）：12yaRq0MetQqcEc6VKmQ2v_jaNPXQLzvYxpc7ljei9WI
-- 第08週 EP050–056（2/8–2/14）：1BB85I7oKElI0cnA6vSopvgpH5vMXKoCvVCcuWvwBZZw
-- 第09週 EP057–063（2/15–2/21）：1ihb-AASVm_Oz9LhguKbB5PpSB2L_e85rVRgBCYLCIHU
-- 第10週 EP064–070（2/22–2/28）：1uA1Bt5KQsTkYILoSByOoBc9p216CU8zbaGXOHSp3t-4
+- 第06週（上）EP036–039（1/25–1/28）：1-BM05A3LGFLwzIpcXNZKnmYAUk8i5pvsXMIuWjlIHMM
+- 第06週（下）EP040–042（1/29–1/31）：1yXjB73ZUJi_XSOWJqlquonM7DC4CsPZdmKSWCKGBREg
+- 第07週（上）EP043–046（2/1–2/4）：12yaRq0MetQqcEc6VKmQ2v_jaNPXQLzvYxpc7ljei9WI
+- 第07週（下）EP047–049（2/5–2/7）：1LowDOd-2vAFwFzz0Xt9tHmK6IBJE9f0h4lGkwuRDD6Y
+- 第08週（上）EP050–053（2/8–2/11）：1BB85I7oKElI0cnA6vSopvgpH5vMXKoCvVCcuWvwBZZw
+- 第08週（下）EP054–056（2/12–2/14）：18mQ3ADLA-UEtwbrz0RgpFfNkrUfLmi5p1W_M_Qb6T1s
+- 第09週（上）EP057–060（2/15–2/18）：1ihb-AASVm_Oz9LhguKbB5PpSB2L_e85rVRgBCYLCIHU
+- 第09週（下）EP061–063（2/19–2/21）：1-ixkxTy6738AbQTgq4egeIY8rvADI57dbStgvo1lvOs
+- 第10週（上）EP064–067（2/22–2/25）：1uA1Bt5KQsTkYILoSByOoBc9p216CU8zbaGXOHSp3t-4
+- 第10週（下）EP068–070（2/26–2/28）：17BDg-KpbZMr0wdoYozWjQMDjMX45Hn3hoAJsvRzdWlo
 - 權限：土耳其資料夾與其中文件都是「知道連結的任何人可編輯」（Yi Ru 2026-12-20「文件可以開放權限編輯」）；新文件放進資料夾即繼承。
+- 上／下冊（Yi Ru 2026-12-22：「共用文件 可參考 冰與王冠 形式（分上下）如果字數太多的話」「且開放編輯權限」）：上冊收週一到週四四集，下冊收週五到週日三集，兩冊開頭互相連結。第01–03週維持一份；第04週起分冊。第11週起一週七集寫滿約七萬五千字以上，建立時就直接分上、下兩份，放進土耳其資料夾並確認「知道連結的任何人可編輯」。
+- 找文件一律依集數對上面清單的 EP 範圍，不能只看週次：每天上架、檢視、備稿都讀寫該集所在的那一冊（例：EP025 在第04週上冊，1/15 的 EP026 在下冊）；每週一定稿、指令檔與數存稿時，「本週週文件」指上、下兩冊都要。某集在一冊裡找不到，先查另一冊，不可當成沒人交稿而重寫或另建文件。
 - 第11週起的週文件：每週一建立（第三季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
 - 同一資料夾裡的 IMG_*.HEIC／JPG 是 Yi Ru 的旅遊照片，不要動。
 
@@ -382,6 +391,7 @@ Yi Ru 2026-12-20 在本專案重貼同一份清單（不重複、性行為過程
 - 每天 18:23 起：先從 EP001 起從頭檢視並修正，再於 20:00 前把當天一集放進 drama.json 並 push；加一則歷史故事；外部稿存量不足兩週時才補備稿到今天＋14 天（每晚最多補 2 集）；網站靜態檢查（node --check、JSON）每天做，本機 Playwright 檢查（每個分頁 1280 與 390 寬、?view= 唯讀與 &noalbum=1、共同編輯區塊）只在 turkey/ 有 drama.json、stories.json 以外的改動時與每週日做；回報。
 
 ## 上架與修正紀錄（新的寫在最上面）
+- 2026-12-22 16:15：依 Yi Ru 指示，第04–10週週文件分上、下冊，清單補上七份下冊；加「依集數找冊別」規則，第11週起字數多的週文件建立時就分冊。每天上架與每週定稿都讀本檔清單，不必另改。
 - 2026-12-22 16:12：依 Yi Ru 兩則清單改 EP003–007 劇情漏洞四十三處（EP003 九、EP004 十、EP005 八、EP006 八、EP007 八），全部處理。EP007 場次順序改為二長老的航線（出航前三天）、三王后的庫房（前一天）、四兄長的誓言（前一晚）；EP007 附錄年齡加一歲。各集字數仍達標，都還沒上架，網站不需同步。細節見總目錄審查紀錄。
 - 2026-12-22 11:16：依 Yi Ru「你決定，重點是劇情合理，語句通順」收尾：EP004 管事日期對上 EP002（前幾天挑中、再過十來天競技）、公牛只輸過阿瑞斯變的那一回、「和兄弟們長得不一樣」改「不像爹也不像娘」、阿格勞斯朝西北方（王城）說話；EP007 查三車銅那段改為船已出海、出航改吹北風；EP016 得伊福玻斯不再記得已應驗的預言（蛇與狗改為還沒塌的望樓），守住 EP014 的詛咒規則。小王子譯名全劇統一用「阿斯提阿納克斯」，不用「阿斯堤」。各集字數仍達標，都還沒上架，網站不需同步。
 - 2026-12-22 11:06：依 Yi Ru 指定改 EP003–021 跨集八件（只改這八件）：阿斯提阿納克斯年紀統一（第三年五歲、第六年八歲、第十年十二歲）；安德洛瑪刻娘家遇害以 EP016 馬夫當著赫克托報信為準（EP003、EP020、EP021 跟著改，EP021 刪去底比斯逃出的女人，兄弟有長有幼改稱「七個兄弟」）；EP018 酒窖「弟弟」改「二哥」；EP021 攔赫克托的改波呂達馬斯；EP016 補俄諾涅的刀傷草藥包；EP019 回應豹皮「毛朝外」、EP017 老槳手指上的綠繩與克律塞斯收到的鞋；EP014 詛咒規則（旁人不記得是卡珊卓說的）；EP003–007「像」比喻各刪約一半、刪預告結局句、補衝突戲。各集正文仍達標，EP001–002 未動，網站不需同步。細節見總目錄審查紀錄。
