@@ -497,6 +497,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .ep details summary::-webkit-details-marker{display:none}
 .ep details[open] summary .more{display:none}
 .ep details:not([open]) summary .less{display:none}
+.ep .facts ul{margin:6px 0 0;padding-left:20px}.ep .facts li{margin:0 0 6px}
 .ep.latest{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .ep-list{display:grid;gap:12px}
 .ep .ep-sc{font-family:var(--f-cjk);font-size:16px;color:var(--gold);margin:22px 0 10px;letter-spacing:.06em}
@@ -1709,14 +1710,27 @@ const DRAMA_ARC_LABEL={'傳說':'第一季 霧之島','拓荒':'第二季 渡海
 const DRAMA_TAG=e=>e.ep===0?'序章':`EP${String(e.ep||'').padStart(3,'0')}${e.code?' · '+e.code:''} / ${DRAMA_TOTAL}`;
 const DRAMA_FALLBACK=[];
 let DRAMA=DRAMA_FALLBACK;
+/* 番外（drama-extras.json）：不給集數、不算進總集數，排在同一天的正篇之後，日期（台北）未到不顯示 */
+let DRAMA_EXTRAS=[];
+const taipeiToday=()=>new Date(Date.now()+8*36e5).toISOString().slice(0,10);
+function withExtras(eps){const out=[...eps];
+  DRAMA_EXTRAS.filter(x=>x.introduced<=taipeiToday()).sort((a,b)=>a.introduced<b.introduced?-1:1).forEach(x=>{
+    let i=out.length;while(i>0&&(out[i-1].introduced||'')>x.introduced)i--;out.splice(i,0,{...x,isExtra:true})});
+  return out}
+function extraCard(e){const facts=(e.facts||[]).map(f=>`<li><b>${esc(f.k)}：</b>${esc(f.v)}</li>`).join('');
+  return `<article class="panel ep extra" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">${esc(e.label||'番外')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span></div>
+      <h3>${esc(e.title)}</h3>${e.lead?`<p class="recap">${esc(e.lead)}</p>`:''}
+      <details><summary><span class="more">觀看番外</span><span class="less">收起番外</span></summary><div class="txt">${dramaBody(e)}</div>
+      ${facts?`<div class="note facts"><b>史實對照</b><ul>${facts}</ul></div>`:''}
+      ${storySources(e)}</details></article>`}
 function renderDrama(){const L=$('#dList');if(!L)return;
   const order=ui.dorder||'desc';$$('[data-dorder]').forEach(b=>{const on=b.dataset.dorder===order;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const eps=[...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0));const last=eps[eps.length-1];
   const cur=last?DRAMA_ARCS.indexOf(last.arc):-1;
   $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${esc(DRAMA_ARC_LABEL[a]||a)}</span>`).join('');
   if(!eps.length){L.innerHTML='<div class="empty">第一集今晚播出。</div>';return}
-  const list=order==='asc'?eps:[...eps].reverse();
-  L.innerHTML=list.map(e=>{const isLast=e===last;
+  const all=withExtras(eps);const list=order==='asc'?all:all.reverse();
+  L.innerHTML=list.map(e=>{if(e.isExtra)return extraCard(e);const isLast=e===last;
     return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">${esc(DRAMA_TAG(e))}</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
       <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
       <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${dramaBody(e)}</div>
@@ -1729,7 +1743,8 @@ function dramaBody(e){const body=e.body||[],ims=e.images||[];const at={};
   ims.forEach((im,k)=>{const i=Number.isInteger(im.after)?im.after:Math.min(body.length-1,Math.round((k+1)*body.length/(ims.length+1))-1);(at[i]=at[i]||[]).push(im)});
   return body.map((x,i)=>`${/^[一二三四五六七八九十]+、/.test(x)&&x.length<20?`<h4 class="ep-sc">${esc(x)}</h4>`:`<p>${esc(x)}</p>`}${(at[i]||[]).map(dramaImg).join('')}`).join('')}
 async function loadDrama(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
-  try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}}
+  try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}
+  try{const r=await fetch('drama-extras.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA_EXTRAS=j.filter(x=>x&&x.id&&x.title&&x.introduced);renderDrama()}}catch(e){}}
 
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');

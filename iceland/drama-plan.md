@@ -1,7 +1,7 @@
 # 《熔岩與王冠》：冰島歷史八點檔的維護方式
 
 網站：https://louis8548.github.io/viking-trip/iceland/
-資料：`iceland/drama.json`（八點檔，每集一筆）、`iceland/stories.json`（歷史故事，標示與行程景點的關聯）。
+資料：`iceland/drama.json`（八點檔，每集一筆）、`iceland/stories.json`（歷史故事，標示與行程景點的關聯）。番外放 `iceland/drama-extras.json`：不給集數、不算進 257 集，不影響正篇、預告與存貨計算；repo 是公開的，未到日期不得放進來。
 正本：Yi Ru 的 Google 文件（都在 Drive 資料夾「冰島」1P-iwQ6MnjAt-ORhQehDi2rjEbhllw2ae）
 - 共用總目錄：1jEAYwEwzljDiaNEt3_wG3xZ4hhW9Dh_oYmQqY4rc5OY（規則、八季架構、交接索引、各集索引、審查紀錄）
 - 第一季目錄：1RQE5mqfO_nbIXopYsFCCsssqDsAMZeKJubXc5R_1h1I
