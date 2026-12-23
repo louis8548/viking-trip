@@ -8,7 +8,7 @@ TGT=$(python3 -c "import json;print(json.load(open('$O/plan$TAG.json'))['target'
 python3 $S/music.py $O/m$TAG.mid $(python3 -c "print($TGT+4)") $TAG 0
 fluidsynth -ni -g 0.6 -r 48000 -F $O/m$TAG.wav /usr/share/sounds/sf2/FluidR3_GM.sf2 $O/m$TAG.mid >/dev/null 2>&1
 python3 $S/build.py $O/plan$TAG.json | grep -v '^seg'
-V=/home/user/viking-trip/sicily/videos; mkdir -p $V
+V=/home/user/trip-videos-sicily; mkdir -p $V
 ffmpeg -v error -y -i $OUT -vf scale=1280:720 -c:v libx264 -preset slow -crf 27 -maxrate 2.5M -bufsize 5M -c:a aac -b:a 128k -movflags +faststart $V/$DAY.mp4
 ffmpeg -v error -y -ss 8 -i $V/$DAY.mp4 -frames:v 1 -update 1 -q:v 4 $V/$DAY.jpg
 mkdir -p /mnt/project-files/videos/ && cp $OUT /mnt/project-files/videos/
