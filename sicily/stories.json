@@ -807,5 +807,47 @@
     "url": "https://ancienttheatrearchive.com/theatre/tauromenium"
    }
   ]
+ },
+ {
+  "id": "agrigento-potters-quarter",
+  "introduced": "2026-12-23",
+  "places": [
+   "阿格里真托",
+   "神殿之谷・協和神廟",
+   "Valle dei Templi, Agrigento"
+  ],
+  "title": "城牆外的五座窯：阿格里真托的陶工區",
+  "era": "約公元前 6–5 世紀 · 阿格里真托",
+  "summary": "6/23 我們在神殿之谷看的是巨柱。同一座城的西南角，城牆外頭還有五座大窯，燒罐子、燒瓦、燒小神像，供應城裡和附近的聖所。",
+  "relation": "我們在這裡",
+  "lookFor": "走到神殿之谷西端、地府眾神聖域和狄奧斯庫里神廟的殘柱旁，往城門外的低處看，陶工區就在五號門（Porta V）外。這裡還在發掘，能不能走近參觀要以現場為準。",
+  "body": [
+   "6/23 早上，我們在神殿之谷抬著頭走路，看的都是柱子。這座城當年叫阿克拉加斯。蓋神廟的人住在哪裡、用什麼碗吃飯、屋頂的瓦從哪裡來，柱子不會說。答案有一部分在城牆外，低著頭才找得到。",
+   "城的西南角有一道門，考古學家叫它五號門。一出門就是陶工區，希臘人稱這種地方為 kerameikos。它貼著城牆，又在河邊，正好落在一條進出聖所的路上，一頭是城外的聖安娜聖域，一頭是城裡的地府眾神聖域。上一世紀五〇年代，這裡先露出三座窯；2019 年起，波隆那大學和神殿之谷考古公園一起往下挖，又研究了兩座，前後加起來是五座大窯。",
+   "其中一座窯的窯床超過十平方公尺，差不多是一間小臥房的大小。床面打滿了孔，火在底下燒，熱氣從孔裡竄上來。另一座大半直接挖進黏土層裡，燒火的地方就在地底下。窯旁有個五公尺多長的大坑，丟滿了陶工不要的東西：日常的碗盤、運貨的雙耳瓶、織布機上的墜子、油燈、小陶像，還有裝窯時把罐子一只只隔開的墊具。",
+   "城蓋好才幾十年，這些窯就開工了，約在公元前六世紀中葉。那正是全城大興土木的時候，陶工不只燒鍋碗，也燒大屋頂上的陶製裝飾。到了公元前五世紀中葉，窯床最寬的那座停了火，窯裡被人放進幾塊大石頭，地面整平，蓋上新的地坪。為什麼停，發掘報告沒有說。",
+   "今晚的連載裡，蜜拉把兩隻矮甕、六隻水罐和十幾隻碗一件件擺進窯膛，中間還得留出火走的路。買主站在門外，擔心的是糧食夠不夠過冬。阿克拉加斯的陶工沒有留下名字，也沒有人記得誰來退過貨。留下來的是那個坑，和坑裡那些墊具。曾經有人蹲在窯口，用它們把兩只罐子小心地隔開，免得燒成一團。"
+  ],
+  "images": [
+   {
+    "file": "Agrigent Diskurentempel 05 06.jpg",
+    "caption": "狄奧斯庫里神廟重新立起的殘柱，位在神殿之谷西端，離五號門不遠。",
+    "after": 1
+   }
+  ],
+  "sources": [
+   {
+    "title": "Baldoni, Il progetto di ricerca sul Kerameikos arcaico-classico nell'area a ovest di Porta V ad Agrigento（Ocnus 33，2025，PDF）",
+    "url": "https://cris.unibo.it/bitstream/11585/1048118/1/18%20Baldoni%20Akragas%20ITA.pdf"
+   },
+   {
+    "title": "Agrigento (Sicily)（波隆那大學考古隊介紹）",
+    "url": "https://disci.unibo.it/en/research/archaeological-missions/archaeological-missions-italy/agrigento-sicily"
+   },
+   {
+    "title": "Baldoni、Scalici、Parello, New researches on Pottery workshops in Akragas（Ocnus 27，2019）",
+    "url": "https://cris.unibo.it/handle/11585/758952"
+   }
+  ]
  }
 ]
