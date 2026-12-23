@@ -489,6 +489,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .ep .eyebrow .no{font-family:var(--f-num);color:var(--gold);font-weight:700;letter-spacing:.08em}
 .ep .eyebrow .arc{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 8px}
 .ep h3{font-size:19px;margin-bottom:8px}
+.recap{margin:0 0 16px}.recap h3{margin:0 0 8px}.recap video{width:100%;max-width:960px;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}.recap .chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.recap .chap.on{border-color:var(--gold);color:var(--gold)}
 .ep .recap{font-family:var(--f-cjk);font-size:14px;color:var(--muted);margin:0 0 10px;border-left:3px solid var(--line2);padding-left:10px}
 .ep .txt p{font-family:var(--f-cjk);margin:0 0 10px;font-size:15.5px;line-height:1.95}
 .ep .next{font-family:var(--f-cjk);font-weight:700;color:var(--gold);margin:14px 0 6px;font-size:14.5px}
@@ -677,6 +678,7 @@ footer .rune{letter-spacing:.4em}
     </div>
     <p class="story-intro">每天的照片和心得都收在這裡。大家用同一個共同編輯連結打開，就能一起上傳照片、寫下那天最難忘的事。</p>
     <div class="row" id="alOrig" style="margin:-6px 0 12px"></div>
+    <div id="recapBox"></div>
     <div class="al-jump" id="alJump"></div>
     <div id="alList"></div>
   </section>
@@ -1580,9 +1582,20 @@ let ALBUM_URL='',PHOTOS={},DRIVE={},photoRef=null,upDay=null,lbId=null,lbList=[]
 const DRIVE_FOLDER='https://drive.google.com/drive/folders/1P-iwQ6MnjAt-ORhQehDi2rjEbhllw2ae';
 const dOk=d=>typeof d==='string'&&/^[\w-]{20,60}$/.test(d);
 const phGet=pid=>PHOTOS[pid]||DRIVE[pid];
-/* Daily ~3 min memory videos (videos/videos.json: {date:{src,poster,title}}). Hidden with ?noalbum=1. */
-let VIDEOS={};
-async function loadVideos(){if(NOALBUM)return;try{const r=await fetch('videos/videos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,v]of Object.entries(j||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&/^[\w.-]+\.mp4$/.test(v.src||''))o[k]=v;VIDEOS=o;renderPlan();renderAlbum()}catch(e){}}
+/* Daily memory videos (videos/videos.json: {date:{src,poster,title}}). Hidden with ?noalbum=1. */
+let VIDEOS={},RECAP=null;
+async function loadVideos(){if(NOALBUM)return;try{const r=await fetch('videos/videos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,v]of Object.entries(j||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&/^[\w.-]+\.mp4$/.test(v.src||''))o[k]=v;VIDEOS=o;const rc=j&&j.recap;RECAP=rc&&Array.isArray(rc.parts)?{title:String(rc.title||''),dur:String(rc.dur||''),parts:rc.parts.filter(x=>x&&/^[\w./-]+\.(mp4|m3u8)$/.test(x.src||'')&&!/\.\./.test(x.src))}:null;renderPlan();renderAlbum()}catch(e){}}
+function renderRecap(){const B=$('#recapBox');if(!B)return;if(NOALBUM||!RECAP||!RECAP.parts.length){B.innerHTML='';B.dataset.k='';return}
+  const P=RECAP.parts,key=JSON.stringify(RECAP);if(B.dataset.k===key&&$('#recapVid'))return;B.dataset.k=key;B.innerHTML=`<div class="panel recap"><h3 class="cjk">🎬 整趟旅程回憶影片${RECAP.dur?` <span class="muted num" style="font-size:14px">${esc(RECAP.dur)}</span>`:''}</h3>${RECAP.title?`<p class="muted cjk" style="margin:-2px 0 8px;font-size:14px">${esc(RECAP.title)}</p>`:''}
+  <video id="recapVid" controls preload="metadata" playsinline ${P[0].poster&&/^[\w./-]+\.jpg$/.test(P[0].poster)?`poster="videos/${esc(P[0].poster)}"`:''}></video>
+  <div class="chaps">${P.map((x,i)=>`<button class="btn sm chap${i?'':' on'}" data-recap="${i}"><b class="num">${i+1}</b> ${esc(x.title||'')}${x.dur?` <span class="muted num">${esc(x.dur)}</span>`:''}</button>`).join('')}</div>
+  <div class="cap muted cjk" style="font-size:13px;margin-top:6px">五個章節各配一首原創曲，播完會自動接下一章。</div></div>`;
+  const v=$('#recapVid');let cur=0;const go=(i,play)=>{cur=i;v._started=true;const x=P[i];setVidSrc(v,'videos/'+x.src,play);if(x.poster&&/^[\w./-]+\.jpg$/.test(x.poster))v.poster='videos/'+x.poster;B.querySelectorAll('.chap').forEach((b,k)=>b.classList.toggle('on',k===i))};
+  B.querySelectorAll('[data-recap]').forEach(b=>b.onclick=()=>go(+b.dataset.recap,true));v.onended=()=>{if(cur+1<P.length)go(cur+1,true)};
+  // Nothing is fetched until the album page is on screen, so the home page stays as light as before.
+  const start=()=>go(0,false);if(!('IntersectionObserver'in window)){start();return}const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(!v._started)start()}});io.observe(v)}
+let HLSP=null;function loadHls(){return HLSP||(HLSP=new Promise((ok,no)=>{const t=document.createElement('script');t.src='vendor/hls.light.min.js';t.onload=()=>ok(window.Hls);t.onerror=no;document.head.appendChild(t)}))}
+function setVidSrc(v,u,play){if(v._hls){v._hls.destroy();v._hls=null}const p=()=>{if(play)v.play().catch(()=>{})};if(!/\.m3u8$/.test(u)||v.canPlayType('application/vnd.apple.mpegurl')){v.src=u;p();return}loadHls().then(H=>{if(!H||!H.isSupported()){v.src=u;p();return}const h=new H({capLevelToPlayerSize:true});v._hls=h;h.loadSource(u);h.attachMedia(v);h.on(H.Events.MANIFEST_PARSED,p)}).catch(()=>{v.src=u;p()})}
 function dayVideo(date){const v=!NOALBUM&&VIDEOS[date];if(!v)return '';return `<div class="day-vid"><video controls preload="none" playsinline src="videos/${esc(v.src)}" ${v.poster&&/^[\w.-]+\.jpg$/.test(v.poster)?`poster="videos/${esc(v.poster)}"`:''}></video><div class="cap muted cjk">🎬 這天的回憶影片${v.title?' · '+esc(v.title):''}</div></div>`}
 async function loadDrive(){if(NOALBUM)return;try{const r=await fetch('drive-photos.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();const o={};for(const[k,p]of Object.entries(j||{}))if(p&&dOk(p.d)&&p.day)o[k]=p;DRIVE=o;renderPlan();renderAlbum();renderHome()}catch(e){}}
 function watchPhotos(ref){if(NOALBUM)return;photoRef=ref;ref.child('album').on('value',sn=>{const u=sn.val();ALBUM_URL=typeof u==='string'&&/^https:\/\/photos\.(google|app\.goo)\.[a-z.]+\//.test(u)?u:'';renderAlbum()},()=>{});
@@ -1603,7 +1616,7 @@ function dayMemStrip(day){if(NOALBUM)return '';const ps=photosOf(day.date),ns=no
    <div class="al-tools"><button class="btn sm gold" data-act="add-photo" data-date="${day.date}">${icon('i-plus')}上傳照片</button><button class="btn sm" data-act="add-note" data-date="${day.date}">${icon('i-edit')}寫心得</button><a class="btn sm ghost" href="#album" data-album-day="${day.date}">到相簿看這天</a><span class="upl" id="upl-${day.date}"></span></div></div>`}
 const AL_SHOW=24,alOpen=new Set();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-al-more]');if(!b)return;const d=b.dataset.alMore;alOpen.has(d)?alOpen.delete(d):alOpen.add(d);renderAlbum()});
-function renderAlbum(){const L=$('#alList');if(!L)return;const days=sortedDays();
+function renderAlbum(){const L=$('#alList');if(!L)return;renderRecap();const days=sortedDays();
   const ms=$('#meSel');ms.innerHTML='<option value="">（選擇）</option>'+state.travelers.map(t=>`<option value="${t.id}" ${t.id===ui.me?'selected':''}>${esc(t.name)}</option>`).join('');$('#mePick').hidden=RO;
   $('#alJump').innerHTML=days.map((d,i)=>{const n=photosOf(d.date).length;return `<a class="chip" href="#album" data-album-day="${d.date}"><b class="num" style="color:var(--gold)">DAY ${i+1}</b>${fmtDate(d.date,false)}${n?`<span class="num muted">${n}</span>`:''}</a>`}).join('');
   const shared=!!photoRef;$('#alOrig').innerHTML=(ALBUM_URL?`<a class="btn sm gold" href="${esc(ALBUM_URL)}" target="_blank" rel="noopener">${icon('i-cam')}開啟 Google 相簿原始相簿</a> <span class="muted cjk" style="font-size:13px">共 ${Object.keys(PHOTOS).length} 張照片與影片</span>`:'')+(Object.keys(DRIVE).length?` <a class="btn sm" href="${DRIVE_FOLDER}" target="_blank" rel="noopener">${icon('i-cam')}開啟 Drive 共享資料夾</a> <span class="muted cjk" style="font-size:13px">Drive 共 ${Object.keys(DRIVE).length} 張照片與影片</span>`:'');
@@ -1663,6 +1676,10 @@ $('#musicBtn').addEventListener('click',()=>{
   window.onYouTubeIframeAPIReady=()=>makePlayer(true);
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{setMusicUI(false);toast('無法載入 YouTube，背景音樂請改用 GitHub 網站')};document.head.appendChild(sc);
 });
+
+/* One soundtrack at a time: starting a memory video pauses the background music and any other video. */
+document.addEventListener('play',e=>{if(!(e.target instanceof HTMLVideoElement))return;ytWantPlay=false;if(yt&&ytReady){try{yt.pauseVideo()}catch(x){}setMusicUI(false)}
+  document.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})},true);
 
 /* ======================= history stories ======================= */
 /* stories.json is the published collection; this copy is the fallback (offline / artifact view). */
