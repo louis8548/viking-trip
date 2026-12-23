@@ -30,10 +30,39 @@
 - 第11週（下）EP075–077（3/5–3/7）：1A5bG-acVneRiaFm6lonzHLj1J7ACNnCWmN9kjHM4E4I
 - 第12週（上）EP078–081（3/8–3/11）：1OMvNhk5wvBI_0hBun2mKu4OLltkkFydKijaVDinzOxY
 - 第12週（下）EP082–084（3/12–3/14，待撰寫）：1fZeLmXo5sT56nLSDcnQynwqu5FkX2A607ZDo0xKUDek
+- 第13週（上）EP085–088（3/15–3/18）：10oSQndNesVSPrEVRcSIClayrEFWnG5beMpvq_djIRTg
+- 第13週（下）EP089–091（3/19–3/21）：1wIQcGf4l3xcfL1pfxGRRe-hStR99xzYd32jtgQbzeBY
+- 第14週（上）EP092–095（3/22–3/25）：1FULixvkUoN40f5dkeus5W3Y4qj_mTqc3Z_oAz4iub2A
+- 第14週（下）EP096–098（3/26–3/28）：1GaAvxXKSkZHmXvk0qkKAJS51qeug-EXyeeodrpv2Oms
+- 第15週（上）EP099–102（3/29–4/1）：1YuCQPVUasOWqweGlkgdZofmCA9AMWhQDNVZ7gi1HPEA（跨第三、四季，EP102 屬第四季）
+- 第四季目錄：1AfpAM8pMAvaqUqhbvKNeyZSjeE3swjcct_bg9UfIJSQ
+- 第15週（下）EP103–105（4/2–4/4）：1aXPMjr0Ej-MdJM6op2P_3xEYAOcl9joBfryM5iWuE10
+- 第16週（上）EP106–109（4/5–4/8）：1P-dUUse-TF8lfK03QwfH7o6atmYD_PV1n1oOjZ2aEkY
+- 第16週（下）EP110–112（4/9–4/11）：1DyqbLB1IQNOcPsny3wYSaYDMo6tyx8UB2ZntiAmVrvE
+- 第17週（上）EP113–116（4/12–4/15）：1OBR3fOi5eIfTDlwbUls6zcwbYoM3rkwj_c_YJExdRws
+- 第17週（下）EP117–119（4/16–4/18）：1FPB6tOjzXg2aHnXVB_KIjFxVTf4dxy0AF6IHvY9GhcI
+- 第18週（上）EP120–123（4/19–4/22）：1YopDX1okw6hW3-gK9pRe_zQf3p-9iuJ2nhvLQLPwspc
+- 第18週（下）EP124–126（4/23–4/25）：1Whu2qE5eXgZ8NtCWHnEopXtx2SVoQ_GFv-7xKhcpgKE
+- 第19週（上）EP127–130（4/26–4/29）：1tGd5KsDSwdChPCFwUMdGk9UsQmVvXPDHx7BJcTX6FXU
+- 第19週（下）EP131–133（4/30–5/2）：1O7ysDY48NPq4vhTUVH6ToQdYiS5i3HnXXJcaMiYwk_c
+- 第20週（上）EP134–137（5/3–5/6）：16xv9F7rtVNU2z2A1aPyYfaDnppSPNKXKYhnzxK-AwWo
+- 第五季目錄：17loiZTxV7mHE2AhfugDCHvQ6IuEZUmWZcyC6Ur3Bra4
+- 第20週（下）EP138–140（5/7–5/9）：1Xm4G5WqCPCVH54VI7xuoRPwU0FJ9B691sDyGzBnBXHM
+- 第21週（上）EP141–144（5/10–5/13）：1squAXywrI7uiFaEuugE0WCScW_ra8poPydam1vtWrRc
+- 第21週（下）EP145–147（5/14–5/16）：10CULfIVYoJZVr7KpMEKLFnpeTha-mbdwf7o_frkLFL8
+- 第22週（上）EP148–151（5/17–5/20）：1eicZYpKFXVsvA14r5f-2Cg4UiK2nYdAWjBYS9sP_qm8
+- 第22週（下）EP152–154（5/21–5/23）：1NGkEHcsqEiXiqAo7BVyEICuKFeMQwKvc-yubWX1FaBI
+- 第23週（上）EP155–158（5/24–5/27）：1_-OVy-JspT0YZi7xlKk4L_pWJR3AOFC0BSaKxy5lWNQ
+- 第23週（下）EP159–161（5/28–5/30）：11jeT3NDyFURFZkIGrOqNJkQg4D6M1cQXxE7gDp9FTQM
+- 第24週（上）EP162–165（5/31–6/3）：1HQuK2Uzw1mk6X3D5qv1YZtQdtVZZHt62A92v6YCLj_M
+- 第24週（下）EP166–168（6/4–6/6）：1quAsI7-XrziTNbJCvIPJbODwDUg-Gg_VIqBcSfhIfuQ
+- 第25週（上）EP169–172（6/7–6/10）：1S9OTkHRGpz88A1bci44iP4KOthUOpFjpQ9JzEEBkkC8
+- 第六季目錄：17S5heZ2U9hhQEf7kPeUzMLMJOBwzMfyJ1z4hs7bTJOQ
+- 第25週（下）EP173–175（6/11–6/13）：1OZgkiNEiIWLVoRTtw7qoypNpa2mocvusl2M3NhNm8Oc
 - 權限：土耳其資料夾與其中文件都是「知道連結的任何人可編輯」（Yi Ru 2026-12-20「文件可以開放權限編輯」）；新文件放進資料夾即繼承。
 - 上／下冊（Yi Ru 2026-12-22：「共用文件 可參考 冰與王冠 形式（分上下）如果字數太多的話」「且開放編輯權限」）：上冊收週一到週四四集，下冊收週五到週日三集，兩冊開頭互相連結。第01–03週維持一份；第04週起分冊。第11週起一週七集寫滿約七萬五千字以上，建立時就直接分上、下兩份，放進土耳其資料夾並確認「知道連結的任何人可編輯」。
 - 找文件一律依集數對上面清單的 EP 範圍，不能只看週次：每天上架、檢視、備稿都讀寫該集所在的那一冊（例：EP025 在第04週上冊，1/15 的 EP026 在下冊）；每週一定稿、指令檔與數存稿時，「本週週文件」指上、下兩冊都要。某集在一冊裡找不到，先查另一冊，不可當成沒人交稿而重寫或另建文件。
-- 第13週起的週文件：每週一建立（第四季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
+- 第26週起的週文件：每週一建立（第七季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
 - 同一資料夾裡的 IMG_*.HEIC／JPG 是 Yi Ru 的旅遊照片，不要動。
 
 ## Yi Ru 的指示（2026-12-20）
