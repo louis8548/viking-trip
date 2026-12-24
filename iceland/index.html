@@ -1716,8 +1716,18 @@ function renderLatestStory(){const P=$('#latestStory');const st=[...STORIES].sor
    <div class="row">${ls.slice(0,3).map(l=>`<span class="chip" style="cursor:default"><b class="num" style="color:var(--gold)">DAY ${l.i+1}</b>${esc(l.it.name)}</span>`).join('')}<button class="btn sm gold" data-story="${esc(st.id)}" style="margin-left:auto">讀這個故事</button></div>`}
 function openStory(id){ui.stview='story';saveUI();renderStories();if(location.hash!=='#stories')location.hash='#stories';
   setTimeout(()=>{const el=document.getElementById('story-'+id);if(!el)return;const d=el.querySelector('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},80)}
+/* 每天的新集數、歷史故事與番外可以提早上傳，台灣時間當天 20:00 才顯示；頁面開著時，時間一到會自動換上 */
+const airTime=x=>Date.parse((x.introduced||'')+'T20:00:00+08:00');
+const aired=x=>!(airTime(x)>Date.now());
+let ALL_STORIES=[],ALL_DRAMA=[],airTimer=0;
+function applyAired(){STORIES=ALL_STORIES.length?ALL_STORIES.filter(aired):STORIES;DRAMA=ALL_DRAMA.length?ALL_DRAMA.filter(aired):DRAMA;armAired()}
+function armAired(){clearTimeout(airTimer);
+  const next=[...ALL_STORIES,...ALL_DRAMA,...DRAMA_EXTRAS].map(airTime).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
+  if(next)airTimer=setTimeout(showAired,Math.min(next-Date.now()+500,6*36e5))}
+function showAired(){const n=STORIES.length+DRAMA.length+airedExtras;applyAired();airedExtras=DRAMA_EXTRAS.filter(aired).length;
+  if(STORIES.length+DRAMA.length+airedExtras!==n){renderAll();renderDrama()}}
 async function loadStories(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
-  try{const r=await fetch('stories.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){STORIES=j.filter(x=>x&&x.id&&x.title);renderAll()}}catch(e){}}
+  try{const r=await fetch('stories.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){ALL_STORIES=j.filter(x=>x&&x.id&&x.title);applyAired();renderAll()}}catch(e){}}
 
 
 /* ======================= 冰島八點檔 serial ======================= */
@@ -1727,11 +1737,10 @@ const DRAMA_ARC_LABEL={'傳說':'第一季 霧之島','拓荒':'第二季 渡海
 const DRAMA_TAG=e=>e.ep===0?'序章':`EP${String(e.ep||'').padStart(3,'0')}${e.code?' · '+e.code:''} / ${DRAMA_TOTAL}`;
 const DRAMA_FALLBACK=[];
 let DRAMA=DRAMA_FALLBACK;
-/* 番外（drama-extras.json）：不給集數、不算進總集數，排在同一天的正篇之後，日期（台北）未到不顯示 */
-let DRAMA_EXTRAS=[];
-const taipeiToday=()=>new Date(Date.now()+8*36e5).toISOString().slice(0,10);
+/* 番外（drama-extras.json）：不給集數、不算進總集數，排在同一天的正篇之後，台灣時間當天 20:00 前不顯示 */
+let DRAMA_EXTRAS=[],airedExtras=0;
 function withExtras(eps){const out=[...eps];
-  DRAMA_EXTRAS.filter(x=>x.introduced<=taipeiToday()).sort((a,b)=>a.introduced<b.introduced?-1:1).forEach(x=>{
+  DRAMA_EXTRAS.filter(aired).sort((a,b)=>a.introduced<b.introduced?-1:1).forEach(x=>{
     let i=out.length;while(i>0&&(out[i-1].introduced||'')>x.introduced)i--;out.splice(i,0,{...x,isExtra:true})});
   return out}
 function extraCard(e){const facts=(e.facts||[]).map(f=>`<li><b>${esc(f.k)}：</b>${esc(f.v)}</li>`).join('');
@@ -1760,8 +1769,8 @@ function dramaBody(e){const body=e.body||[],ims=e.images||[];const at={};
   ims.forEach((im,k)=>{const i=Number.isInteger(im.after)?im.after:Math.min(body.length-1,Math.round((k+1)*body.length/(ims.length+1))-1);(at[i]=at[i]||[]).push(im)});
   return body.map((x,i)=>`${/^[一二三四五六七八九十]+、/.test(x)&&x.length<20?`<h4 class="ep-sc">${esc(x)}</h4>`:`<p>${esc(x)}</p>`}${(at[i]||[]).map(dramaImg).join('')}`).join('')}
 async function loadDrama(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
-  try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}
-  try{const r=await fetch('drama-extras.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA_EXTRAS=j.filter(x=>x&&x.id&&x.title&&x.introduced);renderDrama()}}catch(e){}}
+  try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){ALL_DRAMA=j.filter(x=>x&&x.id&&x.title);applyAired();renderDrama()}}catch(e){}
+  try{const r=await fetch('drama-extras.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA_EXTRAS=j.filter(x=>x&&x.id&&x.title&&x.introduced);airedExtras=DRAMA_EXTRAS.filter(aired).length;armAired();renderDrama()}}catch(e){}}
 
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');

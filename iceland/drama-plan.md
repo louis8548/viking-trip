@@ -51,6 +51,7 @@
 5. 上架：EP 號 n =（今天 − 2026-12-16）＋1。用（已檢視過的）週文件定稿轉成 drama.json 一筆（欄位比照 EP001：id `ep%03d-s%02de%02d`、ep、code、introduced、arc、tier、era、title、format novel、recap、summary、review、body（段落陣列，場次標題「一、…」獨立一段）、next、trip、trivia、cast、note、images（Commons 檔名須先確認存在）、sources）。週文件沒有這集（存貨已斷）才代筆，記「代筆（前人未交）」。
 6. 同一天新增一則歷史故事到 stories.json（places 用行程裡的地名，relation「我們在這裡」或「附近」），與當集或行程景點相關，內容不得與挪威版重複（先搜 stories.json 與根目錄 stories.json 的標題）。未到日期的集數不放上網站。
 7. commit 訊息 `iceland: publish EPxxx 集名`，push 到 main（先 fetch --depth=5 再 rebase），20:00 前完成。
+   - 可以提早上傳當天那一集：網站會依 `introduced` 日期，到台灣時間當天 20:00 才顯示新集數、歷史故事和番外（index.html 的 `aired`，12/24 加入），頁面開著也會自動換上。repo 是公開的，所以仍只放當天的，隔天以後的不要先放。執行前先看 drama.json 最後一筆，當天那集已在裡面就不要再加一次。
 8. 存貨：先算（已寫好的最後一集 − 今天）。超過 14 天就不寫新稿（Yi Ru 12/21）。不足時才依前集預告、未收伏筆與季度規劃補寫，每晚最多補 2 集，補足兩週就停；記「Claude 補寫 EPxxx（備稿）」。
 9. 網站 bug 檢查（見下方），更新 story-bible.md，commit、push。
 

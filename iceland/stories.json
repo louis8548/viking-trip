@@ -389,5 +389,65 @@
     "url": "https://en.wikipedia.org/wiki/Reykjahl%C3%AD%C3%B0"
    }
   ]
+ },
+ {
+  "id": "skeidara-1996-flood",
+  "introduced": "2026-12-24",
+  "places": [
+   "Svartifoss",
+   "Skaftafell",
+   "斯卡夫塔山冰川健行",
+   "斯瓦蒂瀑布（玄武岩瀑布）"
+  ],
+  "title": "等了三個星期的洪水：1996 年，斯凱達大橋",
+  "era": "1974 年環島公路通車 · 1996 年 11 月 5 日，斯凱達沙原",
+  "summary": "8/19 早上，我們開車穿過一大片黑色的平原。1996 年秋天，冰河底下的火山噴發了，全冰島都知道洪水會來，就是不知道哪一天。它來的時候，一天之內沖走了環島公路上的橋。",
+  "relation": "我們在這裡",
+  "lookFor": "翻 8/19 上午的照片，看看有沒有一大片又黑又平、幾乎沒有人煙的荒原。快到斯卡夫塔山的地方，公路旁立著兩截扭彎的鋼梁，那是舊橋留下來的。",
+  "body": [
+   "8/19 上午，我們離開教堂鎮的加油站，往斯卡夫塔山開。一邊是冰河，一邊是海，中間是一片又黑又平的沙地，開了好久都沒有變。這裡叫斯凱達沙原（Skeiðarársandur），從冰河口到海邊有二三十公里。",
+   "冰島的環島公路，最後缺的就是這一段。冰河流出來的河水每天改道，橋墩不知道該立在哪裡，南岸的人想去東邊的赫本鎮，得往北繞過大半個島。1974 年，九百零四公尺長的斯凱達大橋通車，環島公路才終於接成一圈。那一年，正好是冰島人定居一千一百週年。",
+   "二十二年後，山動了。1996 年 9 月 30 日，瓦特納冰原底下的火山開始噴發。那裡的冰有五、六百公尺厚，火從底下燒，融出來的水一時流不出去，全積進冰底下的格里姆火山口（Grímsvötn）。噴發在 10 月 13 日停了，水還在上面。",
+   "地質學家都說，洪水一定會來。公路封了，大家守著河口等。一個星期過去，兩個星期過去，河水還是老樣子，天也越來越冷。",
+   "11 月 4 日晚上九點半，儀器測到冰底下開始震動。隔天早上，守在河邊的人聞到了硫磺味。八點鐘，斯凱達河還是一條安靜的冬天小河；一個半小時後，水量漲成四十倍以上。洪水從冰河前緣好幾個地方一起衝出來，帶著像房子那麼大的冰塊，一路漂向大海。",
+   "下午一點，西邊吉格亞河（Gígjukvísl）上的橋不見了。斯凱達大橋撐得久一點，最後也被冰塊撞斷了一段。深夜十一點左右，水流到了最高峰，每秒四萬五千立方公尺以上，專家原本也沒有想到會來得這麼急。然後它退了，跟來的時候一樣快。沙原上留下幾公里斷掉的公路，和一大片擱淺的冰山。",
+   "沒有人受傷。因為大家等了三個星期，該走的早就走了。",
+   "橋後來修好了，比原來短二十四公尺。2009 年，冰河往後退，斯凱達河自己改了道，往西流進吉格亞河，大橋底下只剩一條小小的河。人們花了那麼多力氣才跨過去的河，就這樣走開了。",
+   "《熔岩與王冠》第九集裡，圖勒的冰帽裂開，不到兩頓飯的工夫，洪水就灌滿了峽灣。真正的洪水，有時候會讓人等上三個星期。皮西亞斯沒有地震儀，他只能靠耳朵，聽山谷裡那一聲悶響，然後下令開船。"
+  ],
+  "images": [
+   {
+    "file": "Skeidara.jpg",
+    "caption": "1996 年 11 月的冰河洪水漫過斯凱達沙原，從空中看，像一片海。",
+    "after": 5
+   },
+   {
+    "file": "Monument \"Old Bridge at Skeiðarársandur\" - panoramio.jpg",
+    "caption": "公路旁的舊橋鋼梁，被 1996 年的洪水和冰塊扭成這樣。",
+    "after": 6
+   }
+  ],
+  "sources": [
+   {
+    "title": "Jökulhlaup on Skeiðarársandur（Michigan Tech，1996 年現場報告）",
+    "url": "https://www.geo.mtu.edu/volcanoes/iceland/vatnajokull/nvi/update9.html"
+   },
+   {
+    "title": "The 1996 Bardarbunga Eruption, Iceland（University of Waterloo）",
+    "url": "https://uwaterloo.ca/wat-on-earth/node/139"
+   },
+   {
+    "title": "Vatnajökull Jökulhlaup（USGS）",
+    "url": "https://www.usgs.gov/media/images/vatnajokull-jokulhlaup"
+   },
+   {
+    "title": "1996 eruption of Gjálp（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/1996_eruption_of_Gj%C3%A1lp"
+   },
+   {
+    "title": "Skeiðará bridge（Iceland On Line）",
+    "url": "https://icelandonline.com/places/detail/skeidara-bridge-oraefum-south-iceland"
+   }
+  ]
  }
 ]
