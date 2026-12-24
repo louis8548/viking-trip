@@ -505,6 +505,8 @@ body{padding-bottom:64px}
 .ep details[open] summary .more{display:none}
 .ep details:not([open]) summary .less{display:none}
 .ep.latest{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.ep .note ul{margin:6px 0 0;padding-left:1.3em}
+.ep .note li{margin:0 0 6px;line-height:1.75}
 .ep-list{display:grid;gap:12px}
 .ep .ep-sc{font-family:var(--f-cjk);font-size:16px;color:var(--gold);margin:22px 0 10px;letter-spacing:.06em}
 .ep .txt p{text-indent:2em}
@@ -1660,6 +1662,13 @@ const DRAMA_ARC_LABEL={'特洛伊':'第一季 特洛伊的女兒','赫梯':'第�
 const DRAMA_TAG=e=>e.ep===0?'序章':`EP${String(e.ep||'').padStart(3,'0')}${e.code?' · '+e.code:''} / ${DRAMA_TOTAL}`;
 const DRAMA_FALLBACK=[];
 let DRAMA=DRAMA_FALLBACK;
+let DRAMA_EXTRAS=[]; // 番外：不編集數、不算進總集數，排在同日正篇之後
+function extraCard(e){return `<article class="panel ep extra" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="arc">${esc(e.label||'番外')}</span><span>${esc(e.era||'')}</span><span>公開於 ${esc(fmtDate(e.introduced||''))}</span></div>
+      <h3>${esc(e.title)}</h3>${e.lead?`<p class="recap">${esc(e.lead)}</p>`:''}
+      <details><summary><span class="more">閱讀番外</span><span class="less">收起番外</span></summary><div class="txt">${dramaBody(e)}</div>
+      ${(e.notes||[]).length?`<div class="note"><b>史實對照</b><ul>${e.notes.map(n=>`<li><b>${esc(n.k)}：</b>${esc(n.t)}</li>`).join('')}</ul></div>`:''}
+      ${storySources(e)}</details></article>`}
+function extrasAfter(e,eps){const next=eps[eps.indexOf(e)+1];return DRAMA_EXTRAS.filter(x=>(x.introduced||'')>=(e.introduced||'')&&(!next||(x.introduced||'')<(next.introduced||''))).map(extraCard).join('')}
 function renderDrama(){const L=$('#dList');if(!L)return;
   const order=ui.dorder||'desc';$$('[data-dorder]').forEach(b=>{const on=b.dataset.dorder===order;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const eps=[...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0));const last=eps[eps.length-1];
@@ -1672,7 +1681,7 @@ function renderDrama(){const L=$('#dList');if(!L)return;
       <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
       <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${dramaBody(e)}</div>
       ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.trip?`<aside class="story-look"><h4>和這趟旅程的連結</h4><p>${esc(e.trip)}</p></aside>`:''}${e.trivia?`<p class="note"><b>歷史冷知識：</b>${esc(e.trivia)}</p>`:''}${e.cast?`<p class="note"><b>人物關係：</b>${esc(e.cast)}</p>`:''}${e.note?`<p class="note"><b>史實對照：</b>${esc(e.note)}</p>`:''}
-      ${storySources(e)}</details></article>`}).join('')}
+      ${storySources(e)}</details></article>${extrasAfter(e,eps)}`}).join('')}
 function dramaImg(im){const file=String(im.file||'');const src=im.url&&/^https:\/\//.test(im.url)?im.url:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=900';
   const page=im.page||(file?'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_')):src);
   return `<figure class="ep-fig"><img src="${esc(src)}" alt="${esc(im.caption||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${esc(im.caption||'')} · <a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>`}
@@ -1680,7 +1689,8 @@ function dramaBody(e){const body=e.body||[],ims=e.images||[];const at={};
   ims.forEach((im,k)=>{const i=Number.isInteger(im.after)?im.after:Math.min(body.length-1,Math.round((k+1)*body.length/(ims.length+1))-1);(at[i]=at[i]||[]).push(im)});
   return body.map((x,i)=>`${/^[一二三四五六七八九十]+、/.test(x)&&x.length<20?`<h4 class="ep-sc">${esc(x)}</h4>`:`<p>${esc(x)}</p>`}${(at[i]||[]).map(dramaImg).join('')}`).join('')}
 async function loadDrama(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
-  try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}}
+  try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}
+  try{const r=await fetch('drama-extras.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA_EXTRAS=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}}
 
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');

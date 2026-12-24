@@ -197,5 +197,47 @@
     "url": "https://www.ekrembugraekinci.com/article/?ID=1590"
    }
   ]
+ },
+ {
+  "id": "ephesus-artemis-asylum",
+  "introduced": "2026-12-25",
+  "places": [
+   "Ephesus",
+   "以弗所"
+  ],
+  "title": "以弗所：一支箭畫出的避難所",
+  "era": "約西元前 334 年至西元 22 年 · 希臘化與羅馬時代",
+  "summary": "今天劇中，帕里斯抱住祭壇，拔劍的王子就不敢再往前一步。在以弗所，阿提米絲神廟真的有這樣一條線，好幾位大人物都來改過它的位置，也有人乾脆不理它。",
+  "relation": "我們在這裡",
+  "body": [
+   "古希臘人相信，逃進神廟、抱住祭壇或神像的人，就歸神保護。奴隸、欠債的人、打了敗仗的人，都可能往神廟跑。把人從裡面硬拖出來，得罪的是神。英文的「庇護」（asylum），就來自希臘文裡意思是「不可侵奪」的那個字。",
+   "以弗所的阿提米絲神廟，是這片海岸上最有名的避難所之一。問題是：神的保護，到底管到離神廟多遠的地方？地理學家斯特拉波記下了答案怎麼一改再改。亞歷山大大帝把界線定在離神廟一個運動場跑道那麼遠，大約一百八十公尺。後來，本都國王米特里達梯站在神廟屋頂的一角射出一箭，箭落在哪裡，界線就畫到哪裡，他覺得比原來稍微遠了一點。",
+   "羅馬的安東尼更大方，把距離加了一倍，連城裡的一部分都圈了進去。這下壞人也搬進來了，犯了案只要跑過幾條街，誰也不能抓。奧古斯都掌權以後，取消了這次擴大。",
+   "可是界線擋不住下定決心的人。西元前 88 年，就是射箭的那位米特里達梯，下令各城在同一天殺光境內的羅馬人與義大利人。史家阿庇安寫道，以弗所人把逃進神廟、抱著阿提米絲神像的人硬拉下來殺了。西元前 41 年，埃及公主阿爾西諾伊四世也死在這裡。她和姊姊克麗奧佩脫拉爭過王位，失敗後在神廟裡住了幾年；最後派人來殺她的，正是替避難所加了一倍地方的安東尼。",
+   "到了西元 22 年，皇帝提比略嫌各城的避難所太多，窩藏了太多欠債和犯案的人，要它們派代表到羅馬，向元老院說明自己憑什麼。據塔西佗記載，第一個上前陳述的就是以弗所人。他們說，阿提米絲和阿波羅是在以弗所的一片樹林裡出生的，連阿波羅自己都在這裡躲過宙斯的怒氣。"
+  ],
+  "lookFor": "我們走的以弗所古城有塞爾蘇斯圖書館和大理石街道，阿提米絲神廟則在古城外、靠近塞爾丘克鎮的低地上。這座古代七大奇蹟之一，如今只剩地基，和一根用出土的碎塊拼起來的柱子。",
+  "sources": [
+   {
+    "title": "Strabo, Geography 14.1.23（LacusCurtius）",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/14A*.html"
+   },
+   {
+    "title": "Tacitus, Annals 3.60–63（LacusCurtius）",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/3D*.html"
+   },
+   {
+    "title": "Appian, The Mithridatic Wars 23（Perseus）",
+    "url": "https://daedalus.umkc.edu/sandbox/perseus/appian.fw_eng/page.74.a.php"
+   },
+   {
+    "title": "Arsinoe IV（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Arsinoe_IV"
+   },
+   {
+    "title": "Temple of Artemis（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Temple_of_Artemis"
+   }
+  ]
  }
 ]
