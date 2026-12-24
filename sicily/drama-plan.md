@@ -339,6 +339,11 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 - 第一季目錄：https://docs.google.com/document/d/1qZzlcx-YW01g_0SG4IK5VyAqKzvZuGXhebprgy-MoT8 （EP001–022 分四份週文件，見「總目錄＋分季分冊」）。之後每週一份週文件。
 - 寫完分冊後，更新正本文件：交接索引的「網站同步」行（集號、字數、配圖、分冊連結）、「已刊勘誤｜」那行、每日劇情審查紀錄追加一筆「日期 EPxxx 刊後核對（Claude）｜已核對｜已修正｜待查｜下集承接」。當晚若修了原文錯誤，同步改正本原文，並在審查紀錄的「已修正」欄寫明原刊文字與修正後文字。
 
+## 番外（extras.json）
+- 番外放在 sicily/extras.json，跟 drama.json 分開，由 index.html 的 extraCard 顯示在同一天正篇旁邊。不給集數、不算進 202 集，不進集數目錄與下集預告。
+- 番外正文照 Yi Ru 核可的定稿，要改字先問 Yi Ru。「每日從頭整部檢視」只看 drama.json，不改 extras.json。
+- 已刊：2026-12-25 聖誕番外〈第三百零一件絲衣〉（1130 年巴勒摩，羅傑二世加冕；不接正篇）。
+
 ## 每日歷史故事（2026-12-09 Yi Ru 指示）
 - 每天一篇 stories.json 故事（introduced 填當天），優先選和當集主題或地點相關、而且在行程（index.html 的 sampleRaw）裡的景點；當集地點不在行程時，找主題相關的行程景點。每篇有 2–4 個 https 來源、1–2 張 Commons 圖片（images 欄位格式同 drama.json）。
 

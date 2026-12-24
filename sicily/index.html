@@ -1678,14 +1678,22 @@ const DRAMA_ARC_LABEL={'神話':'第一季 神話','城邦':'第二季 城邦','
 const DRAMA_TAG=e=>e.ep===0?'序章':`EP${String(e.ep||'').padStart(3,'0')}${e.code?' · '+e.code:''} / ${DRAMA_TOTAL}`;
 const DRAMA_FALLBACK=[];
 let DRAMA=DRAMA_FALLBACK;
+/* 番外（extras.json）：不編集數、不算進總集數，排在同一天的正篇旁邊 */
+let EXTRAS=[];
+function extraCard(e){return `<article class="panel ep" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">${esc(e.label||'番外')}</span><span>${esc(e.era||'')}</span><span>刊出於 ${esc(fmtDate(e.introduced||''))}</span></div>
+      <h3>${esc(e.title)}</h3>${e.intro?`<p class="recap">${esc(e.intro)}</p>`:''}
+      <details><summary><span class="more">閱讀番外</span><span class="less">收起番外</span></summary><div class="txt">${dramaBody(e)}</div>
+      ${(e.notes||[]).length?`<aside class="story-look"><h4>史實對照</h4>${e.notes.map(n=>`<p class="note"><b>${esc(n.label)}：</b>${esc(n.text)}</p>`).join('')}</aside>`:''}
+      ${storySources(e)}</details></article>`}
 function renderDrama(){const L=$('#dList');if(!L)return;
   const order=ui.dorder||'desc';$$('[data-dorder]').forEach(b=>{const on=b.dataset.dorder===order;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const eps=[...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0));const last=eps[eps.length-1];
   const cur=last?DRAMA_ARCS.indexOf(last.arc):-1;
   $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${esc(DRAMA_ARC_LABEL[a]||a)}</span>`).join('');
   if(!eps.length){L.innerHTML='<div class="empty">第一集今晚播出。</div>';return}
-  const list=order==='asc'?eps:[...eps].reverse();
-  L.innerHTML=list.map(e=>{const isLast=e===last;
+  const asc=[...eps];EXTRAS.forEach(x=>{let i=asc.length;while(i>0&&(asc[i-1].introduced||'')>x.introduced)i--;asc.splice(i,0,x)});
+  const list=order==='asc'?asc:asc.reverse();
+  L.innerHTML=list.map(e=>{if(EXTRAS.includes(e))return extraCard(e);const isLast=e===last;
     return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">${esc(DRAMA_TAG(e))}</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
       <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
       <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${dramaBody(e)}</div>
@@ -1700,6 +1708,9 @@ function dramaBody(e){const body=e.body||[],ims=e.images||[];const at={};
 async function loadDrama(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
   try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}}
 
+async function loadExtras(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
+  try{const r=await fetch('extras.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){EXTRAS=j.filter(x=>x&&x.id&&x.title&&x.introduced);renderDrama()}}catch(e){}}
+
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');
 const mq=window.matchMedia('(max-width:760px)');
@@ -1711,7 +1722,7 @@ mq.addEventListener?.('change',applyView);applyView();
 renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();loadDrive();loadVideos();
 if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false);
 const sv=$('#savedState');sv.innerHTML=storageOK?'<b>✓ 自動保存已開啟</b>':'';
-loadStories();loadDrama();
+loadStories();loadDrama();loadExtras();
 async function startView(id){
   try{await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js')}
   catch(e){$('#roState').textContent='無法載入（請確認網路）';return}
