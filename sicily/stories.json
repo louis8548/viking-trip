@@ -897,5 +897,47 @@
     "url": "https://en.wikipedia.org/wiki/Syracuse_Cathedral"
    }
   ]
+ },
+ {
+  "id": "palermo-roger-water-clock",
+  "introduced": "2026-12-25",
+  "places": [
+   "諾曼王宮與帕拉提那禮拜堂",
+   "Palazzo dei Normanni, Palermo"
+  ],
+  "title": "同一座鐘，說了三種話：巴勒摩王宮的水鐘石板",
+  "era": "1142 年 · 巴勒摩",
+  "summary": "6/26 行程裡的諾曼王宮，禮拜堂入口旁的牆上嵌著一塊大理石板，用拉丁文、希臘文和阿拉伯文記下國王的一座水鐘。鐘早就不見了，三種話還在。",
+  "relation": "我們在這裡",
+  "lookFor": "在帕拉提那禮拜堂入口旁的牆上找一塊半公尺來高的大理石板。上面是拉丁文，中間是希臘文，最底下是阿拉伯文。",
+  "body": [
+   "在巴勒摩的諾曼王宮，多數人一進帕拉提那禮拜堂就抬頭看金色的馬賽克。入口旁的牆上有一塊石板，高五十二公分，刻著三段字，很容易走過去沒看見。",
+   "1142 年春天，國王羅傑二世叫人造了一座水鐘，靠水流計算時刻。這塊石板就是替那座鐘刻的，同一件事寫了三遍，一種文字一遍。",
+   "最上面的拉丁文最簡短，只說羅傑王下令做了這座鐘，時間是主降生後 1142 年 3 月。中間的希臘文像在讀詩，開頭先驚嘆一聲，說這真是新奇，接著說上帝把權杖交給了國王，國王又管住了流動的水。最底下的阿拉伯文是宮廷發令的口氣，說命令出自國王尊貴的駕前，要造這件器具來觀測時辰。",
+   "三段字連年份都各算各的。拉丁文從基督降生算起，是 1142 年。希臘文照拜占庭的算法，從創世算起，是 6650 年。阿拉伯文用伊斯蘭曆，是 536 年。三個數字差了好幾千，說的是同一個春天。",
+   "那時候的巴勒摩，街上本來就聽得到這幾種話。國王把三種都刻上去，經過的人各自挑看得懂的那一段讀，讀到的都是同一個國王。至於這座鐘長什麼樣子、怎麼報時，石板一個字也沒有交代。鐘後來不知去向，原先擺在哪裡也沒有定論。",
+   "今晚的連載裡，恩納人也在替公倉想辦法。木楔輪流收，量碗交給陶工家，量糧的時候旁邊還得站一個外人，三邊到齊了才開門。王宮這塊石板上的三種話倒是一直到得很齊，八百多年了，缺的只有那座鐘。"
+  ],
+  "images": [
+   {
+    "file": "Cappella Palatina, Palermo. Vista dell'interno e abside.jpg",
+    "caption": "帕拉提那禮拜堂內部。水鐘石板嵌在禮拜堂入口旁的牆上，這張照片裡看不到。",
+    "after": 0
+   }
+  ],
+  "sources": [
+   {
+    "title": "威尼斯大學學位論文，收錄 1142 年水鐘石板三種文字與義大利文翻譯（PDF）",
+    "url": "https://unitesi.unive.it/retrieve/7022d1f3-e8ba-44ef-a699-11cfe007d62a/Tesi%20Sapienza%20A.pdf"
+   },
+   {
+    "title": "西西里阿拉伯文銘刻總表，第 78 號（墨西拿大學，PDF）",
+    "url": "https://siciliasemitica.unime.it/wp-content/uploads/sites/27/2024/12/3-Corpus-Iscrizioni-Arabe.pdf"
+   },
+   {
+    "title": "諾曼西西里建築的阿拉伯文銘刻（Italia Medievale）",
+    "url": "https://www.italiamedievale.org/portale/larte-decorativa-le-iscrizioni-arabe-nei-monumenti-arabo-normanni-sicilia/?lang=en"
+   }
+  ]
  }
 ]
