@@ -158,5 +158,44 @@
     "url": "https://time.com/5171047/turkey-gate-to-hell-pamukkale-hierapolis"
    }
   ]
+ },
+ {
+  "id": "justinian-golden-apple",
+  "introduced": "2026-12-24",
+  "places": [
+   "Hagia Sophia",
+   "聖索菲亞"
+  ],
+  "title": "查士丁尼的金蘋果：聖索菲亞門外的銅騎士",
+  "era": "約西元 543 年至 16 世紀 · 拜占庭與鄂圖曼",
+  "summary": "今天劇中，一顆金蘋果讓三位女神翻臉。聖索菲亞門外也有過一顆，握在一尊巨大的皇帝銅像手裡；它從銅像手中掉下來的時候，全城的人都覺得大事不妙。",
+  "relation": "我們在這裡",
+  "body": [
+   "大約 543 年，皇帝查士丁尼在聖索菲亞旁邊的廣場立起一根高柱，柱身用磚砌成，外面包著銅板。柱頂是一尊騎馬的巨大銅像，頭盔上插著孔雀羽毛般的長翎。他左手托著一顆圓球，球上立著十字架，意思是天下都歸他管；右手伸向東方，五指張開。",
+   "同時代的史家普羅科匹厄斯替這隻右手作了解釋：皇帝面朝日出的方向，命令那邊的蠻族待在自己家裡，不准再往前一步。",
+   "銅像太高，修起來很要命。後來頭盔上的長翎掉了，據十四世紀的史家格雷戈拉斯記載，最後是找來一個走繩索的藝人，從聖索菲亞的屋頂拉一條繩子過去，才把它裝了回去。",
+   "百姓不管圓球代表什麼天下，他們就叫它「蘋果」，還相信它保佑著這座城。1422 年到 1427 年間，蘋果從皇帝手裡掉了下來。那時城外的土地幾乎都已落進鄂圖曼人手中，城裡的人把這件事看成凶兆。",
+   "鄂圖曼人那邊也有一顆蘋果。他們把最想攻下的城叫作「克孜勒艾爾瑪」（Kızıl Elma），意思是紅蘋果。這個說法怎麼來的，至今沒有定論，其中一種解釋，就是指查士丁尼手上那顆金球。1453 年君士坦丁堡陷落以後，紅蘋果沒有消失，只是換了地方：先是羅馬，後來又有人說是維也納。蘋果永遠在下一座城。",
+   "銅像沒有留下來。它在城破以後被拆下，確切的時間和理由，各家說法不同。十六世紀中葉，法國學者吉爾在蘇丹宮裡看見剩下的碎塊，正要送去熔了鑄砲。他偷偷量了量：皇帝的一條腿比一個人還高，鼻子超過二十公分長。"
+  ],
+  "lookFor": "站在聖索菲亞與藍色清真寺之間的廣場，往聖索菲亞的西南角看，銅柱當年大約就立在那一帶。現在地面上已經看不到柱子了。",
+  "sources": [
+   {
+    "title": "Column of Justinian（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Column_of_Justinian"
+   },
+   {
+    "title": "Procopius, Buildings 1.2（LacusCurtius）",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Buildings/1B*.html"
+   },
+   {
+    "title": "Mehmed the Conqueror and the Equestrian Statue of the Augustaion（Medievalists.net）",
+    "url": "https://www.medievalists.net/2010/07/mehmed-the-conqueror-and-the-equestrian-statue-of-the-augustaion/"
+   },
+   {
+    "title": "Where Is the Red Apple?（Ekrem Buğra Ekinci）",
+    "url": "https://www.ekrembugraekinci.com/article/?ID=1590"
+   }
+  ]
  }
 ]
