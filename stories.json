@@ -910,5 +910,46 @@
       "file": "Seven Sisters waterfall, Geiranger Fjord, Norway.jpg",
       "caption": "蓋朗厄爾峽灣北岸的七姊妹瀑布"
     }
+  },
+  {
+    "id": "briksdalsbreen-carts",
+    "introduced": "2026-12-25",
+    "title": "布里克斯達爾冰川：馬車載了一百年的客人，冰卻退回了山上",
+    "era": "1800 年代中期第一批遊客上山；1890 年通車；2004 年前後馬車改為「巨魔車」；冰川前緣 1997 年最遠，2007 年退離湖面",
+    "summary": "布里克斯達爾冰川是約斯特達爾冰原伸向北邊的一條冰舌，一百多年來是挪威最好走到的冰川之一。山谷裡的農家用馬車載遊客上山載了一百多年；冰川本身則一下前進、一下後退，在 1997 年蓋滿整座湖之後，十年內又退回了岸上。",
+    "body": [
+      "布里克斯達爾冰川（Briksdalsbreen）是約斯特達爾冰原（Jostedalsbreen）往北伸出的一條冰舌。約斯特達爾冰原面積約 487 平方公里，是歐洲大陸上最大的冰川；布里克斯達爾冰川從海拔約 1,910 公尺的冰原邊緣一路往下流，前緣只到海拔約 346 公尺，落在一座叫布里克斯達爾冰湖（Briksdalsbrevatnet）的小湖邊，位在奧爾登（Olden）往南約 25 公里的山谷盡頭。",
+      "第一批專程來看它的遊客，在 1800 年代中期就到了，多半是英國的上流人士。1890 年，從湖邊的呂斯特恩（Rustøen）通到布里克斯達爾的路修好，觀光才真正開始。山谷裡的農家先用載乾草的車子拉客人，後來改成簡單的載客馬車，一趟一趟把人送到冰川前。1891 到 1892 年，農夫安德斯・布里克斯達爾（Anders Briksdal）在這裡蓋了接待遊客的小屋。第一次世界大戰後遊客大增，一天可以有一兩千人上來看冰。",
+      "馬車在這條山路上跑了一百多年。2004 年前後（觀光資料有寫 2004 年，也有寫 2005 年），農家把馬車換成了載客量更大的小型「巨魔車」（Troll cars），今天坐一趟單程約 10 到 15 分鐘，下車再走約 700 公尺就到冰前；不坐車的話，從停車場走上去大約 3 公里。",
+      "冰川本身也不曾停下來。它在 1910 年和 1929 年都往前推過；1934 到 1951 年間退了約 800 公尺，底下的冰湖才露出來。1967 到 1997 年，它又往前長了約 465 公尺，把整座湖蓋住，前緣一直推到湖的出水口。之後退得很快：2004 年前緣已經退到出水口後方 230 公尺，2007 年整條冰舌退上了湖後的岸上，冰川學家推測，那是它幾百年來最短的時候。"
+    ],
+    "places": [
+      "布里克斯達爾冰川",
+      "Briksdalsbreen",
+      "布里克斯達爾",
+      "Briksdal",
+      "奧爾登",
+      "Olden"
+    ],
+    "relation": "6/14 13:48 從洛恩出發，走布里克斯達爾冰川步道。",
+    "lookFor": "走到冰湖邊時，看看冰的前緣離湖水有多遠：1997 年的時候，冰是直接蓋滿整座湖、推到你腳下出水口的。沿路也留意兩旁岩壁上被冰磨得光滑的痕跡，還有載客的巨魔車，在它們之前，同一條路上跑的是馬車。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Briksdalsbreen",
+        "title": "Wikipedia · Briksdalsbreen"
+      },
+      {
+        "url": "https://www.nordfjord.no/en/glaciers-in-Nordfjord",
+        "title": "Nordfjord · Glaciers in Nordfjord"
+      },
+      {
+        "url": "https://www.visitnorway.com/listings/troll-cars-to-briksdalsbre-glacier-oldedalen-skyss/229006/",
+        "title": "Visit Norway · Troll cars to Briksdalsbre Glacier（Oldedalen Skyss）"
+      }
+    ],
+    "image": {
+      "file": "Briksdalsbreen, 2011 August.jpg",
+      "caption": "2011 年 8 月的布里克斯達爾冰川，冰舌已退到冰湖後方的岩坡上"
+    }
   }
 ]
