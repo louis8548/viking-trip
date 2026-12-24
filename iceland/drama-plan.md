@@ -1,24 +1,31 @@
 # 《熔岩與王冠》：冰島歷史八點檔的維護方式
 
 網站：https://louis8548.github.io/viking-trip/iceland/
-資料：`iceland/drama.json`（八點檔，每集一筆）、`iceland/stories.json`（歷史故事，標示與行程景點的關聯）。
+資料：`iceland/drama.json`（八點檔，每集一筆）、`iceland/stories.json`（歷史故事，標示與行程景點的關聯）。番外放 `iceland/drama-extras.json`：不給集數、不算進 257 集，不影響正篇、預告與存貨計算；repo 是公開的，未到日期不得放進來。
 正本：Yi Ru 的 Google 文件（都在 Drive 資料夾「冰島」1P-iwQ6MnjAt-ORhQehDi2rjEbhllw2ae）
 - 共用總目錄：1jEAYwEwzljDiaNEt3_wG3xZ4hhW9Dh_oYmQqY4rc5OY（規則、八季架構、交接索引、各集索引、審查紀錄）
 - 第一季目錄：1RQE5mqfO_nbIXopYsFCCsssqDsAMZeKJubXc5R_1h1I
 - 第01週 EP001–005：1Udp2_YimSzil9KCQPBirq330cTUfdYkx3AIL2eBdy58
 - 第02週 EP006–012：1r3KdHkp2jI61lckxdfY7eldURlBNZbIRS08YNlI4H5M
-- 第03週 EP013–019：189f4_ssviswU1uAk0RSMT_qkq47QVRqc50umVOusFzQ
-- 第04週 EP020–026：1Vj5DGLkCZCnCocD3m8URgc-ieEB84tG9kT3bLHiofNo
-- 第05週 EP027–030：1ES53hKcX_r5JjWDSegnudPW2Fzs2ldl3afBdtRRQy3Q（12/18 由另一帳號的稿併入；舊連結 1G7Yh… 不在 Yi Ru 的雲端，別再用）
+- 第03週上 EP013–016：189f4_ssviswU1uAk0RSMT_qkq47QVRqc50umVOusFzQ；第03週下 EP017–019：1LzvIc2KqEbyvGGQBNxbPghk0_pRX4jyUlCr13gTD3yk
+- 第04週上 EP020–023：19lTTa0XgsB3lnwl0wbLYTWkR15K-n3WHrLdb7Jn5fBs；第04週下 EP024–026：13scHC5P2XMYmwQaX25VKM3snGSnjZQ-r8P8uOY0vAI8（12/23 改用冰島資料夾裡的這兩份；舊連結 1Vj5DGLk… 在另一個帳號，別再用）
+- 第05週上 EP027–028：1ES53hKcX_r5JjWDSegnudPW2Fzs2ldl3afBdtRRQy3Q；第05週下 EP029–030：18P5NbcXdZc3d0N5A56awMFFq0nW5KflBQshbCi2vepM（12/18 由另一帳號的稿併入；舊連結 1G7Yh… 不在 Yi Ru 的雲端，別再用）
 - 第二季目錄：1RsIsmoYHIeHMA6l-GzoRFaH6zlF0WD2OxXrNSzN2_fo（12/18 建）
 - 第06週 EP031–033（1/15–1/17）：1J0o30_LiLJZxZpFi01nKtNt7RM2Ovfmoz2aKyr2TXBo
-- 第07週 EP034–040：1spTGJZQbZNguIDJpLrKIg-888eDO9OQEJlM78Tem-HU
-- 第08週 EP041–047：1MA7TPJ8-5i6gNxRkQDMZF20q6PiOaPmXAXKg6rS8EJ8
-- 第09週 EP048–054：1OubP4M0hGysE80SQWuBNuD-sYI0-M_rjUUCPpgda8MA
-- 第10週 EP055–061（到 2/14）：1BGVyXENpoSqzaKsxO30YFZb08Jns8ZO6t6X8joNI7Kw
+- 第07週上 EP034–037：1spTGJZQbZNguIDJpLrKIg-888eDO9OQEJlM78Tem-HU；第07週下 EP038–040：1YK4lR8IPr8WnxAcfD0psx6nQ8amKpmTbeU2X-Ji7SOg
+- 第08週上 EP041–044：1MA7TPJ8-5i6gNxRkQDMZF20q6PiOaPmXAXKg6rS8EJ8；第08週下 EP045–047：1PGTmaGojdb0UI8HkpaCRn1kHwB5nBnHtN9RHThT4nZA
+- 第09週上 EP048–051：1OubP4M0hGysE80SQWuBNuD-sYI0-M_rjUUCPpgda8MA；第09週下 EP052–054：1E2vWuylgfO3j1siPAp1U0AQAmrpw736cK43L53rcFeQ
+- 第10週上 EP055–058：1BGVyXENpoSqzaKsxO30YFZb08Jns8ZO6t6X8joNI7Kw；第10週下 EP059–061：1bsOZmffNWj4FvhvB98jqy2e93PlUGBrZntaTau9CnfY
 - 第11週 EP062–064（S2 收尾）：1Y9YTcAv9qN-JTgMr4LU-No9I-EXjS_oWtdbwoKjfr1s
 - 第三季目錄：1zCv5PPq0SFZZUAUI5wOoeR-QvztNcmi6BTSYebFFf0M；第四季目錄：1YXvBgIfHuBatLsFjYhAVJ5seYYIotrld27tYDmQyapY（12/20 建）
-- 第12週 EP065–068：1XSTT37Lxj9AlG1IBbwOytYq4nC-iTpAjGKbm07j9Zeo；第13週：1bxT-SzQ-CDn3eJ8WmRQx24QfTcfbtQpywb7pXbUT4Ww；第14週：1bK8fSkxcbCFL2xwPnM3UqWYO0cAQcrYUpltgkRs3PUM；第15週：1jSQLeNhbQ2d7JiAmAdRWoo4a57lKkTaWWe2fUvizp0Q；第16週：1Bo9fUiDbAP8VYAZFR503RmCEJ2nZA7a65JIL5f84dv0；第17週 EP097–098：1uzHCbELtl3WPS5EGRqE1pfmNWvOlb-f449DgD8zQHEI
+- 第12週 EP065–068：1XSTT37Lxj9AlG1IBbwOytYq4nC-iTpAjGKbm07j9Zeo
+- 字數太多的週文件各分成上／下兩份（第03–05、07–10、13–16週；Yi Ru 12/22，形式同《冰與王冠》；都開放編輯），上架與檢視要照集數找對那一份：
+  - 第13週上 EP069–072：1bxT-SzQ-CDn3eJ8WmRQx24QfTcfbtQpywb7pXbUT4Ww；第13週下 EP073–075：1Cj7Irdk5eJuKvWV--LprkTyJq8TS_O0ACFuCeT2n1Pw
+  - 第14週上 EP076–079：1bK8fSkxcbCFL2xwPnM3UqWYO0cAQcrYUpltgkRs3PUM；第14週下 EP080–082：1LRjTjrfBFAdvrcYdZCYSGm3esgPJR1VmzYhNQ3Govx0
+  - 第15週上 EP083–086：1jSQLeNhbQ2d7JiAmAdRWoo4a57lKkTaWWe2fUvizp0Q；第15週下 EP087–089：1DkUdaS4jsHSjsnkI8hdJS9pzxLpNcmbgllPxaCWhZNA
+  - 第16週上 EP090–093：1Bo9fUiDbAP8VYAZFR503RmCEJ2nZA7a65JIL5f84dv0；第16週下 EP094–096：1ETd9V9ZmuaBP1M-bZCzGzvXsfHZRxYsPJ0xNisnB2Hk
+- 第17週 EP097–098：1uzHCbELtl3WPS5EGRqE1pfmNWvOlb-f449DgD8zQHEI
+- EP063–100 初稿由 Claude 依 Yi Ru 12/22 指示寫好（例外，不影響「Claude 不撰新稿」的規矩）；ChatGPT／Gemini 從 EP101（2027-03-26，第18週）接寫。
 - 第18週 EP099–103（S4）：1zzwRyIP4X8lmv9UDV_0OHFflLyB7Ehx40AVIRAt5cps；第19週：12VtNB-WxSbZcFmHGwAybuvrORqN6wiUpUdDpLxDeXBY；第20週 EP111–117：1qV5g0hfJGS8ffKfpahAZ_QJxE8lmGXlbROznoyIid7Y
 - 之後的週文件從週一開始、最多七集；新季先開季目錄。
 週文件格式：H1 週名、「返回第一季目錄」連結、每集 H2「EPxxx｜YYYY-MM-DD｜集名」、場次 H3「一、…」、最後 H3「附錄」（下集預告、人物關係、史實對照、歷史冷知識、和這趟旅程的連結）。**週文件是正文正本**；網站以週文件最新定稿為準。
@@ -31,6 +38,11 @@
 - 三個排程都在同一個專案模型下跑（排程不能各自指定模型）。省下的部分來自：先讀劇情總表、只抽出要讀的集數、指令只改今天的任務、存貨夠時 Claude 不寫新稿。每晚從 EP001 從頭檢視照舊（Yi Ru 12/21 改回）。
 - 每次工作結束前，更新 story-bible.md 受影響的行（人物現況、伏筆、每集一行），和程式改動一起 commit。
 
+### 每天的工作順序（Yi Ru 2026-12-23 核准，每天照做；上架時間和排程不變）
+1. 每天 16:00 到當晚上架完成前：只做當晚的上架、上架前的檢查，以及近三天內要上架集數的必要修改。
+2. 更後面的存稿修改、大量讀稿、長篇寫作：排在當晚上架完成之後，或 16:00 以前。下面第 2 步「從頭檢視」超出近三天的集數，也移到上架後再做。
+3. 遇到用量上限後恢復：先補當晚和最近要上架的集數，再接著改後面的。
+
 ### 每天 16:37 開始：從頭檢視 → 20:00 前上架當天一集（Yi Ru 2026-12-21「每天網站上架故事前還是重頭檢視故事，有問題可修改」）
 1. 讀 story-bible.md 和本檔規則段落。
 2. 從頭檢視：從 EP001 起，逐集檢視所有已寫好的集數（已上架和備稿都算）。先查劇情合理、語句通順，再查劇情漏洞（因果、動機、時間線、人物所知、稱謂妳／你／您、伏筆與信物前後一致、跨劇彩蛋是否合理）、翻譯腔與冗句、不重複（同一橋段三集內最多一次）、時代錯置，以及是否達到暢銷歷史小說水準。用 story-bible.md 對照人物年齡、信物去向與已定案決定。週文件很大，用 jq／python 逐集抽出來讀，不要一次把整份貼進對話。
@@ -39,6 +51,7 @@
 5. 上架：EP 號 n =（今天 − 2026-12-16）＋1。用（已檢視過的）週文件定稿轉成 drama.json 一筆（欄位比照 EP001：id `ep%03d-s%02de%02d`、ep、code、introduced、arc、tier、era、title、format novel、recap、summary、review、body（段落陣列，場次標題「一、…」獨立一段）、next、trip、trivia、cast、note、images（Commons 檔名須先確認存在）、sources）。週文件沒有這集（存貨已斷）才代筆，記「代筆（前人未交）」。
 6. 同一天新增一則歷史故事到 stories.json（places 用行程裡的地名，relation「我們在這裡」或「附近」），與當集或行程景點相關，內容不得與挪威版重複（先搜 stories.json 與根目錄 stories.json 的標題）。未到日期的集數不放上網站。
 7. commit 訊息 `iceland: publish EPxxx 集名`，push 到 main（先 fetch --depth=5 再 rebase），20:00 前完成。
+   - 可以提早上傳當天那一集：網站會依 `introduced` 日期，到台灣時間當天 20:00 才顯示新集數、歷史故事和番外（index.html 的 `aired`，12/24 加入），頁面開著也會自動換上。repo 是公開的，所以仍只放當天的，隔天以後的不要先放。執行前先看 drama.json 最後一筆，當天那集已在裡面就不要再加一次。
 8. 存貨：先算（已寫好的最後一集 − 今天）。超過 14 天就不寫新稿（Yi Ru 12/21）。不足時才依前集預告、未收伏筆與季度規劃補寫，每晚最多補 2 集，補足兩週就停；記「Claude 補寫 EPxxx（備稿）」。
 9. 網站 bug 檢查（見下方），更新 story-bible.md，commit、push。
 

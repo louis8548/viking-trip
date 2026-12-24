@@ -760,5 +760,142 @@
     "url": "https://en.wikipedia.org/wiki/Grotta_del_Genovese"
    }
   ]
+ },
+ {
+  "id": "taormina-stone-accounts",
+  "introduced": "2026-12-22",
+  "places": [
+   "陶爾米納",
+   "陶爾米納古劇場",
+   "Teatro Antico di Taormina"
+  ],
+  "title": "把公帳刻上石牆：陶爾米納的錢與豆子",
+  "era": "約公元前 2–1 世紀 · 陶爾米納",
+  "summary": "6/21 我們在陶爾米納古劇場看海、看火山。兩千多年前，這座希臘人的城把公家每個月收了多少、花了多少、還剩多少，刻在城裡的石牆上，連庫房裡的豆子和小米都記了進去。",
+  "relation": "我們在這裡",
+  "lookFor": "看完舞台後面的海景，回頭想想這座劇場之外的城：市場、公庫、管糧的官員。牛津大學整理的資料說，刻著公帳的石塊收在劇場的文物陳列室（antiquarium），是否開放參觀要以現場為準。",
+  "body": [
+   "6/21 早上，我們坐在陶爾米納古劇場的石階上。紅磚舞台牆中間缺了一塊，缺口外頭就是海和埃特納火山。大家來這裡都為了這片風景，很少人會問：蓋得起劇場的這座城，錢是誰在管？",
+   "答案刻在石頭上。古城陶羅墨尼昂（Tauromenion）留下十三塊刻滿希臘文的大石塊，內容是城裡的公家帳目，年代大約落在公元前最後兩百年。它們原本屬於一座公共建築的牆面，可能就在市集廣場附近，那座建築如今已經認不出來了。帳用當地的多利斯方言寫，早期的錢數用西西里自己的單位：一塔蘭同等於一百二十里特拉。",
+   "帳記得很細。每個月先寫收入，再寫支出，最後寫結餘，結餘接著帶進下一個月。神廟的錢和城裡的錢分開記，各有各的司庫，任期一年，期滿就交給下一任。管糧食的官員叫「西托菲拉克斯」（sitophylakes），意思是看守穀物的人，他們經手的除了現錢，還有庫房裡的豆子和小米。每個月末尾另外列著一筆買糧的專款，數目多年幾乎不動，研究者認為那是留著應急的。",
+   "不過，這面牆並不是司庫們每天翻的帳本。平日記帳用的是莎草紙或木板，刻上石頭的是整理過的版本。為什麼要這麼費工，沒有哪塊石頭寫明原因。研究這批銘文的學者只說，刻上牆以後，這些數字變得人人看得見。一位市民未必看得懂每一行，可是他知道數字就擺在那裡，哪天覺得不對，可以走過去指著問。",
+   "今晚的連載裡，恩納的公倉還沒有這樣一面牆。種袋上的陶片叫人換了，袋裡的好麥變成陳麥，要等兩戶人家親手解開繩結才知道。索芙和蜜拉能做的，是把那隻紅碟端到長桌上，讓全村的人一起看。陶爾米納人後來把同一件事刻進了石頭：大家的東西，要放在大家看得見的地方。"
+  ],
+  "images": [
+   {
+    "file": "Ancient theatre of Taormina - Teatro Antico di Taormina.jpg",
+    "caption": "陶爾米納古劇場。今日所見以羅馬時代改建的磚砌結構為主。",
+    "after": 0
+   },
+   {
+    "file": "Etna vanaf het Griekse theater in Taormina.JPG",
+    "caption": "從古劇場望向埃特納火山。刻著公帳的石塊就收在劇場的文物陳列室。",
+    "after": 2
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Taormina Financial Inscriptions（牛津大學，PDF）",
+    "url": "https://users.ox.ac.uk/~corp1223/Taormina.pdf"
+   },
+   {
+    "title": "Battistoni、Martinez, Rome and the Polis: Tradition and Change in the Financial Accounts of Tauromenion（2022，PDF）",
+    "url": "https://annalsfondazioneluigieinaudi.it/images/LVI/2022-1-010-Battistoni-Martinez.pdf"
+   },
+   {
+    "title": "Tauromenium（The Ancient Theatre Archive）",
+    "url": "https://ancienttheatrearchive.com/theatre/tauromenium"
+   }
+  ]
+ },
+ {
+  "id": "agrigento-potters-quarter",
+  "introduced": "2026-12-23",
+  "places": [
+   "阿格里真托",
+   "神殿之谷・協和神廟",
+   "Valle dei Templi, Agrigento"
+  ],
+  "title": "城牆外的五座窯：阿格里真托的陶工區",
+  "era": "約公元前 6–5 世紀 · 阿格里真托",
+  "summary": "6/23 我們在神殿之谷看的是巨柱。同一座城的西南角，城牆外頭還有五座大窯，燒罐子、燒瓦、燒小神像，供應城裡和附近的聖所。",
+  "relation": "我們在這裡",
+  "lookFor": "走到神殿之谷西端、地府眾神聖域和狄奧斯庫里神廟的殘柱旁，往城門外的低處看，陶工區就在五號門（Porta V）外。這裡還在發掘，能不能走近參觀要以現場為準。",
+  "body": [
+   "6/23 早上，我們在神殿之谷抬著頭走路，看的都是柱子。這座城當年叫阿克拉加斯。蓋神廟的人住在哪裡、用什麼碗吃飯、屋頂的瓦從哪裡來，柱子不會說。答案有一部分在城牆外，低著頭才找得到。",
+   "城的西南角有一道門，考古學家叫它五號門。一出門就是陶工區，希臘人稱這種地方為 kerameikos。它貼著城牆，又在河邊，正好落在一條進出聖所的路上，一頭是城外的聖安娜聖域，一頭是城裡的地府眾神聖域。上一世紀五〇年代，這裡先露出三座窯；2019 年起，波隆那大學和神殿之谷考古公園一起往下挖，又研究了兩座，前後加起來是五座大窯。",
+   "其中一座窯的窯床超過十平方公尺，差不多是一間小臥房的大小。床面打滿了孔，火在底下燒，熱氣從孔裡竄上來。另一座大半直接挖進黏土層裡，燒火的地方就在地底下。窯旁有個五公尺多長的大坑，丟滿了陶工不要的東西：日常的碗盤、運貨的雙耳瓶、織布機上的墜子、油燈、小陶像，還有裝窯時把罐子一只只隔開的墊具。",
+   "城蓋好才幾十年，這些窯就開工了，約在公元前六世紀中葉。那正是全城大興土木的時候，陶工不只燒鍋碗，也燒大屋頂上的陶製裝飾。到了公元前五世紀中葉，窯床最寬的那座停了火，窯裡被人放進幾塊大石頭，地面整平，蓋上新的地坪。為什麼停，發掘報告沒有說。",
+   "今晚的連載裡，蜜拉把兩隻矮甕、六隻水罐和十幾隻碗一件件擺進窯膛，中間還得留出火走的路。買主站在門外，擔心的是糧食夠不夠過冬。阿克拉加斯的陶工沒有留下名字，也沒有人記得誰來退過貨。留下來的是那個坑，和坑裡那些墊具。曾經有人蹲在窯口，用它們把兩只罐子小心地隔開，免得燒成一團。"
+  ],
+  "images": [
+   {
+    "file": "Agrigent Diskurentempel 05 06.jpg",
+    "caption": "狄奧斯庫里神廟重新立起的殘柱，位在神殿之谷西端，離五號門不遠。",
+    "after": 1
+   }
+  ],
+  "sources": [
+   {
+    "title": "Baldoni, Il progetto di ricerca sul Kerameikos arcaico-classico nell'area a ovest di Porta V ad Agrigento（Ocnus 33，2025，PDF）",
+    "url": "https://cris.unibo.it/bitstream/11585/1048118/1/18%20Baldoni%20Akragas%20ITA.pdf"
+   },
+   {
+    "title": "Agrigento (Sicily)（波隆那大學考古隊介紹）",
+    "url": "https://disci.unibo.it/en/research/archaeological-missions/archaeological-missions-italy/agrigento-sicily"
+   },
+   {
+    "title": "Baldoni、Scalici、Parello, New researches on Pottery workshops in Akragas（Ocnus 27，2019）",
+    "url": "https://cris.unibo.it/handle/11585/758952"
+   }
+  ]
+ },
+ {
+  "id": "siracusa-verres-athena-doors",
+  "introduced": "2026-12-24",
+  "places": [
+   "錫拉庫薩主教座堂",
+   "Duomo di Siracusa",
+   "Ortigia"
+  ],
+  "title": "總督搬走了門上的金釘：錫拉庫薩的雅典娜神廟",
+  "era": "公元前 5 世紀 – 公元前 70 年 · 錫拉庫薩",
+  "summary": "6/21 行程裡的錫拉庫薩主教座堂，牆裡嵌著一座希臘神廟的石柱。兩千多年前，來管理西西里的羅馬總督把這座神廟搬得只剩牆和門板。",
+  "relation": "我們在這裡",
+  "lookFor": "看教堂的側牆，粗大的多立克石柱半截露在牆外；進到裡面，同一排柱子又從牆的另一面露出來。",
+  "body": [
+   "錫拉庫薩主教座堂的正面是十八世紀的巴洛克，繞到側邊，牆裡卻站著一排粗壯的多立克石柱。那是雅典娜神廟的柱子。一般的說法是，僭主革隆在公元前 480 年打敗迦太基以後，蓋了這座神廟還願。後來的人沒有拆它，只把柱子和柱子之間的空隙砌起來，就成了教堂。",
+   "神廟裡原本有些什麼，我們今天還知道一些，靠的是一場官司。公元前 70 年，西塞羅控告剛卸任的西西里總督維勒斯，把他在島上拿走的東西一件一件寫進訴狀，這座神廟也在裡頭。",
+   "內牆上原來掛著一組畫，畫的是阿加托克利斯王的騎兵作戰。當年羅馬將軍馬塞盧斯攻下這座城，照戰爭的規矩，什麼都可以拿，他卻因為敬神，一幅也沒動。維勒斯來的時候，天下太平，他是來管事的，結果把畫全搬走了，牆面露了出來。另外還有二十七幅，畫著西西里歷代的國王和僭主，也一併不見。",
+   "接著是門。西塞羅說，從來沒有哪座神廟的門，用黃金和象牙做得比這一對更精緻。維勒斯叫人把象牙雕的場景拆下來，拆走蛇髮女妖的臉，連門上又大又重的金釘也拔了。西塞羅說，他看上的不是手工，是分量。那兩扇門留在原地，從此只剩下關門的用處。",
+   "維勒斯連幾根蘆葦長矛也沒放過。那些長矛談不上手藝，唯一稀奇的是長得嚇人，看過一次也就夠了。西塞羅問他，連這個你也要？",
+   "西塞羅是控方，話說得重，不能當成清點貨物的帳冊來讀。不過今晚的連載裡，蜜拉和伊翁也在湖邊查一樁類似的事：東西交給人看管，看著看著就少了。瑪拉婆把陶甕洗過一遍，口沿的凹槽裡還是留了幾粒麥。維勒斯把神廟搬空了，牆還在，柱子也還在，有人記得上面原來掛過什麼。"
+  ],
+  "images": [
+   {
+    "file": "0779 - Siracusa - Duomo - Navata destra - Foto Giovanni Dall'Orto - 22-May-2008.jpg",
+    "caption": "錫拉庫薩主教座堂的右側廊。",
+    "after": 0
+   },
+   {
+    "file": "Siracusa-Duomo01.JPG",
+    "caption": "錫拉庫薩主教座堂。",
+    "after": 5
+   }
+  ],
+  "sources": [
+   {
+    "title": "西塞羅《控維勒斯》二審第四卷 122–125 節（英譯，Attalus）",
+    "url": "https://www.attalus.org/cicero/verres24_3.html"
+   },
+   {
+    "title": "Temple of Athena, Siracusa（Italia.it）",
+    "url": "https://www.italia.it/en/sicily/siracusa/temple-of-athena"
+   },
+   {
+    "title": "Syracuse Cathedral（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Syracuse_Cathedral"
+   }
+  ]
  }
 ]

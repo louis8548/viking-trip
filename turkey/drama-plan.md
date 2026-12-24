@@ -10,16 +10,59 @@
 - 第01週 EP001–007（12/21–12/27）：1rLcjat3alD4Ksw4OEYjHhTOMruRFRT1wsn6MEg7kZfo
 - 第02週 EP008–014（12/28–1/3）：1jlG_puhOfnE-nGYN3rI8wNDeM3mzMStgI3XIz1kxe14
 - 第03週 EP015–021（1/4–1/10）：1m4fuv4OXZFMAuOdhbeBqxEgD-zSMZmw0vlaBrd4vd8Q
-- 第04週 EP022–028（1/11–1/17）：1fCGvf7yM15mb1CGLvC8FSVAzF1rUF62Kw5I0tMVPl84
-- 第05週 EP029–035（1/18–1/24）：1LA1WNE-NarccFv3C3gj2yPKg7QEbPlGg4Du3nZjtW_E
+- 第04週（上）EP022–025（1/11–1/14）：1fCGvf7yM15mb1CGLvC8FSVAzF1rUF62Kw5I0tMVPl84
+- 第04週（下）EP026–028（1/15–1/17）：1Ql48zIVmstLGRnBS14ZhZbf7DITxqOJiMO0SMnu9nyg
+- 第05週（上）EP029–032（1/18–1/21）：1LA1WNE-NarccFv3C3gj2yPKg7QEbPlGg4Du3nZjtW_E
+- 第05週（下）EP033–035（1/22–1/24）：1_-ze156xNWcNDUiGY8dSape3m8vT-3nS9FysiJRStEw
 - 第二季目錄：1wcwk5HfEDp2MtoyK3cHa09PfsPujMZ4EbjFVczEgG2Y
-- 第06週 EP036–042（1/25–1/31）：1-BM05A3LGFLwzIpcXNZKnmYAUk8i5pvsXMIuWjlIHMM
-- 第07週 EP043–049（2/1–2/7）：12yaRq0MetQqcEc6VKmQ2v_jaNPXQLzvYxpc7ljei9WI
-- 第08週 EP050–056（2/8–2/14）：1BB85I7oKElI0cnA6vSopvgpH5vMXKoCvVCcuWvwBZZw
-- 第09週 EP057–063（2/15–2/21）：1ihb-AASVm_Oz9LhguKbB5PpSB2L_e85rVRgBCYLCIHU
-- 第10週 EP064–070（2/22–2/28）：1uA1Bt5KQsTkYILoSByOoBc9p216CU8zbaGXOHSp3t-4
+- 第06週（上）EP036–039（1/25–1/28）：1-BM05A3LGFLwzIpcXNZKnmYAUk8i5pvsXMIuWjlIHMM
+- 第06週（下）EP040–042（1/29–1/31）：1yXjB73ZUJi_XSOWJqlquonM7DC4CsPZdmKSWCKGBREg
+- 第07週（上）EP043–046（2/1–2/4）：12yaRq0MetQqcEc6VKmQ2v_jaNPXQLzvYxpc7ljei9WI
+- 第07週（下）EP047–049（2/5–2/7）：1LowDOd-2vAFwFzz0Xt9tHmK6IBJE9f0h4lGkwuRDD6Y
+- 第08週（上）EP050–053（2/8–2/11）：1BB85I7oKElI0cnA6vSopvgpH5vMXKoCvVCcuWvwBZZw
+- 第08週（下）EP054–056（2/12–2/14）：18mQ3ADLA-UEtwbrz0RgpFfNkrUfLmi5p1W_M_Qb6T1s
+- 第09週（上）EP057–060（2/15–2/18）：1ihb-AASVm_Oz9LhguKbB5PpSB2L_e85rVRgBCYLCIHU
+- 第09週（下）EP061–063（2/19–2/21）：1-ixkxTy6738AbQTgq4egeIY8rvADI57dbStgvo1lvOs
+- 第10週（上）EP064–067（2/22–2/25）：1uA1Bt5KQsTkYILoSByOoBc9p216CU8zbaGXOHSp3t-4
+- 第10週（下）EP068–070（2/26–2/28）：17BDg-KpbZMr0wdoYozWjQMDjMX45Hn3hoAJsvRzdWlo
+- 第三季目錄（EP071–101）：1aORD5VRXNUcVXSw_JTkL-sxfvLuGL37a89WWo_dIFD4
+- 第11週（上）EP071–074（3/1–3/4）：1A2H6RTjMOWno5FiF9hgQddSEiyHkYvwJVU1D6x6y-Eg
+- 第11週（下）EP075–077（3/5–3/7）：1A5bG-acVneRiaFm6lonzHLj1J7ACNnCWmN9kjHM4E4I
+- 第12週（上）EP078–081（3/8–3/11）：1OMvNhk5wvBI_0hBun2mKu4OLltkkFydKijaVDinzOxY
+- 第12週（下）EP082–084（3/12–3/14，待撰寫）：1fZeLmXo5sT56nLSDcnQynwqu5FkX2A607ZDo0xKUDek
+- 第13週（上）EP085–088（3/15–3/18）：10oSQndNesVSPrEVRcSIClayrEFWnG5beMpvq_djIRTg
+- 第13週（下）EP089–091（3/19–3/21）：1wIQcGf4l3xcfL1pfxGRRe-hStR99xzYd32jtgQbzeBY
+- 第14週（上）EP092–095（3/22–3/25）：1FULixvkUoN40f5dkeus5W3Y4qj_mTqc3Z_oAz4iub2A
+- 第14週（下）EP096–098（3/26–3/28）：1GaAvxXKSkZHmXvk0qkKAJS51qeug-EXyeeodrpv2Oms
+- 第15週（上）EP099–102（3/29–4/1）：1YuCQPVUasOWqweGlkgdZofmCA9AMWhQDNVZ7gi1HPEA（跨第三、四季，EP102 屬第四季）
+- 第四季目錄：1AfpAM8pMAvaqUqhbvKNeyZSjeE3swjcct_bg9UfIJSQ
+- 第15週（下）EP103–105（4/2–4/4）：1aXPMjr0Ej-MdJM6op2P_3xEYAOcl9joBfryM5iWuE10
+- 第16週（上）EP106–109（4/5–4/8）：1P-dUUse-TF8lfK03QwfH7o6atmYD_PV1n1oOjZ2aEkY
+- 第16週（下）EP110–112（4/9–4/11）：1DyqbLB1IQNOcPsny3wYSaYDMo6tyx8UB2ZntiAmVrvE
+- 第17週（上）EP113–116（4/12–4/15）：1OBR3fOi5eIfTDlwbUls6zcwbYoM3rkwj_c_YJExdRws
+- 第17週（下）EP117–119（4/16–4/18）：1FPB6tOjzXg2aHnXVB_KIjFxVTf4dxy0AF6IHvY9GhcI
+- 第18週（上）EP120–123（4/19–4/22）：1YopDX1okw6hW3-gK9pRe_zQf3p-9iuJ2nhvLQLPwspc
+- 第18週（下）EP124–126（4/23–4/25）：1Whu2qE5eXgZ8NtCWHnEopXtx2SVoQ_GFv-7xKhcpgKE
+- 第19週（上）EP127–130（4/26–4/29）：1tGd5KsDSwdChPCFwUMdGk9UsQmVvXPDHx7BJcTX6FXU
+- 第19週（下）EP131–133（4/30–5/2）：1O7ysDY48NPq4vhTUVH6ToQdYiS5i3HnXXJcaMiYwk_c
+- 第20週（上）EP134–137（5/3–5/6）：16xv9F7rtVNU2z2A1aPyYfaDnppSPNKXKYhnzxK-AwWo
+- 第五季目錄：17loiZTxV7mHE2AhfugDCHvQ6IuEZUmWZcyC6Ur3Bra4
+- 第20週（下）EP138–140（5/7–5/9）：1Xm4G5WqCPCVH54VI7xuoRPwU0FJ9B691sDyGzBnBXHM
+- 第21週（上）EP141–144（5/10–5/13）：1squAXywrI7uiFaEuugE0WCScW_ra8poPydam1vtWrRc
+- 第21週（下）EP145–147（5/14–5/16）：10CULfIVYoJZVr7KpMEKLFnpeTha-mbdwf7o_frkLFL8
+- 第22週（上）EP148–151（5/17–5/20）：1eicZYpKFXVsvA14r5f-2Cg4UiK2nYdAWjBYS9sP_qm8
+- 第22週（下）EP152–154（5/21–5/23）：1NGkEHcsqEiXiqAo7BVyEICuKFeMQwKvc-yubWX1FaBI
+- 第23週（上）EP155–158（5/24–5/27）：1_-OVy-JspT0YZi7xlKk4L_pWJR3AOFC0BSaKxy5lWNQ
+- 第23週（下）EP159–161（5/28–5/30）：11jeT3NDyFURFZkIGrOqNJkQg4D6M1cQXxE7gDp9FTQM
+- 第24週（上）EP162–165（5/31–6/3）：1HQuK2Uzw1mk6X3D5qv1YZtQdtVZZHt62A92v6YCLj_M
+- 第24週（下）EP166–168（6/4–6/6）：1quAsI7-XrziTNbJCvIPJbODwDUg-Gg_VIqBcSfhIfuQ
+- 第25週（上）EP169–172（6/7–6/10）：1S9OTkHRGpz88A1bci44iP4KOthUOpFjpQ9JzEEBkkC8
+- 第六季目錄：17S5heZ2U9hhQEf7kPeUzMLMJOBwzMfyJ1z4hs7bTJOQ
+- 第25週（下）EP173–175（6/11–6/13）：1OZgkiNEiIWLVoRTtw7qoypNpa2mocvusl2M3NhNm8Oc
 - 權限：土耳其資料夾與其中文件都是「知道連結的任何人可編輯」（Yi Ru 2026-12-20「文件可以開放權限編輯」）；新文件放進資料夾即繼承。
-- 第11週起的週文件：每週一建立（第三季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
+- 上／下冊（Yi Ru 2026-12-22：「共用文件 可參考 冰與王冠 形式（分上下）如果字數太多的話」「且開放編輯權限」）：上冊收週一到週四四集，下冊收週五到週日三集，兩冊開頭互相連結。第01–03週維持一份；第04週起分冊。第11週起一週七集寫滿約七萬五千字以上，建立時就直接分上、下兩份，放進土耳其資料夾並確認「知道連結的任何人可編輯」。
+- 找文件一律依集數對上面清單的 EP 範圍，不能只看週次：每天上架、檢視、備稿都讀寫該集所在的那一冊（例：EP025 在第04週上冊，1/15 的 EP026 在下冊）；每週一定稿、指令檔與數存稿時，「本週週文件」指上、下兩冊都要。某集在一冊裡找不到，先查另一冊，不可當成沒人交稿而重寫或另建文件。
+- 第26週起的週文件：每週一建立（第七季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
 - 同一資料夾裡的 IMG_*.HEIC／JPG 是 Yi Ru 的旅遊照片，不要動。
 
 ## Yi Ru 的指示（2026-12-20）
@@ -379,9 +422,20 @@ Yi Ru 2026-12-20 在本專案重貼同一份清單（不重複、性行為過程
 ## 例行工作
 - 每週一 06:00（Yi Ru 2026-12-20 原訂每天，12-21 同意改每週一次）：更新 /mnt/project-files/turkey/鬱金香與王冠-ChatGPT-Gemini指令.md，改成下一個週一要寫的那週（連結、EP 範圍、大綱重點、伏筆、該季時代細節、與本週有關的新規則或參考資料），成人尺度與修改規矩不得放寬。
 - 每週一 10:00：讀總目錄與本週週文件，把 ChatGPT、Gemini 的稿綜合成定稿；缺的由 Claude 寫；建立下兩週還沒有的週文件；從 EP001 起整部檢視；回報。
+- 當天的集數可能白天就依 Yi Ru 指示提前上架。每晚上架前先 pull，看 drama.json 是否已有當天的 EP 號、stories.json 是否已有當天日期：已有就不重複上架、不加第二則歷史故事，也不提前放次日的集數，其餘檢視與檢查照做。
 - 每天 18:23 起：先從 EP001 起從頭檢視並修正，再於 20:00 前把當天一集放進 drama.json 並 push；加一則歷史故事；外部稿存量不足兩週時才補備稿到今天＋14 天（每晚最多補 2 集）；網站靜態檢查（node --check、JSON）每天做，本機 Playwright 檢查（每個分頁 1280 與 390 寬、?view= 唯讀與 &noalbum=1、共同編輯區塊）只在 turkey/ 有 drama.json、stories.json 以外的改動時與每週日做；回報。
 
 ## 上架與修正紀錄（新的寫在最上面）
+- 2026-12-24 18:27：晚間從頭檢視。EP004 與今天的歷史故事中午已上架，今晚不重複上架。從 EP001 讀到 EP006，修 14 處，週文件與網站（EP001、EP002）已同步。EP001 三處（「解了卦」改「解了夢」；赫克托是坐在議事小廳裡聽的，不在門口；覆命改正午，國王才能枯坐一個下午、傍晚掛白布）；EP002 六處（軍官口中的「父王」改「國王」、得伊福玻斯是異母弟弟不稱「親弟弟」、「娘家」改「舅父家」、木梳、爹娘、拉弓用詞）；EP005 一處（伊尼亞斯賽跑名次前後不合）；EP006 四處（俄諾涅是躲在泉水邊岩石後面聽見的，不是柳樹後面；國王在人前哭的次數補上認回帕里斯那天；安特諾爾稱「國王」不稱「陛下」兩處）。EP003、EP004 未動。週文件已撰稿連續到 EP084，不備稿。網站檢查：靜態檢查與電腦、手機兩種寬度的畫面檢查都沒有錯誤；照片與外部圖片在檢查環境載不進來，圖片顯示未確認。
+- 2026-12-24 12:45：依 Yi Ru「網站現在可先校稿並上傳」，今天提前上架 EP004〈金蘋果〉（正文 10,254 字，第01週定稿，非代筆）與歷史故事〈查士丁尼的金蘋果：聖索菲亞門外的銅騎士〉（places 對聖索菲亞）。今晚不必再上架，EP005 仍是 12/25 20:00。從 EP001 讀到 EP005，修 20 處，週文件已同步：EP004 十八處（評判在早上、下山在傍晚，中間補帕里斯在泉邊坐到牛群走散；俄諾涅發誓一場兩人的站位；阿格勞斯早知牛被挑中卻瞞著；爭吵改在牧屋；舉手一段前後不合；襁褓是裹著孩子遞出去的；土耳其民間傳說與荷馬行數的說法等）；EP005 兩處（管事菲洛轉述牽牛那天的話，對上 EP004）。EP001–003 未動，與網站一致。靜態檢查與本機 1280／390 畫面檢查無錯誤。
+- 2026-12-23 18:30：上架 EP003〈阿波羅的吻〉（正文 10,616 字，第01週定稿，非代筆）與歷史故事〈希拉波利斯：阿波羅神廟旁的冥界入口〉（places 對希拉波利斯、棉堡石灰華梯田）。從 EP001 檢視到 EP005，修 21 處，週文件已同步，EP001、EP002 網站同步。EP001 五處（小廳人數、稅官與希臘英雄同名故刪名、投石機、日出方位、春天的無花果）；EP002 八處（公牛站著吃草、野核桃、春天沒有鮮無花果與石榴、競技日期改「二十來天後」以對上 EP004 的「再過十來天」、牽牛時間、赫卡柏手指的方向）；EP003 三處（指走廊、「我的弟弟」、吐唾出處改為塞爾維烏斯注）；EP004 三處（管事到的時間、王后的話、美利亞喪子在前一年冬天）；EP005 兩處（二十來天前、宴席石榴）。外部存稿見總目錄。
+- 2026-12-22 21:12：依 Yi Ru 的「剩餘修改清單」（151 項）改完 EP003–021 週文件；EP001、EP002 未動。只有三項沒有整條照改：EP006-2、EP006-3 先前已改好，EP006-9 部分採用。各集字數達標，都還沒上架，網站不需同步。細節見總目錄審查紀錄。
+- 2026-12-22 20:56：上架 EP002〈伊達山的少年〉（約 14,000 字，第01週定稿，非代筆；排程中斷，晚約一小時）與歷史故事〈卡帕多奇亞：拿馬繳稅的高原〉（places 對格雷梅、烏奇薩、阿瓦諾斯）。正文未動，史實對照刪「與毒箭」以對上 10:55 的修改，週文件同步。從 EP001 檢視到 EP004；EP003–021 由另一方依清單修改，這次不動。外部存稿到 EP021，不備稿。網站：靜態檢查通過，Playwright 1280／390 各分頁與唯讀、noalbum 檢查無錯誤。
+- 2026-12-22 16:15：依 Yi Ru 指示，第04–10週週文件分上、下冊，清單補上七份下冊；加「依集數找冊別」規則，第11週起字數多的週文件建立時就分冊。每天上架與每週定稿都讀本檔清單，不必另改。
+- 2026-12-22 16:12：依 Yi Ru 兩則清單改 EP003–007 劇情漏洞四十三處（EP003 九、EP004 十、EP005 八、EP006 八、EP007 八），全部處理。EP007 場次順序改為二長老的航線（出航前三天）、三王后的庫房（前一天）、四兄長的誓言（前一晚）；EP007 附錄年齡加一歲。各集字數仍達標，都還沒上架，網站不需同步。細節見總目錄審查紀錄。
+- 2026-12-22 11:16：依 Yi Ru「你決定，重點是劇情合理，語句通順」收尾：EP004 管事日期對上 EP002（前幾天挑中、再過十來天競技）、公牛只輸過阿瑞斯變的那一回、「和兄弟們長得不一樣」改「不像爹也不像娘」、阿格勞斯朝西北方（王城）說話；EP007 查三車銅那段改為船已出海、出航改吹北風；EP016 得伊福玻斯不再記得已應驗的預言（蛇與狗改為還沒塌的望樓），守住 EP014 的詛咒規則。小王子譯名全劇統一用「阿斯提阿納克斯」，不用「阿斯堤」。各集字數仍達標，都還沒上架，網站不需同步。
+- 2026-12-22 11:06：依 Yi Ru 指定改 EP003–021 跨集八件（只改這八件）：阿斯提阿納克斯年紀統一（第三年五歲、第六年八歲、第十年十二歲）；安德洛瑪刻娘家遇害以 EP016 馬夫當著赫克托報信為準（EP003、EP020、EP021 跟著改，EP021 刪去底比斯逃出的女人，兄弟有長有幼改稱「七個兄弟」）；EP018 酒窖「弟弟」改「二哥」；EP021 攔赫克托的改波呂達馬斯；EP016 補俄諾涅的刀傷草藥包；EP019 回應豹皮「毛朝外」、EP017 老槳手指上的綠繩與克律塞斯收到的鞋；EP014 詛咒規則（旁人不記得是卡珊卓說的）；EP003–007「像」比喻各刪約一半、刪預告結局句、補衝突戲。各集正文仍達標，EP001–002 未動，網站不需同步。細節見總目錄審查紀錄。
+- 2026-12-22 10:55：依 Yi Ru 指定改 EP002 五處（第九場結尾、俄諾涅預見不說破、內庫問答、卡珊卓繞北門、左臂舊傷），今晚以本版上架。
 - 2026-12-21 18:32：上架 EP001〈赫卡柏的噩夢〉（約 15,000 字，第01週定稿，非代筆）與歷史故事〈博斯普魯斯：母牛游過的海峽〉（places 對 4/10 艾米諾努）。上架前從頭檢視 EP001、EP002：EP001 修 18 處（季節改暮春以配合春天的葬禮競技、阿爾刻是墨拉斯之妻、議事小廳兩兄弟座位、雙生子赫勒諾斯、國王四十歲不稱老王、知情者範圍、套語），EP002 修 5 處（重複句、成親時間、鑰匙位置、盛夏、套語），週文件已同步。外部存稿到 EP014（第02週 12/21 18:30 已交），Claude 不備稿。網站：靜態檢查通過；index.html 昨日有改動，做了 Playwright 1280／390 各分頁與唯讀、noalbum 檢查，無錯誤（測試 view id 需 20 字以上才會進唯讀模式）。
 - 2026-12-21 12:50：第01週 EP001–007 定稿（ChatGPT 未交；EP001–002 以 Gemini 代筆稿綜合定稿並修出戲詞與時序，EP003–007 由 Claude 代筆，各集字數達標並全週回讀）。統一時間線：赫西俄涅被擄距今五十年、春祭與葬禮競技同一春天、冬宴後第二年春天出航。記憶點表補赫勒諾斯、阿爾刻、特阿諾、波呂達馬斯、埃特拉、阿格勞斯與美利亞。第02–10週週文件已有大綱，備稿到 1/4 EP015 以後；ChatGPT／Gemini 指令檔改為 12/28 寫第02週。網站 drama.json 由每晚 20:00 上架（今天的 EP001 未提前放進公開 repo）。
 - 2026-12-21 11:52：依 Yi Ru「每天網站上架故事前還是重頭檢視故事，有問題可修改好了」，每日例行改回上架前從 EP001 從頭檢視，開始時間提前到 18:23。指令檔每週一更新、網站畫面檢查有改動時＋週日，維持不變。
