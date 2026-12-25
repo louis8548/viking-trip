@@ -939,5 +939,52 @@
     "url": "https://www.italiamedievale.org/portale/larte-decorativa-le-iscrizioni-arabe-nei-monumenti-arabo-normanni-sicilia/?lang=en"
    }
   ]
+ },
+ {
+  "id": "monreale-romanus-marmorarius",
+  "introduced": "2026-12-26",
+  "places": [
+   "王室山主教座堂",
+   "Duomo di Monreale, Monreale",
+   "Monreale"
+  ],
+  "title": "石匠把名字刻在柱頭上：王室山迴廊的羅馬努斯",
+  "era": "十二世紀晚期 · 諾曼西西里王國",
+  "summary": "6/24 行程裡的王室山迴廊，兩百多根柱子頂著一圈柱頭。國王把自己刻了上去，有一位石匠也把自己的名字刻了上去。",
+  "relation": "我們在這裡",
+  "lookFor": "先到西側走廊找國王捧著教堂模型的那個柱頭，再繞到北側走廊，抬頭看柱頭上方那一層石塊的側邊，找一行拉丁文刻字。",
+  "body": [
+   "王室山主教座堂旁邊的迴廊是正方形的，一邊長四十七公尺。每一邊有二十六個尖拱，底下是成對的大理石柱，全部加起來兩百多根。柱子頂端的柱頭刻滿了樹葉、鳥獸和聖經故事，繞著走一圈，脖子會先累。",
+   "西側走廊有一個柱頭，刻的是出錢的人。國王威廉二世捧著一座小小的教堂，有天使在旁邊幫著托，要獻給聖母懷裡的孩子。那座小教堂就是我們走進去的這一座。",
+   "北側走廊也有一個柱頭，外形沒有那麼起眼，上方的石塊側邊卻刻著一行拉丁文：「Ego Romanus filius Costantinus marmorarius」。意思是，我，羅馬努斯，君士坦丁之子，大理石匠。導覽資料多半說它是北側的第十二個。",
+   "這行字的文法有點毛病。照規矩，「君士坦丁之子」的父親名字要變格，他沒有變，直接照平常的寫法刻了上去。也有人想過，Romanus 會不會是「羅馬人」的意思，不過研究者多半認為那就是他的名字。",
+   "早年有人看見這個簽名，就把整座迴廊都算成羅馬努斯的作品。後來的學者不同意。迴廊的柱頭風格差別很大，應該有好幾批工匠先後做過，他們可能來自義大利南北各地，也可能來自法國南部。羅馬努斯是其中一個。別的人叫什麼名字，今天已經不容易知道了。",
+   "這一集的連載裡，黛拉把一把修坯的小骨刀借給妹妹，說等她修出頭一隻刻了自己記號的壺，再拿來還。羅馬努斯的師傅當年跟他說過什麼，沒有人記下來。他刻完那個柱頭，倒是把自己和父親的名字都留在上面了。"
+  ],
+  "images": [
+   {
+    "file": "Dubbelzuil in kruisgang van het Monastero dei Benedettini, Monreale Detail reliëf Willem II van Sicilië geeft kloosterkerk van Monreale aan Maria, GD012754.jpg",
+    "caption": "王室山迴廊西側的柱頭，國王威廉二世獻上教堂。石匠羅馬努斯的刻字在北側另一個柱頭上，這張照片裡看不到。",
+    "after": 1
+   }
+  ],
+  "sources": [
+   {
+    "title": "CENOBIUM 計畫：王室山迴廊北側柱頭 N19Sh18 與石匠刻字",
+    "url": "https://cenobium.isti.cnr.it/monreale/capitals/N/N19Sh18"
+   },
+   {
+    "title": "CENOBIUM 計畫：王室山迴廊總說",
+    "url": "https://cenobium.isti.cnr.it/monreale"
+   },
+   {
+    "title": "西西里大區文化遺產局《寶藏地圖》第 20 冊（義大利文 PDF）",
+    "url": "https://www2.regione.sicilia.it/beniculturali/dirbenicult/info/pubblicazioni/lemappedeltesoro/le_mappe_del_tesoro/volume%2020%20ITA%20low.pdf"
+   },
+   {
+    "title": "王室山本篤會迴廊（Monreale Tour，義大利文）",
+    "url": "https://www.monrealetour.it/chiostro-dei-benedettini-monreale/"
+   }
+  ]
  }
 ]
