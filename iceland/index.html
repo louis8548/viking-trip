@@ -1716,8 +1716,8 @@ function renderLatestStory(){const P=$('#latestStory');const st=[...STORIES].sor
    <div class="row">${ls.slice(0,3).map(l=>`<span class="chip" style="cursor:default"><b class="num" style="color:var(--gold)">DAY ${l.i+1}</b>${esc(l.it.name)}</span>`).join('')}<button class="btn sm gold" data-story="${esc(st.id)}" style="margin-left:auto">讀這個故事</button></div>`}
 function openStory(id){ui.stview='story';saveUI();renderStories();if(location.hash!=='#stories')location.hash='#stories';
   setTimeout(()=>{const el=document.getElementById('story-'+id);if(!el)return;const d=el.querySelector('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},80)}
-/* 每天的新集數、歷史故事與番外可以提早上傳，台灣時間當天 20:00 才顯示；頁面開著時，時間一到會自動換上 */
-const airTime=x=>Date.parse((x.introduced||'')+'T20:00:00+08:00');
+/* 每天的新集數、歷史故事與番外可以提早上傳，台灣時間當天 20:00 才顯示；要改公開時間的那一篇加 airAt（含時區的 ISO 時間）。頁面開著時，時間一到會自動換上 */
+const airTime=x=>Date.parse(x.airAt||(x.introduced||'')+'T20:00:00+08:00');
 const aired=x=>!(airTime(x)>Date.now());
 let ALL_STORIES=[],ALL_DRAMA=[],airTimer=0;
 function applyAired(){STORIES=ALL_STORIES.length?ALL_STORIES.filter(aired):STORIES;DRAMA=ALL_DRAMA.length?ALL_DRAMA.filter(aired):DRAMA;armAired()}
