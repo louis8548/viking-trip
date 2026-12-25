@@ -507,5 +507,63 @@
     "url": "https://guidetoiceland.is/travel-iceland/drive/budakirkja-church"
    }
   ]
+ },
+ {
+  "id": "hofskirkja-oraefi",
+  "introduced": "2026-12-26",
+  "airAt": "2026-12-26T01:00:00+08:00",
+  "places": [
+   "Hofskirkja",
+   "霍夫草頂教堂"
+  ],
+  "title": "荒地上的草頂教堂：被火山抹掉，又蓋回來的霍夫",
+  "era": "1343 年最早的紀錄 · 1362 年火山爆發 · 1883–1885 年蓋成今天的樣子",
+  "summary": "8/19 傍晚，我們去看了一座屋頂長草的小教堂。它最早的紀錄寫於 1343 年，十九年後，背後那座冰川底下的火山爆發，整個教區都沒有了。",
+  "relation": "我們在這裡",
+  "lookFor": "翻 8/19 傍晚的照片，先看屋頂和旁邊的草地是不是連成一片，再看教堂四周：那些隆起的小草丘不是地形，是墳。",
+  "body": [
+   "8/19 傍晚五點半，去冰河湖之前，我們在霍夫停了一下。教堂小得像從地裡長出來的，兩側是石牆，屋頂鋪著草皮，長約十公尺，寬不到五公尺。四周的草地一丘一丘地隆起，底下是一代一代的村民。",
+   "現存最早提到這裡有教堂的文件，寫於 1343 年。教堂獻給聖克萊孟，傳說中這位早期的教宗被人綁上船錨，丟進黑海，後來成了水手的主保聖人。那時候的霍夫不窮，教堂名下有好幾座農莊的產業，規定要住一位神父和一位執事。這一帶叫「小赫拉德」（Litlahérað），意思是「小地方」，估計有三、四十戶農家。",
+   "十九年後，1362 年，教堂背後的冰川底下，火山炸開了。火山灰一路飄到西歐，洪水從冰川上沖下來，海上漂滿浮石，船幾乎開不過去。一部冰島編年史留下一句話，大意是：霍夫和勞濟萊屈爾兩個教區，全部滅絕。",
+   "過了四十多年，才有人搬回來。回來的人沒有再用舊名字。他們把這裡叫做「厄賴維」（Öræfi），荒地的意思。連那座火山，也改叫厄賴維冰川（Öræfajökull）。",
+   "名字叫荒地，日子還是得過。人們在同一個地方又有了教堂。我們看到的這一座，是木匠保羅·保爾松（Páll Pálsson）在 1883 到 1885 年蓋的，照著老辦法：木頭做骨架，石頭砌牆，草皮蓋頂。門上的鎖和鉸鏈，出自霍夫的鐵匠索爾斯坦·吉蘇拉松（Þorsteinn Gissurarson）。大家給他取了個外號，叫「工具」。",
+   "在那之後，新教堂改用木板，再後來改用水泥，一般認為這是冰島最後一座照老式樣蓋的草頂教堂。到了二十世紀中葉它也快撐不住了，教區把它交給國家博物館，條件是博物館得修好它，而且要讓它繼續當村裡的教堂。1953 到 1954 年，工人把它拆開，再重新蓋起來。",
+   "這地方有多偏，看路就知道：東西兩邊都是冰川河，1974 年沙原上的橋通了，環島公路才接起來。我們開車幾十分鐘的路，從前的人得騎馬涉水。",
+   "《熔岩與王冠》第十一集裡，老抄經師芬坦在燒毀的石屋前問，世上難道真的沒有一寸清淨之地了嗎？霍夫的人沒有回答過這個問題。他們只是給這裡取名叫荒地，然後把教堂蓋回來。"
+  ],
+  "images": [
+   {
+    "file": "Hofskirkja, Öræfi.jpg",
+    "caption": "霍夫草頂教堂（8/19 我們在這裡）。",
+    "after": 0
+   },
+   {
+    "file": "Nice Place to Rest Forever - Flickr - iSamNC.jpg",
+    "caption": "霍夫教堂的墓園。",
+    "after": 4
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hofskirkja á Öræfum（冰島國家博物館）",
+    "url": "https://thjodminjasafn.is/en/soguleg-husasofn/hofskirkja-a-oraefum"
+   },
+   {
+    "title": "S. Thorarinsson, The Öræfajökull Eruption of 1362（冰島自然史研究所）",
+    "url": "https://utgafa.natt.is/Acta-Naturalia-Islandica/Acta-Naturalia-Islandica-II-2.pdf"
+   },
+   {
+    "title": "Öræfajökull（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/%C3%96r%C3%A6faj%C3%B6kull"
+   },
+   {
+    "title": "Hofskirkja Turf Church in Öræfi（Guide to Iceland）",
+    "url": "https://guidetoiceland.is/connect-with-locals/regina/hofskirkja-turf-church-in-oeraefi-in-south-east-iceland-the-youngest-one"
+   },
+   {
+    "title": "Clement of Rome（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Clement_of_Rome"
+   }
+  ]
  }
 ]
