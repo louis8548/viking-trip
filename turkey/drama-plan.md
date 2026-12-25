@@ -59,10 +59,21 @@
 - 第25週（上）EP169–172（6/7–6/10）：1S9OTkHRGpz88A1bci44iP4KOthUOpFjpQ9JzEEBkkC8
 - 第六季目錄：17S5heZ2U9hhQEf7kPeUzMLMJOBwzMfyJ1z4hs7bTJOQ
 - 第25週（下）EP173–175（6/11–6/13）：1OZgkiNEiIWLVoRTtw7qoypNpa2mocvusl2M3NhNm8Oc
+- 第26週（上）EP176–179（6/14–6/17）：1LsV1uhZwJJzEqu_BBMaSC79iBVgtdPFsVUZmyPTt__I
+- 第26週（下）EP180–182（6/18–6/20）：1Q2kMXGkmdeayhxMB4bITMgIpNPrIUugmKwndOiMSNYE
+- 第27週（上）EP183–186（6/21–6/24）：1LKINYy4bA43Nr5Q-3fq_3rUEsiSjp7rtH0AWY_SHFR8
+- 第27週（下）EP187–189（6/25–6/27）：1Y6C0qSVdhC1EkoFJ8B6VqoRTuZpoFd32iX76ef1lbQU
+- 第28週（上）EP190–193（6/28–7/1）：1bWJPj9dqfRr-kPoao-qMPMiD_yXsLRnJCc1SErvGNrM
+- 第28週（下）EP194–196（7/2–7/4）：1WktJ1WHxr2fD3HSY2-asdGMdqEOwiEBDBefBiZKwTWw
+- 第29週（上）EP197–200（7/5–7/8）：1Yeu64bqKNsKtJFGVX0Cj6J-qX6JwJggKJSi_XPSuUkc
+- 第29週（下）EP201–203（7/9–7/11）：1PS-6UB78FMoX7U1gQcg0HKjN_Pp4kX2LWEYb9uASKjI
+- 第30週（上）EP204–207（7/12–7/15）：1_43KvjHQo8w4LkrdZgKFam2qyC5DGDX7QodfdDvtnnI
+- 第七季目錄：1KOyBgey7BKDb5bVmG-RUtpgXA9ADbOSd2I7HjUinoBU
+- 第30週（下）EP208–210（7/16–7/18，EP208 屬第六季、EP209–210 屬第七季）：1biFL2yo-VupDlxtwK7SCOVqgczgX_GJWB7w-xSnWiCM
 - 權限：土耳其資料夾與其中文件都是「知道連結的任何人可編輯」（Yi Ru 2026-12-20「文件可以開放權限編輯」）；新文件放進資料夾即繼承。
 - 上／下冊（Yi Ru 2026-12-22：「共用文件 可參考 冰與王冠 形式（分上下）如果字數太多的話」「且開放編輯權限」）：上冊收週一到週四四集，下冊收週五到週日三集，兩冊開頭互相連結。第01–03週維持一份；第04週起分冊。第11週起一週七集寫滿約七萬五千字以上，建立時就直接分上、下兩份，放進土耳其資料夾並確認「知道連結的任何人可編輯」。
 - 找文件一律依集數對上面清單的 EP 範圍，不能只看週次：每天上架、檢視、備稿都讀寫該集所在的那一冊（例：EP025 在第04週上冊，1/15 的 EP026 在下冊）；每週一定稿、指令檔與數存稿時，「本週週文件」指上、下兩冊都要。某集在一冊裡找不到，先查另一冊，不可當成沒人交稿而重寫或另建文件。
-- 第26週起的週文件：每週一建立（第七季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
+- 第31週起的週文件（第26–30週與第七季目錄已於 2026-12-26 依 Yi Ru「可先建立第21-30週正式冊」建好）：每週一建立（第八季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
 - 同一資料夾裡的 IMG_*.HEIC／JPG 是 Yi Ru 的旅遊照片，不要動。
 
 ## Yi Ru 的指示（2026-12-20）
