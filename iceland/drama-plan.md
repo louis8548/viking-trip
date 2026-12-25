@@ -27,6 +27,28 @@
 - 第17週 EP097–098：1uzHCbELtl3WPS5EGRqE1pfmNWvOlb-f449DgD8zQHEI
 - EP063–100 初稿由 Claude 依 Yi Ru 12/22 指示寫好（例外，不影響「Claude 不撰新稿」的規矩）；ChatGPT／Gemini 從 EP101（2027-03-26，第18週）接寫。
 - 第18週 EP099–103（S4）：1zzwRyIP4X8lmv9UDV_0OHFflLyB7Ehx40AVIRAt5cps；第19週：12VtNB-WxSbZcFmHGwAybuvrORqN6wiUpUdDpLxDeXBY；第20週 EP111–117：1qV5g0hfJGS8ffKfpahAZ_QJxE8lmGXlbROznoyIid7Y
+- 第21–30週（Yi Ru 12/26 要求先開；都開放編輯，每集先放「（待撰寫）」標題，寫稿時補集名，不要另開）。七集的週與季終週都分上／下；跨季的週依季分開：
+- 第四季（目錄同上）
+  - 第21週（上） EP118–121（4/12–4/15）：1deZvAEItd_V0GiLeiiQE-gvqjfV0A6-10hI9tGGA09U
+  - 第21週（下） EP122–124（4/16–4/18）：10kdDVv2EmEgSHr2JJbO_FgcsrKb-v6G-59KGaJ1ugaM
+  - 第22週（上） EP125–128（4/19–4/22）：1vsdC23RPUFHW2qUMfdLt7il6gojPfWJoC6JgWu3gQDc
+  - 第22週（下） EP129–130（4/23–4/24，季終）：1PAPbwDeTaBKAaGW1ck0JbEqDR9Wh8UdFR230CZgzBKk
+- 第五季目錄：1XSRCqhhf6YeKvALEGhQBzOX-32-bn1IZGJrJS3_SmyY
+  - 第23週 EP131（4/25）：19TpekFwZMl_dEJJ6zCHgBfS6NwrEm5gOsnI3BDZDcCk
+  - 第24週（上） EP132–135（4/26–4/29）：1Iww0r_z25xVFrg3it7SoMRC5Mx8wbonzv79FJFAPPFg
+  - 第24週（下） EP136–138（4/30–5/2）：1j6VEtCZNm6QEUkKhXYV-QGxs0gkaeQx0tEZtHlVPpEM
+  - 第25週（上） EP139–142（5/3–5/6）：1fePnlmCSgMcYZmVGew5mB4_-eAoSwEAroGU_Fu24iQQ
+  - 第25週（下） EP143–145（5/7–5/9）：1FYh9IGaaWv_gduxtbCWPUQq3jhbyI53jtKV3iLaSHgc
+  - 第26週（上） EP146–149（5/10–5/13）：1rLSy2XIwtdbFwl4sIn7qkJwIsqHxXnLDpwjRPC_sm_U
+  - 第26週（下） EP150–152（5/14–5/16）：1ikydQeZ19GtSfViJ4XF7kjFt3Wl9hrphMsr7enGi-5M
+  - 第27週（上） EP153–156（5/17–5/20）：12DHOLAQ1zTE4GkP6lCNAoEsbPKgR0n-3fpVMOTkNE0g
+  - 第27週（下） EP157–159（5/21–5/23）：1cz4KkCATudcn_9w0848ZhjhPGqXoyL4ohq0vW28mPZo
+  - 第28週（上） EP160–162（5/24–5/26）：1TMh7vJfyPUxbqGl40zqrIAYWhd_3FOyHGbYKLQUAlRA
+  - 第28週（下） EP163–164（5/27–5/28，季終）：1TCS_9Q2KPsXeEq2wKxBb61ecd7g8LZIxBZqSNJ32hLM
+- 第六季目錄：1wHATmm_2UelJIMj671vfIptfeE4KWt82SmSDwsJZyN8（第31–34週之後再開）
+  - 第29週 EP165–166（5/29–5/30）：1YQyrNs15J5aUxJnzk5pTknvtxs_g2WRQtTtfSo41mFs
+  - 第30週（上） EP167–170（5/31–6/3）：1z4bY9sjQQeogXoe3pJehKLXSA0nTlgGhUpasEdNZfbs
+  - 第30週（下） EP171–173（6/4–6/6）：12AaCWaJ53LivXRwBNak19bn9ptWLC-WX8xjoAMJyQmQ
 - 之後的週文件從週一開始、最多七集；新季先開季目錄。
 週文件格式：H1 週名、「返回第一季目錄」連結、每集 H2「EPxxx｜YYYY-MM-DD｜集名」、場次 H3「一、…」、最後 H3「附錄」（下集預告、人物關係、史實對照、歷史冷知識、和這趟旅程的連結）。**週文件是正文正本**；網站以週文件最新定稿為準。
 
