@@ -951,5 +951,46 @@
       "file": "Briksdalsbreen, 2011 August.jpg",
       "caption": "2011 年 8 月的布里克斯達爾冰川，冰舌已退到冰湖後方的岩坡上"
     }
+  },
+  {
+    "id": "gudbrandsjuvet-outlaw",
+    "introduced": "2026-12-26",
+    "title": "古德布蘭峽谷：一個新郎從五公尺寬的岩縫上跳了過去",
+    "era": "傳說：1500 年代；觀景步道與咖啡館：2010 年完工",
+    "summary": "瓦爾達爾河谷裡，瓦爾多拉河從一道只有五公尺寬的岩縫裡擠過去。當地從 1500 年代流傳一個故事：一個叫古德布蘭的男人帶著剛娶的新娘逃跑，被人追到這裡，從最窄的地方跳了過去，從此成了法外之人。",
+    "body": [
+      "古德布蘭峽谷（Gudbrandsjuvet）在瓦爾達爾（Valldal）往精靈之路方向的 63 號公路旁，位在瓦爾達爾河谷（Valldalen）裡。瓦爾多拉河（Valldøla）到了這裡，被兩側岩壁夾成一道只有約 5 公尺寬、約 20 到 25 公尺高的窄縫，河水從縫裡硬擠下去。幾千年來，水流帶著石頭在岩床上打轉，磨出一個又一個很深的壺穴，岩壁也被磨成一道道彎曲光滑的紋路。觀光局的介紹還說，水面以下的深度，和水面以上的峽谷高度差不多。",
+      "峽谷的名字來自一個 1500 年代就流傳的故事。傳說有個叫古德布蘭（Gudbrand）的男人，帶著剛娶進門的新娘逃跑，憤怒的追兵一路追來。他跑到峽谷最窄的地方，縱身一跳，跳到了對岸，才逃過一劫。可是他也因此被宣告為法外之人，下半輩子都住在峽谷上方一條支谷裡的石屋。那條支谷，到今天還叫古德布蘭谷（Gudbrandsdalen）。至於新娘有沒有跟著他跳過去，故事從來沒有交代。",
+      "「法外之人」在古代北歐是很重的懲罰。被判了這個罪，等於被趕出整個社會的保護：誰都不能收留他，就算有人殺了他，也不必賠償。很多傳說裡的逃亡者，最後都躲進山谷深處，自己搭石屋、自己找吃的，古德布蘭的故事也是這樣收尾。",
+      "今天要看這道岩縫，不用再冒險。挪威國家觀光公路請建築事務所 Jensen & Skodvin 設計了一組步道和觀景台，2010 年完工：從停車場有一座約 80 公尺長、坡度連輪椅都能走的橋，往下接到一座像花環一樣貼著地形彎繞的觀景平台，平台盡頭是用玻璃和混凝土蓋的咖啡館，就在河邊。站在平台上，腳底下就是轟隆作響的水。"
+    ],
+    "places": [
+      "古德布蘭峽谷",
+      "Gudbrandsjuvet",
+      "瓦爾達爾",
+      "Valldal",
+      "瓦爾多拉河",
+      "Valldøla"
+    ],
+    "relation": "6/15 下午 14:20 從艾茲達爾渡輪過來後，在往精靈之路的路上停古德布蘭峽谷步道。",
+    "lookFor": "站上觀景台後，找找峽谷最窄的那一段，想像一個人從這頭跳到那頭要跨多遠。再往下看河床，那些圓圓的深坑就是被水和石頭磨出來的壺穴。",
+    "sources": [
+      {
+        "url": "https://www.visitnorway.com/listings/gudbrandsjuvet/18865/",
+        "title": "Visit Norway · Gudbrandsjuvet"
+      },
+      {
+        "url": "https://www.nasjonaleturistveger.no/en/routes/geiranger--trollstigen/gudbrandsjuvet/",
+        "title": "Norwegian Scenic Routes · Gudbrandsjuvet"
+      },
+      {
+        "url": "https://www.nasjonaleturistveger.no/en/our-designers2/architects/jensen--skodvin-arkitektkontor/",
+        "title": "Norwegian Scenic Routes · Jensen & Skodvin Arkitektkontor"
+      }
+    ],
+    "image": {
+      "file": "Gudbrandsjuvet waterfalls.jpg",
+      "caption": "瓦爾多拉河從古德布蘭峽谷的窄縫裡衝下來（挪威瓦爾達爾）"
+    }
   }
 ]
