@@ -1033,5 +1033,44 @@
       "file": "View of Dalsnibba from the access road, Stranda, 2006.jpg",
       "caption": "從上山的路上望向達爾斯尼巴（挪威斯特蘭達，2006 年攝）"
     }
+  },
+  {
+    "id": "molde-royal-birch-1940",
+    "introduced": "2026-12-28",
+    "title": "莫爾德的國王樺樹：1940 年春天，國王和王儲躲在一棵樹下",
+    "era": "1940 年 4 月；紀念碑 1955 年；和平林 1997 年",
+    "summary": "1940 年 4 月，德軍入侵挪威，國王哈康七世和王儲奧拉夫一路北撤到莫爾德。德國飛機轟炸這座小城時，父子倆躲在城邊一棵樺樹下，被人拍了下來。這張照片後來成了挪威抵抗的象徵，那棵樹也被叫作「國王樺樹」。",
+    "body": [
+      "1940 年 4 月 9 日，德軍入侵挪威。國王哈康七世、王儲奧拉夫、內閣、國會，還有國家的黃金儲備，都從奧斯陸往北撤。德軍的先頭部隊一路追，想把國王和政府一起截下來。4 月 22 日到 29 日這一個星期，西海岸的小城莫爾德（Molde）成了挪威實際上的首都。",
+      "德國飛機在 4 月和 5 月接連轟炸莫爾德，燒掉了大約三分之二的城區。4 月的最後一個週末，一次空襲中，國王和王儲躲到城邊格洛姆斯圖阿（Glomstua）的一棵樺樹底下。攝影師佩爾・布拉特蘭（Per Bratland）拍下了父子倆在樹下躲避空襲的樣子。這張照片後來傳遍全國，那棵樹從此被叫作「國王樺樹」（Kongebjørka）。",
+      "4 月 29 日，國王、王儲和政府登上英國巡洋艦格拉斯哥號（HMS Glasgow）離開莫爾德，北上特羅姆瑟繼續抵抗。兩個多月後，他們流亡英國，五年後才回到挪威。",
+      "那棵樺樹後來的命運也不平靜。1955 年，樹旁立起了紀念碑。1981 年，原來的樹被人破壞；1982 年，當年躲在樹下的王儲，已經成為國王奧拉夫五世，親手補種了一棵。這一棵又在 1992 年新年的暴風裡倒下，第三棵由現任國王哈拉爾五世種下。1997 年，樹旁又開闢了一片「和平林」（Fredslunden），象徵為自由、和平與人的尊嚴持續努力。"
+    ],
+    "places": [
+      "莫爾德",
+      "Molde",
+      "國王樺樹",
+      "Kongebjørka",
+      "格洛姆斯圖阿",
+      "Glomstua",
+      "和平林",
+      "Fredslunden"
+    ],
+    "relation": "6/15 晚上住莫爾德的 Scandic Alexandra，6/16 早上從莫爾德出發往大西洋海濱公路。國王樺樹在城邊的格洛姆斯圖阿，出發前若有空，可以繞過去看看。",
+    "lookFor": "站在樹下，想像 1940 年那張照片：國王和王儲就在這個位置等轟炸機飛過去。再看看眼前這棵樹，數一數，它已經是第三棵了。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Kongebj%C3%B8rka",
+        "title": "Wikipedia · Kongebjørka"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/History_of_Molde",
+        "title": "Wikipedia · History of Molde"
+      },
+      {
+        "url": "https://www.visitnorway.com/listings/the-royal-birch-and-the-peace-grove/13699/",
+        "title": "Visit Norway · The Royal Birch and the Peace Grove"
+      }
+    ]
   }
 ]
