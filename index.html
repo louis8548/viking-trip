@@ -182,6 +182,13 @@ td.wrapcell{white-space:normal;min-width:140px}
   .ti .body{grid-column:2;grid-row:2}
   .ti .acts{grid-column:2;grid-row:3;justify-content:flex-start}
 }
+.tv-info,.tv-bar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-family:var(--f-cjk);font-size:13px;color:var(--muted);margin-top:4px}
+.tv-bar{margin:0 0 6px;padding:10px 12px;border:1px solid var(--gold);border-radius:4px;color:var(--fg)}
+.tv-sug{color:var(--gold);font-weight:700}.tv-bad{color:var(--bad);font-weight:700}
+.leg-row{display:flex;align-items:center;gap:8px;padding:6px 0 6px 72px;border-bottom:1px dashed var(--line);font-family:var(--f-cjk);font-size:13px;color:var(--muted)}
+.leg-row .lt{flex:1;min-width:0}.leg-row .lt i{font-style:normal;color:var(--faint)}
+.m .leg-row{padding-left:8px}
+@media (max-width:620px){.leg-row{padding-left:8px}}
 .cat-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .cat-pick label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid var(--line2);border-radius:4px;cursor:pointer;font-family:var(--f-cjk);font-size:13px;text-align:center}
 .cat-pick input{position:absolute;opacity:0;pointer-events:none}
@@ -1142,6 +1149,148 @@ function renderHome(){
 function renderNear(){const kinds=[['加油站','gas station'],['休息站','rest area'],['餐廳','restaurant'],['超市','supermarket'],['住宿','hotel'],['景點','attractions'],['停車場','parking']];
   $('#nearChips').innerHTML=kinds.map(k=>`<button type="button" class="chip" data-near="${k[1]}">${k[0]}</button>`).join('')}
 
+/* ======================= TRAVEL TIME (stay + travel between stops) =======================
+   item.stay  = minutes spent at the stop (optional)
+   item.fixed = true/false, whether the arrival time is locked (default: transit items are locked)
+   item.leg   = {from,to,mode,min}: travel to the next stop; ignored when the next stop has changed
+   Nothing here rewrites item.time by itself; times change only when the user presses 套用. */
+const MODES={driving:['開車','🚗'],transit:['大眾運輸','🚌'],walking:['步行','🚶'],other:['火車／船班','⛴'],flight:['飛行','✈️']};
+/* Google Maps estimates for the preset itinerary: [from, to, mode, minutes], from/to = item loc.
+   Looked up 2026-12-27. Driving/walking: departure set to the June 2027 day and time, upper end when Google gave a range.
+   Transit and the Flåm railway: January 2027 timetable, same weekday, because June 2027 was not published yet. */
+const LEG_EST=[
+  ["Bergen Flesland 機場 BGO", "Byparken, Bergen", "transit", 45],
+  ["Byparken, Bergen", "Bryggen, Bergen", "walking", 11],
+  ["Bryggen, Bergen", "Trekroneren, Bergen", "walking", 5],
+  ["Trekroneren, Bergen", "Kong Oscars gate, Bergen", "walking", 5],
+  ["Kong Oscars gate, Bergen", "Hanseatic Museum and Schøtstuene, Bergen", "walking", 11],
+  ["Hanseatic Museum and Schøtstuene, Bergen", "Fish Market, Bergen", "walking", 8],
+  ["Fish Market, Bergen", "Fantoft Stave Church, Bergen", "transit", 37],
+  ["Fantoft Stave Church, Bergen", "Kiwi Allehelgensgate, Bergen", "transit", 32],
+  ["Kiwi Allehelgensgate, Bergen", "Fløibanen, Bergen", "walking", 8],
+  ["Fløibanen, Bergen", "Kong Oscars gate, Bergen", "walking", 6],
+  ["Kong Oscars gate, Bergen", "Nedkvitnesvegen 25, 5710 Skulestadmo", "driving", 110],
+  ["Nedkvitnesvegen 25, 5710 Skulestadmo", "Hardanger Bridge", "driving", 35],
+  ["Hardanger Bridge", "Vøringsfossen", "driving", 40],
+  ["Vøringsfossen", "Ægir BrewPub, Flåm", "driving", 130],
+  ["Ægir BrewPub, Flåm", "Wangen Apartments, Aurland", "driving", 14],
+  ["Wangen Apartments, Aurland", "Flåm Station", "driving", 14],
+  ["Flåm Station", "Kjosfossen", "other", 32],
+  ["Kjosfossen", "Myrdal Station", "other", 6],
+  ["Myrdal Station", "Flåm Station", "other", 50],
+  ["Flåm Station", "Stegastein viewpoint", "driving", 30],
+  ["Stegastein viewpoint", "Aurlandsfjellet", "driving", 28],
+  ["Aurlandsfjellet", "Fodnes ferjekai", "driving", 40],
+  ["Fodnes ferjekai", "61.2309, 7.1032", "driving", 35],
+  ["61.2309, 7.1032", "Breheimsenteret", "driving", 65],
+  ["Breheimsenteret", "Bøyabreen", "driving", 100],
+  ["Bøyabreen", "Hotel Alexandra, Loen", "driving", 85],
+  ["Hotel Alexandra, Loen", "Loen Skylift", "driving", 2],
+  ["Loen Skylift", "Hotel Alexandra, Loen", "driving", 2],
+  ["Hotel Alexandra, Loen", "Briksdalsbreen", "driving", 40],
+  ["Briksdalsbreen", "Gamle Strynefjellsvegen", "driving", 55],
+  ["Gamle Strynefjellsvegen", "Dalsnibba", "driving", 65],
+  ["Dalsnibba", "Grande Hytteutleige og Camping, Geiranger", "driving", 26],
+  ["Grande Hytteutleige og Camping, Geiranger", "Ørnesvingen viewpoint", "driving", 12],
+  ["Ørnesvingen viewpoint", "Coop Marked Eidsdal", "driving", 24],
+  ["Coop Marked Eidsdal", "Eidsdal ferjekai", "driving", 1],
+  ["Eidsdal ferjekai", "Valldal", "driving", 35],
+  ["Valldal", "Gudbrandsjuvet", "driving", 16],
+  ["Gudbrandsjuvet", "Trollstigen 精靈之路", "driving", 28],
+  ["Trollstigen 精靈之路", "Scandic Alexandra, Molde", "driving", 120],
+  ["Scandic Alexandra, Molde", "Storseisundet Bridge", "driving", 55],
+  ["Storseisundet Bridge", "Ålesund", "driving", 180],
+  ["Ålesund", "Fjellstua, Ålesund", "driving", 12],
+  ["Fjellstua, Ålesund", "Borgundvegen 499, 6015 Ålesund", "driving", 20],
+  ["Oslo Gardermoen 機場 OSL", "Oslo Opera House 奧斯陸歌劇院", "transit", 31],
+  ["Oslo Opera House 奧斯陸歌劇院", "KOK Oslo Langkaia", "walking", 6],
+  ["KOK Oslo Langkaia", "Bjørvika, Oslo", "walking", 16],
+  ["Bjørvika, Oslo", "Prinsens gate 8, Oslo", "walking", 20],
+  ["Prinsens gate 8, Oslo", "Vigeland Park 維格蘭雕塑公園", "transit", 29],
+  ["Vigeland Park 維格蘭雕塑公園", "Fiskeriet Youngstorget, Oslo", "transit", 27],
+  ["Fiskeriet Youngstorget, Oslo", "MUNCH, Oslo", "walking", 17],
+  ["MUNCH, Oslo", "Karl Johans gate, Oslo", "walking", 19],
+  ["Karl Johans gate, Oslo", "Aker Brygge", "walking", 15],
+  ["Aker Brygge", "Prinsens gate 8, Oslo", "walking", 20],
+  ["Kong Oscars gate, Bergen", "Steinsdalsfossen", "driving", 85],
+  ["Steinsdalsfossen", "Øystese, Hardanger", "driving", 12],
+  ["Øystese, Hardanger", "Hardanger Bridge", "driving", 65],
+  ["61.2309, 7.1032", "Nigardsbreen parking", "driving", 70],
+  ["Nigardsbreen parking", "Breheimsenteret", "driving", 9],
+  ["Oslo Opera House 奧斯陸歌劇院", "KOK Oslo Aker Brygge", "walking", 27],
+  ["KOK Oslo Aker Brygge", "Bjørvika, Oslo", "walking", 36],
+  ["Nedkvitnesvegen 25, 5710 Skulestadmo", "Steinsdalsfossen", "driving", 90],
+  /* no Google estimate: boat tour, and a rental branch whose address is not known yet */
+  ["Flåm Station", "Nærøyfjord", "other", null],
+  ["Nærøyfjord", "Flåm Station", "other", null],
+  ["Budget Bergen", "Kong Oscars gate, Bergen", "driving", null]];
+const legKey=it=>String(it.loc||it.name||'').trim();
+const toMin=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?+m[1]*60+ +m[2]:null};
+const minHM=n=>pad(Math.floor(n/60))+':'+pad(n%60);
+const durTxt=n=>{const h=Math.floor(n/60),m=n%60;return h?h+' 小時'+(m?' '+m+' 分':''):m+' 分'};
+const numOrNull=v=>{const s=String(v??'').trim();if(!s)return null;const n=Math.round(+s);return n>=0&&n<=1440?n:NaN};
+const isFixed=it=>it.fixed!=null?!!it.fixed:it.cat==='transit';
+const byTime=arr=>[...arr].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+function kmBetween(a,b){if(a.lat==null||b.lat==null)return null;const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+/* Distance only picks the default mode for the Google Maps link; it is never turned into minutes. */
+function legOf(a,b){const from=legKey(a),to=legKey(b);
+  if(a.leg&&a.leg.from===from&&a.leg.to===to&&a.leg.min!=null)return {mode:a.leg.mode,min:a.leg.min,src:'user'};
+  if(from===to)return {mode:'same',min:0,src:'same'};
+  const e=LEG_EST.find(x=>x[0]===from&&x[1]===to);if(e)return {mode:e[2],min:e[3],src:e[3]==null?'none':'google'};
+  const km=kmBetween(a,b),air=/機場|airport/i;
+  if(air.test(a.name+from)&&air.test(b.name+to)&&(km==null||km>80))return {mode:'flight',min:null,src:'none'};
+  return {mode:km!=null&&km<1.2?'walking':'driving',min:null,src:'none'}}
+function legUrl(a,b,mode){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(legKey(a))+'&destination='+encodeURIComponent(legKey(b))+'&travelmode='+({walking:'walking',transit:'transit',other:'transit'}[mode]||'driving')}
+/* One pass over a day. row.arr = arrival used for planning, row.sug = suggested new time, row.late/early = minutes against a locked
+   time, row.free = minutes left for a stop without a set stay, row.short = minutes missing before the next stop. */
+function planDay(items){const rows=byTime(items).map(it=>({it,arr:toMin(it.time),sug:null,late:0,early:0,free:null,short:0,leg:null}));
+  rows.forEach((r,i)=>{const n=rows[i+1];if(!n)return;const L=r.leg=legOf(r.it,n.it);
+    if(L.min==null||L.mode==='flight'||r.arr==null)return;
+    const t=toMin(n.it.time);
+    if(r.it.stay==null){if(t!=null){const f=t-r.arr-L.min;if(f>=0)r.free=f;else r.short=-f}return}
+    const eta=r.arr+r.it.stay+L.min;
+    if(isFixed(n.it)&&t!=null){if(eta>t)n.late=eta-t;else n.early=t-eta}
+    else{n.arr=eta;if(eta!==t)n.sug=eta}});
+  return rows}
+/* Returns an error text, or null once the times are changed. The order of the day must stay the same. */
+function applyTimes(day,ids){const rows=planDay(day.items),set={};
+  for(const r of rows)if(r.sug!=null&&ids.includes(r.it.id)){if(r.sug>=1440)return `「${r.it.name}」會排到隔天凌晨，請先縮短前面的停留時間`;set[r.it.id]=minHM(r.sug)}
+  const seq=rows.map(r=>({n:r.it.name,t:set[r.it.id]??r.it.time})).filter(x=>x.t);
+  for(let i=1;i<seq.length;i++)if(seq[i].t<seq[i-1].t)return `「${seq[i-1].n}」會排到「${seq[i].n}」之後，請先調整停留時間或後面的時間`;
+  if(!Object.keys(set).length)return '沒有需要調整的時間';
+  undoTimes={day:day.id,old:{},set};
+  day.items=rows.map(r=>r.it);day.items.forEach(it=>{if(set[it.id]!=null){undoTimes.old[it.id]=it.time||'';it.time=set[it.id]}});return null}
+let undoTimes=null;
+function arrHtml(r){const it=r.it;let h='';
+  if(r.sug!=null)h+=`<span class="tv-sug">建議 ${r.sug>=1440?'隔日 '+minHM(r.sug-1440):minHM(r.sug)} 抵達</span>${r.sug<1440?`<button class="btn sm" data-act="edit-apply" data-id="${it.id}">套用</button>`:''}`;
+  if(r.late)h+=`<span class="tv-bad">⚠ 趕不上，會晚 ${durTxt(r.late)}</span>`;
+  else if(r.early)h+=`<span>會早到 ${durTxt(r.early)}</span>`;
+  if(it.stay!=null)h+=`<span>停留 ${durTxt(it.stay)}</span>`;
+  else if(r.free!=null)h+=`<span>依目前時間可停留約 ${durTxt(r.free)}</span>`;
+  if(r.short)h+=`<span class="tv-bad">⚠ 到下一站的時間不夠，差 ${durTxt(r.short)}</span>`;
+  if(isFixed(it)&&it.time)h+='<span>🔒 時間固定</span>';
+  return h?`<div class="tv-info">${h}</div>`:''}
+function legHtml(r,next){const L=r.leg,id=r.it.id;const btn=`<button class="btn sm icon" data-act="edit-leg" data-id="${id}" title="編輯交通時間" aria-label="編輯交通時間">${icon('i-edit')}</button>`;
+  if(L.mode==='same')return '';
+  const [lb,em]=MODES[L.mode]||MODES.driving;
+  const t=L.mode==='flight'?`${L.min!=null?'約 '+durTxt(L.min):'依航班時間'}`:L.min==null?'<i>交通時間未填</i>':`約 ${durTxt(L.min)} <small>${L.src==='google'?'Google 地圖預估':'自填'}</small>`;
+  return `<div class="leg-row"><span aria-hidden="true">${em}</span><span class="lt">${lb}　${t}</span>${L.mode==='flight'?'':`<a class="btn sm icon" href="${esc(legUrl(r.it,next.it,L.mode))}" target="_blank" rel="noopener" title="在 Google 地圖查這段" aria-label="在 Google 地圖查這段">${icon('i-dir')}</a>`}${btn}</div>`}
+function legForm(a,b){const L=legOf(a,b),mode=L.mode==='same'?'walking':L.mode;
+  return `<div class="cjk" style="margin-bottom:12px;overflow-wrap:anywhere"><b>${esc(a.name)}</b> → <b>${esc(b.name)}</b></div><div class="form-grid">
+   <label class="field"><span>交通方式</span><select name="mode">${Object.entries(MODES).map(([k,m])=>`<option value="${k}" ${k===mode?'selected':''}>${m[1]} ${m[0]}</option>`).join('')}</select></label>
+   <label class="field"><span>交通時間（分鐘，留空＝未填）</span><input type="number" name="min" min="0" max="1440" step="1" inputmode="numeric" value="${L.min??''}"></label>
+   <label class="field"><span>在「${esc(a.name)}」停留（分鐘，選填）</span><input type="number" name="stay" min="0" max="1440" step="1" inputmode="numeric" value="${a.stay??''}"></label>
+   <div class="field"><span>查預估時間</span><a class="btn" id="legMap" target="_blank" rel="noopener" href="${esc(legUrl(a,b,mode))}">${icon('i-dir')}開啟 Google 地圖</a></div></div>
+   <p class="muted cjk" style="font-size:13px;margin:12px 0 0">在 Google 地圖看到的分鐘數，填回這裡即可。渡輪與火車的等候時間請自行加上。</p>`}
+function saveLeg(a,b,fd){const min=numOrNull(fd.get('min')),stay=numOrNull(fd.get('stay'));
+  if(Number.isNaN(min)||Number.isNaN(stay))return '分鐘數請填 0 到 1440';
+  const L=legOf(a,b),mode=fd.get('mode');
+  if(min==null)delete a.leg;else if(L.src==='none'||L.min!==min||L.mode!==mode)a.leg={from:legKey(a),to:legKey(b),mode,min};
+  if(stay==null)delete a.stay;else a.stay=stay}
+/* When the preset itinerary replaces the days, keep the stay/lock/travel settings people already entered. */
+function keepTravel(oldDays,newDays){const m={};oldDays.forEach(d=>(d.items||[]).forEach(i=>{m[d.date+'|'+(i.name||'').trim()+'|'+legKey(i)]=i}));
+  newDays.forEach(d=>d.items.forEach(i=>{const o=m[d.date+'|'+(i.name||'').trim()+'|'+legKey(i)];if(o)['stay','fixed','leg'].forEach(k=>{if(o[k]!=null)i[k]=o[k]})}))}
+
 /* ======================= PLAN ======================= */
 function renderPlan(){
   const days=sortedDays();
@@ -1153,15 +1302,17 @@ function renderPlan(){
   const P=$('#dayPanel');
   if(!day){P.innerHTML='<div class="empty">還沒有任何一天的行程。按「新增一天」開始規劃。</div>';return}
   const idx=days.indexOf(day);
-  const items=[...day.items].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+  const items=byTime(day.items);
   const shown=items.filter(it=>!ui.catOff.includes(it.cat));
+  const rows=planDay(day.items),nSug=rows.filter(x=>x.sug!=null&&x.sug<1440).length,rowOf=it=>rows[items.indexOf(it)];
   const stops=items.map(it=>it.loc||it.name).filter(Boolean);
   P.innerHTML=`<h3><span class="num" style="color:var(--gold)">DAY ${idx+1}</span> ${esc(fmtDate(day.date))} <span>${esc(day.title||'')}</span><span class="sp"></span>
     <a class="btn sm" href="${esc(gdir(stops))}" target="_blank" rel="noopener">${icon('i-dir')}當日 Google 路線</a>
     <button class="btn sm" data-act="edit-day" data-id="${day.id}">${icon('i-edit')}編輯此日</button>
     <button class="btn sm danger" data-act="del-day" data-id="${day.id}">${icon('i-del')}刪除此日</button></h3>
-    <div class="timeline">${shown.map(it=>`<div class="ti"><div class="tm">${esc(it.time||'—')}</div>${catIco(it.cat)}<div class="body"><div class="nm">${esc(it.name)}<small>${(CATS[it.cat]||CATS.other).label}</small></div>${it.loc?`<div class="loc">📍 ${esc(it.loc)}</div>`:''}${it.note?`<div class="note">${esc(it.note)}</div>`:''}${storiesFor(it).map(st=>`<button class="saga-badge" data-story="${esc(st.id)}" title="${esc(st.title)}">ᚱ ${esc(st.title.split('：')[0])}</button>`).join('')}</div>
-      <div class="acts"><a class="btn sm icon" href="${esc(gq(it.loc||it.name))}" target="_blank" rel="noopener" title="在 Google Maps 開啟" aria-label="在 Google Maps 開啟">${icon('i-map')}</a><button class="btn sm icon" data-act="edit-item" data-id="${it.id}" title="編輯" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-item" data-id="${it.id}" title="刪除" aria-label="刪除">${icon('i-del')}</button></div></div>`).join('')
+    ${nSug||undoTimes?.day===day.id?`<div class="tv-bar">${nSug?`<span>依停留與交通時間，有 ${nSug} 站建議調整抵達時間。</span><button class="btn sm gold" data-act="edit-apply-day" data-id="${day.id}">套用全部建議</button>`:''}${undoTimes?.day===day.id?'<button class="btn sm" data-act="edit-undo">復原剛才的套用</button>':''}</div>`:''}
+    <div class="timeline">${shown.map((it,i)=>`<div class="ti"><div class="tm">${esc(it.time||'—')}</div>${catIco(it.cat)}<div class="body"><div class="nm">${esc(it.name)}<small>${(CATS[it.cat]||CATS.other).label}</small></div>${it.loc?`<div class="loc">📍 ${esc(it.loc)}</div>`:''}${it.note?`<div class="note">${esc(it.note)}</div>`:''}${arrHtml(rowOf(it))}${storiesFor(it).map(st=>`<button class="saga-badge" data-story="${esc(st.id)}" title="${esc(st.title)}">ᚱ ${esc(st.title.split('：')[0])}</button>`).join('')}</div>
+      <div class="acts"><a class="btn sm icon" href="${esc(gq(it.loc||it.name))}" target="_blank" rel="noopener" title="在 Google Maps 開啟" aria-label="在 Google Maps 開啟">${icon('i-map')}</a><button class="btn sm icon" data-act="edit-item" data-id="${it.id}" title="編輯" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-item" data-id="${it.id}" title="刪除" aria-label="刪除">${icon('i-del')}</button></div></div>${(()=>{const k=items.indexOf(it);return k<items.length-1&&shown[i+1]===items[k+1]?legHtml(rows[k],rows[k+1]):''})()}`).join('')
       ||`<div class="empty">${items.length?'目前篩選的分類沒有行程。':'這天還沒有行程，按「新增行程」加入景點、餐廳、加油站或休息站。'}</div>`}</div>`;
 }
 function dayForm(d){return `<div class="form-grid"><label class="field"><span>日期</span><input type="date" name="date" required value="${esc(d?.date||'')}"></label><label class="field"><span>當日主題</span><input type="text" name="title" value="${esc(d?.title||'')}" placeholder="例如：峽灣自駕日"></label></div>`}
@@ -1170,6 +1321,8 @@ function itemForm(it){
   return `<div class="form-grid">
    <label class="field"><span>日期</span><select name="day" required>${days.map((d,i)=>`<option value="${d.id}" ${(it?._day||ui.day)===d.id?'selected':''}>DAY ${i+1} · ${fmtDate(d.date)} ${esc(d.title||'')}</option>`).join('')}</select></label>
    <label class="field"><span>時間</span><input type="time" name="time" value="${esc(it?.time||'')}"></label>
+   <label class="field"><span>停留時間（分鐘，選填）</span><input type="number" name="stay" min="0" max="1440" step="1" inputmode="numeric" value="${it?.stay??''}" placeholder="例如 60"></label>
+   <label class="field"><span>抵達時間能不能動</span><select name="fixed"><option value="" ${it?.fixed==null?'selected':''}>自動（交通類固定，其他可調）</option><option value="1" ${it?.fixed===true?'selected':''}>固定（航班、船班、預約）</option><option value="0" ${it?.fixed===false?'selected':''}>可調整</option></select></label>
    <div class="field full"><span>分類</span><div class="cat-pick">${Object.entries(CATS).map(([k,c])=>`<label><input type="radio" name="cat" value="${k}" ${(it?.cat||'sight')===k?'checked':''}>${catIco(k)}${c.label}</label>`).join('')}</div></div>
    <label class="field full"><span>名稱</span><input type="text" name="name" required value="${esc(it?.name||'')}" placeholder="例如：聖壇岩健行"></label>
    <label class="field full"><span>地點 / 地址（用於 Google Maps 與路線圖）</span><input type="text" name="loc" list="placeList" value="${esc(it?.loc||'')}" placeholder="輸入或從建議清單選擇，例如 Preikestolen"></label>
@@ -1357,7 +1510,7 @@ document.addEventListener('click',ev=>{
     case 'share-copy':{const v=$('#'+(b.dataset.target||'shareLink')).value;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(()=>toast('連結已複製，傳給旅伴吧'),()=>{$('#shareLink').select();toast('請長按連結複製')});else{$('#shareLink').select();toast('請長按連結複製')}break}
     case 'share-leave':if(!armed(b))return;stopSync();toast('這支手機已停止共用，資料仍保留在本機');break;
     case 'seed-patch':patchEK387(state);patchSlides(state);state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已更新航班與訂位資訊');break;
-    case 'seed-merge':{const n=sample();state.trip=n.trip;state.days=n.days;state.flights=n.flights;
+    case 'seed-merge':{const n=sample();keepTravel(state.days,n.days);state.trip=n.trip;state.days=n.days;state.flights=n.flights;
       {const old=state.travelers.find(x=>x.name==='彤');if(old)old.name='姝彤';}
       n.travelers.forEach(t=>{if(!state.travelers.some(x=>x.name===t.name))state.travelers.push(t)});dedupe(state);state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已套用最新行程與航班');break}
     case 'seed-replace':if(!armed(b))return;state=sample();ui.day=null;commit();toast('已換成最新版本');break;
@@ -1375,6 +1528,10 @@ document.addEventListener('click',ev=>{
     case 'add-item':if(!state.days.length){toast('請先新增一天');return}
       openDlg('新增行程',itemForm(null),fd=>saveItem(null,fd));break;
     case 'edit-item':{const d=state.days.find(x=>x.items.some(i=>i.id===id));const it=d.items.find(i=>i.id===id);openDlg('編輯行程',itemForm({...it,_day:d.id}),fd=>saveItem(it,fd,d));break}
+    case 'edit-leg':{const d=state.days.find(x=>x.items.some(i=>i.id===id));const its=byTime(d.items),k=its.findIndex(i=>i.id===id),a=its[k],n=its[k+1];if(!n)return;
+      openDlg('編輯交通時間',legForm(a,n),fd=>saveLeg(a,n,fd));$('#dlgBody').querySelector('[name=mode]').onchange=e=>{$('#legMap').href=legUrl(a,n,e.target.value)};break}
+    case 'edit-apply':case 'edit-apply-day':{const d=state.days.find(x=>act==='edit-apply-day'?x.id===id:x.items.some(i=>i.id===id));const err=applyTimes(d,act==='edit-apply'?[id]:d.items.map(i=>i.id));if(err){toast(err);return}commit();toast('已套用建議時間');break}
+    case 'edit-undo':{const d=state.days.find(x=>x.id===undoTimes?.day);if(d)d.items.forEach(i=>{if(i.id in undoTimes.old&&i.time===undoTimes.set[i.id])i.time=undoTimes.old[i.id]});undoTimes=null;commit();toast('已復原');break}
     case 'del-item':if(!armed(b))return;state.days.forEach(d=>d.items=d.items.filter(i=>i.id!==id));commit();break;
     case 'add-flight':openDlg('新增航段',flightForm(null),fd=>saveFlight(null,fd));break;
     case 'edit-flight':{const f=state.flights.find(x=>x.id===id);openDlg('編輯航段',flightForm(f),fd=>saveFlight(f,fd));break}
@@ -1394,6 +1551,8 @@ function saveItem(it,fd,oldDay){
   const loc=fd.get('loc').trim();let c=parseCoord(fd.get('coord'));if(!c&&String(fd.get('coord')).trim())return '座標格式請用「緯度, 經度」，例如 60.39, 5.32';
   if(!c)c=findPlace(loc)||findPlace(name);
   const data={time:fd.get('time'),cat:fd.get('cat')||'other',name,loc,note:fd.get('note').trim(),lat:c?.lat??null,lon:c?.lon??null};
+  const stay=numOrNull(fd.get('stay'));if(Number.isNaN(stay))return '停留時間請填 0 到 1440 分鐘';
+  data.stay=stay;data.fixed=fd.get('fixed')===''?null:fd.get('fixed')==='1';
   const target=state.days.find(d=>d.id===fd.get('day'));if(!target)return '請選擇日期';
   if(it){Object.assign(it,data);if(oldDay&&oldDay!==target){oldDay.items=oldDay.items.filter(x=>x!==it);target.items.push(it)}}
   else target.items.push({id:uid(),...data});
