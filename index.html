@@ -247,8 +247,14 @@ td.wrapcell{white-space:normal;min-width:140px}
 .xfer .who{font-family:var(--f-cjk);font-weight:700;display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
 .xfer .arrow{color:var(--gold)}
 .xfer .amt{font-family:var(--f-num);font-weight:700;color:var(--gold);white-space:nowrap}
-@media (max-width:520px){.xfer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.xfer .amt{grid-column:1/-1;text-align:right}}
-.m .xfer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.m .xfer .amt{grid-column:1/-1;text-align:right}
+.xfer .act{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.repaid{margin-top:8px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:4px}
+.repaid h4{margin:0 0 2px;font-family:var(--f-cjk);font-size:14px;color:var(--muted)}
+.repaid .rp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-family:var(--f-cjk);font-size:14px;padding:4px 0}
+.repaid .rp .btn{margin-left:auto}
+.repaid .rp .tx{flex:1;min-width:100px;overflow-wrap:anywhere}
+@media (max-width:520px){.xfer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.xfer .act{grid-column:1/-1}}
+.m .xfer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.m .xfer .act{grid-column:1/-1}
 .splitpick{display:flex;flex-wrap:wrap;gap:6px}
 .splitpick label{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line2);border-radius:999px;font-family:var(--f-cjk);font-size:13px;cursor:pointer}
 .splitpick label:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,transparent)}
@@ -1058,6 +1064,12 @@ const WD='日一二三四五六';
 function fmtDate(iso,withWd=true){if(!iso)return '';const d=new Date(iso+'T12:00:00');if(isNaN(d))return iso;return (d.getMonth()+1)+'/'+d.getDate()+(withWd?'（'+WD[d.getDay()]+'）':'')}
 function fmtDT(v){if(!v)return {d:'',t:''};const [d,t]=v.split('T');const dd=new Date(d+'T12:00:00');return {d:d.replace(/-/g,'/')+(isNaN(dd)?'':'（'+WD[dd.getDay()]+'）'),t:t||''}}
 function money(v,cur){const dp=(cur==='TWD'||cur==='JPY'||cur==='ISK')?0:2;return cur+' '+Number(v||0).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp})}
+/* A repayment (repay:true) lives in state.expenses as "payer gave money to split[0]", so it syncs like any record.
+   Once someone has repaid, the expenses so far keep that day's rate in `fx` (TWD per unit); otherwise the
+   automatic rate update would reopen accounts that are already settled. */
+const isRepay=e=>!!e.repay;
+const spending=()=>state.expenses.filter(e=>!isRepay(e));
+function expVal(e,to){const v=+e.amount||0;return e.fx>0?v*e.fx/(state.rates[to]||1):conv(v,e.cur,to)}
 function conv(a,from,to){const r=state.rates;return a*(r[from]||1)/(r[to]||1)}
 const gq=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 function gdir(stops){if(stops.length<1)return '#';if(stops.length===1)return gq(stops[0]);
@@ -1081,7 +1093,7 @@ function dayIndex(id){return sortedDays().findIndex(d=>d.id===id)}
 /* two-step delete buttons: first press arms, second confirms */
 function armed(btn){if(btn.classList.contains('armed'))return true;
   $$('.armed').forEach(b=>{b.classList.remove('armed');if(b.dataset.label)b.innerHTML=b.dataset.label});
-  btn.dataset.label=btn.innerHTML;btn.classList.add('armed');btn.textContent='確定刪除？';
+  btn.dataset.label=btn.innerHTML;btn.classList.add('armed');btn.textContent=btn.dataset.ask||'確定刪除？';
   setTimeout(()=>{if(btn.isConnected&&btn.classList.contains('armed')){btn.classList.remove('armed');btn.innerHTML=btn.dataset.label}},3500);return false}
 
 /* ======================= router ======================= */
@@ -1189,7 +1201,7 @@ function renderHome(){
     cd.innerHTML=n>0?`<span class="big">${n}</span><span class="cjk">天後啟航${len?'，旅程共 <span class="num">'+len+'</span> 天':''}</span>`:n===0?`<span class="big">⚔</span><span class="cjk">就是今天，出發吧！</span>`:`<span class="cjk muted">旅程已於 ${fmtDate(state.trip.start)} 出發</span>`;
   }else cd.innerHTML='<span class="muted cjk">設定出發日即可看到倒數。</span>';
   const items=state.days.reduce((n,d)=>n+d.items.length,0);
-  const total=state.expenses.reduce((s,e)=>s+conv(e.amount,e.cur,state.settleCur),0);
+  const total=spending().reduce((s,e)=>s+expVal(e,state.settleCur),0);
   const tdone=state.todos.filter(t=>!t.done).length;
   $('#stats').innerHTML=[['天數',state.days.length],['行程點',items],['航段',state.flights.length],['旅伴',state.travelers.length],['總支出 '+state.settleCur,Math.round(total).toLocaleString('en-US')],['未完成待辦',tdone]]
     .map(a=>`<div class="stat"><div class="k">${a[0]}</div><div class="v">${a[1]}</div></div>`).join('');
@@ -1475,9 +1487,11 @@ function renderCrew(){
 
 /* ======================= MONEY ======================= */
 function settle(){
-  const cur=state.settleCur;const rows=state.travelers.map(t=>({id:t.id,paid:0,share:0}));const R=id=>rows.find(r=>r.id===id);
-  state.expenses.forEach(e=>{const v=conv(+e.amount||0,e.cur,cur);const p=R(e.payer);if(p)p.paid+=v;const parts=e.split.filter(id=>R(id));if(parts.length){const each=v/parts.length;parts.forEach(id=>R(id).share+=each)}});
-  rows.forEach(r=>r.net=r.paid-r.share);
+  const cur=state.settleCur;const rows=state.travelers.map(t=>({id:t.id,paid:0,share:0,gave:0,got:0}));const R=id=>rows.find(r=>r.id===id);
+  state.expenses.forEach(e=>{const v=expVal(e,cur);const p=R(e.payer);
+    if(isRepay(e)){const q=R(e.split[0]);if(p&&q){p.gave+=v;q.got+=v}return}
+    if(p)p.paid+=v;const parts=e.split.filter(id=>R(id));if(parts.length){const each=v/parts.length;parts.forEach(id=>R(id).share+=each)}});
+  rows.forEach(r=>r.net=r.paid-r.share+r.gave-r.got);
   const eps=cur==='TWD'||cur==='JPY'||cur==='ISK'?0.5:0.005;
   const cr=rows.filter(r=>r.net>eps).map(r=>({id:r.id,v:r.net})).sort((a,b)=>b.v-a.v);
   const db=rows.filter(r=>r.net<-eps).map(r=>({id:r.id,v:-r.net})).sort((a,b)=>b.v-a.v);
@@ -1490,16 +1504,34 @@ function renderMoney(){
   const s=settle(),cur=s.cur;
   const who=id=>`<span class="dot" style="background:${esc(tColor(id))}"></span>${esc(tName(id))}`;
   $('#xferList').innerHTML=!state.travelers.length?'<div class="empty">先在上方「新增旅伴」加入同行的人。</div>':!state.expenses.length?'<div class="empty">還沒有支出紀錄。</div>':s.xfers.length?
-    s.xfers.map(x=>`<div class="xfer"><span class="who">${who(x.from)}</span><span class="arrow">付給 ➜</span><span class="who">${who(x.to)}</span><span class="amt">${money(x.v,cur)}</span></div>`).join('')+`<p class="muted cjk" style="font-size:12.5px;margin:4px 0 0">共 <span class="num">${s.xfers.length}</span> 筆轉帳即可結清，依「${CURS[cur]}」換算。</p>`
+    s.xfers.map(x=>`<div class="xfer"><span class="who">${who(x.from)}</span><span class="arrow">付給 ➜</span><span class="who">${who(x.to)}</span><span class="act"><span class="amt">${money(x.v,cur)}</span><button class="btn sm" data-act="add-repay" data-from="${x.from}" data-to="${x.to}">已還款</button></span></div>`).join('')+`<p class="muted cjk" style="font-size:12.5px;margin:4px 0 0">共 <span class="num">${s.xfers.length}</span> 筆轉帳即可結清，依「${CURS[cur]}」換算。</p>`
     :'<div class="empty">⚖ 帳目已平衡，不需要轉帳。</div>';
-  $('#sumTable').innerHTML=s.rows.length?`<table><thead><tr><th>旅伴</th><th class="r">已支付</th><th class="r">應分攤</th><th class="r">應收 / 應付</th></tr></thead><tbody>${s.rows.map(r=>`<tr><td class="cjk"><span class="row" style="gap:6px">${who(r.id)}</span></td><td class="r num">${money(r.paid,cur)}</td><td class="r num">${money(r.share,cur)}</td><td class="r num ${r.net>0.004?'net-pos':r.net<-0.004?'net-neg':''}">${r.net>0.004?'應收 ':r.net<-0.004?'應付 ':''}${money(Math.abs(r.net),cur)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty" style="border:none">尚無旅伴</div>';
-  const ex=[...state.expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const total=ex.reduce((t,e)=>t+conv(+e.amount||0,e.cur,cur),0);
+  const paidBack=state.expenses.filter(isRepay).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  if(paidBack.length&&state.travelers.length)$('#xferList').innerHTML+=`<div class="repaid"><h4>已還款紀錄</h4>${paidBack.map(e=>`<div class="rp"><span class="num muted">${esc(fmtDate(e.date,false))}</span><span class="tx">${esc(tName(e.payer))} 已還給 ${esc(tName(e.split[0]))}</span><span class="num">${money(e.amount,e.cur)}</span><button class="btn sm ghost" data-act="del-repay" data-id="${e.id}" data-ask="確定取消？" aria-label="取消這筆還款">取消</button></div>`).join('')}<p class="muted cjk" style="font-size:12.5px;margin:4px 0 0">還款當時的支出會固定用當天匯率計算，之後匯率變動不會影響已結清的帳。</p></div>`;
+  $('#sumTable').innerHTML=s.rows.length?`<table><thead><tr><th>旅伴</th><th class="r">已支付</th><th class="r">應分攤</th>${paidBack.length?'<th class="r">已還 / 已收</th>':''}<th class="r">應收 / 應付</th></tr></thead><tbody>${s.rows.map(r=>`<tr><td class="cjk"><span class="row" style="gap:6px">${who(r.id)}</span></td><td class="r num">${money(r.paid,cur)}</td><td class="r num">${money(r.share,cur)}</td>${paidBack.length?`<td class="r num">${[r.gave?'已還 '+money(r.gave,cur):'',r.got?'已收 '+money(r.got,cur):''].filter(Boolean).join('<br>')||'—'}</td>`:''}<td class="r num ${r.net>0.004?'net-pos':r.net<-0.004?'net-neg':''}">${r.net>0.004?'應收 ':r.net<-0.004?'應付 ':''}${money(Math.abs(r.net),cur)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty" style="border:none">尚無旅伴</div>';
+  const ex=spending().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const total=ex.reduce((t,e)=>t+expVal(e,cur),0);
   $('#expTotal').innerHTML=`合計 <span class="num" style="color:var(--gold);font-weight:700">${money(total,cur)}</span>`;
-  $('#expTable').innerHTML=ex.length?`<table><thead><tr><th>日期</th><th>項目</th><th>付款人</th><th class="r">金額</th><th class="r">換算 ${cur}</th><th>分攤者</th><th></th></tr></thead><tbody>${ex.map(e=>`<tr><td class="num c-date">${esc(fmtDate(e.date,false))}</td><td class="wrapcell cjk c-desc"><span class="row" style="gap:8px;flex-wrap:nowrap">${catIco(e.cat,22)}<span>${esc(e.desc)}</span></span></td><td class="cjk c-payer"><span class="row" style="gap:6px">${who(e.payer)}</span></td><td class="r num c-amt">${money(e.amount,e.cur)}</td><td class="r num c-conv">${money(conv(+e.amount||0,e.cur,cur),cur)}</td><td class="cjk c-split" style="font-size:13px">${e.split.length===state.travelers.length&&state.travelers.length>1?'全員':e.split.map(id=>esc(tName(id))).join('、')}</td><td class="c-act"><span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm icon" data-act="edit-exp" data-id="${e.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-exp" data-id="${e.id}" aria-label="刪除">${icon('i-del')}</button></span></td></tr>`).join('')}</tbody></table>`:'<div class="empty" style="border:none">還沒有支出。按「新增支出」記下第一筆花費。</div>';
+  $('#expTable').innerHTML=ex.length?`<table><thead><tr><th>日期</th><th>項目</th><th>付款人</th><th class="r">金額</th><th class="r">換算 ${cur}</th><th>分攤者</th><th></th></tr></thead><tbody>${ex.map(e=>`<tr><td class="num c-date">${esc(fmtDate(e.date,false))}</td><td class="wrapcell cjk c-desc"><span class="row" style="gap:8px;flex-wrap:nowrap">${catIco(e.cat,22)}<span>${esc(e.desc)}</span></span></td><td class="cjk c-payer"><span class="row" style="gap:6px">${who(e.payer)}</span></td><td class="r num c-amt">${money(e.amount,e.cur)}</td><td class="r num c-conv">${money(expVal(e,cur),cur)}</td><td class="cjk c-split" style="font-size:13px">${e.split.length===state.travelers.length&&state.travelers.length>1?'全員':e.split.map(id=>esc(tName(id))).join('、')}</td><td class="c-act"><span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm icon" data-act="edit-exp" data-id="${e.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-exp" data-id="${e.id}" aria-label="刪除">${icon('i-del')}</button></span></td></tr>`).join('')}</tbody></table>`:'<div class="empty" style="border:none">還沒有支出。按「新增支出」記下第一筆花費。</div>';
   $('#rateList').innerHTML=Object.keys(CURS).filter(c=>c!=='TWD').map(c=>`<label class="rate"><b>${c}</b><input type="number" step="0.0001" min="0" data-rate="${c}" value="${+(+state.rates[c]).toFixed(4)}" aria-label="1 ${c} 等於多少新台幣"><small>TWD</small></label>`).join('');
   $('#fxNote').textContent=(state.ratesSrc==='live'?'即時匯率（open.er-api.com），更新於 '+new Date(state.ratesAt).toLocaleString('zh-TW',{hour12:false}):state.ratesSrc==='manual'?'自訂匯率':'目前為預設參考匯率，出發前請按「更新即時匯率」或手動修改')+'。數值代表 1 單位外幣可換多少新台幣。';
 }
+const repayAmt=(v,cur)=>v.toFixed(/ 0$/.test(money(0,cur))?0:2);
+function repayForm(x,cur){
+  return `<p class="cjk" style="margin:0 0 12px"><b>${esc(tName(x.from))}</b> 已還款給 <b>${esc(tName(x.to))}</b></p><div class="form-grid">
+   <label class="field"><span>還款金額（${CURS[cur]}）</span><input type="number" name="amount" required min="0" step="any" inputmode="decimal" value="${repayAmt(x.v,cur)}"></label>
+   <label class="field"><span>還款日期</span><input type="date" name="date" value="${taipeiToday()}"></label></div>
+   <p class="muted cjk" style="font-size:13px;margin:10px 0 0">只還了一部分，就把金額改成實際還的數字，剩下的會留在「誰該付給誰」。</p>`}
+function saveRepay(from,to,cur,due,fd){
+  const x=settle().xfers.find(v=>v.from===from&&v.to===to);if(!x||state.settleCur!==cur||Math.abs(x.v-due)>0.5)return '帳目剛剛有變動，請關閉視窗後再確認一次';
+  const typed=parseFloat(fd.get('amount'));if(!(typed>0))return '請輸入還款金額';
+  const full=String(fd.get('amount'))===repayAmt(x.v,cur); /* untouched amount: settle exactly, without the rounding shown on screen */
+  if(!full&&typed>x.v+0.5)return '超過目前應付的 '+money(x.v,cur);
+  state.expenses.forEach(e=>{if(!(e.fx>0))e.fx=state.rates[e.cur]||1});
+  state.expenses.push({id:uid(),repay:true,desc:'還款',amount:+(full?x.v:typed).toFixed(4),cur,fx:state.rates[cur]||1,date:fd.get('date')||taipeiToday(),cat:'other',payer:from,split:[to]});
+}
+function dropRepay(id){state.expenses=state.expenses.filter(e=>e.id!==id);
+  if(!state.expenses.some(isRepay))state.expenses.forEach(e=>{delete e.fx})}
 function expForm(e){
   if(!state.travelers.length)return '<div class="empty">請先在「旅伴與分帳」頁上方加入至少一位旅伴。</div>';
   e=e||{date:(tripDay()||state.days.find(d=>d.id===ui.day))?.date||'',cur:state.lastCur||'NOK',payer:state.travelers[0].id,split:state.travelers.map(t=>t.id),cat:'food'};
@@ -1598,6 +1630,9 @@ document.addEventListener('click',ev=>{
     case 'add-exp':openDlg('新增支出',expForm(null),fd=>saveExp(null,fd));if(!state.travelers.length)dlgSubmit=()=>{$('#crewName').focus()};break;
     case 'edit-exp':{const e=state.expenses.find(x=>x.id===id);openDlg('編輯支出',expForm(e),fd=>{const x=state.expenses.find(v=>v.id===id);return x?saveExp(x,fd):GONE});break}
     case 'del-exp':if(!armed(b))return;state.expenses=state.expenses.filter(e=>e.id!==id);commit();break;
+    case 'add-repay':{const {from,to}=b.dataset,s=settle(),x=s.xfers.find(v=>v.from===from&&v.to===to);if(!x)return;
+      openDlg('登記還款',repayForm(x,s.cur),fd=>saveRepay(from,to,s.cur,x.v,fd));break}
+    case 'del-repay':if(!armed(b))return;dropRepay(id);commit();toast('已取消這筆還款');break;
     case 'split-all':$$('#dlgBody input[name=split]').forEach(c=>c.checked=true);break;
     case 'del-todo':state.todos=state.todos.filter(t=>t.id!==id);commit();break;
     case 'del-pack':state.packing=state.packing.filter(t=>t.id!==id);commit();break;
@@ -1623,7 +1658,7 @@ function saveFlight(f,fd){const g=k=>String(fd.get(k)||'').trim();
 function saveExp(e,fd){const amount=parseFloat(fd.get('amount'));const split=fd.getAll('split');
   if(!String(fd.get('desc')).trim())return '請填寫項目';if(!(amount>=0))return '請輸入金額';if(!split.length)return '請至少選一位分攤者';
   const data={desc:String(fd.get('desc')).trim(),amount,cur:fd.get('cur'),date:fd.get('date'),cat:fd.get('cat'),payer:fd.get('payer'),split};
-  state.lastCur=data.cur;if(e)Object.assign(e,data);else state.expenses.push({id:uid(),...data})}
+  state.lastCur=data.cur;if(e){if(e.cur!==data.cur)delete e.fx;Object.assign(e,data)}else state.expenses.push({id:uid(),...data})}
 
 // inputs
 $('#tripName').addEventListener('change',e=>{if(RO)return;state.trip.name=e.target.value.trim();commit()});
