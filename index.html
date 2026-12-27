@@ -527,8 +527,8 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 <main class="wrap">
   <div class="ro-banner" id="roBanner"><span>👁 唯讀檢視：這是旅伴分享的行程，只能觀看，不能修改。內容會自動更新。</span><span class="muted" id="roState">讀取中…</span></div>
   <div id="patchBanner" class="banner" hidden>
-    <span>阿聯酋航空通知：6/9 EK387 改為 01:30 起飛、06:15 抵達杜拜。套用只會改這班飛機的時間，你們改過的其他內容都不動。</span>
-    <span class="row"><button class="btn sm gold" data-act="seed-patch">套用新時間</button><button class="btn sm ghost" data-act="seed-dismiss">不用了</button></span>
+    <span>行程有更新：EK387 改為 01:30 起飛、國內線 DY616 與 DY403、6/11 泛舟、6/13 冰川、6/17 桑拿與各晚住宿。6/11 的斯坦達爾瀑布與果園公路和泛舟撞期，先保留並加註。你們自己新增或改過的內容都不動。</span>
+    <span class="row"><button class="btn sm gold" data-act="seed-patch">套用更新</button><button class="btn sm ghost" data-act="seed-dismiss">不用了</button></span>
   </div>
   <div id="sampleBanner" class="banner" hidden>
     <span>有新版本的行程（去趣 6/9–6/20 行程與阿聯酋航班）。要套用到這個瀏覽器嗎？</span>
@@ -793,9 +793,9 @@ const NORWAY=[[11.43,58.99],[11.12,59.12],[10.95,59.2],[10.7,59.55],[10.75,59.9]
 /* ======================= state ======================= */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-const SEED_VERSION='2026-12-27-ek387';
-/* Trips already on this version only need the EK387 time change; they get a small patch instead of having days and flights replaced. */
-const SEED_PATCH_FROM='2026-11-30-chictrip2';
+const SEED_VERSION='2026-12-27-slides';
+/* Trips already on one of these versions get a small in-place patch instead of having days and flights replaced. */
+const SEED_PATCH_FROM=['2026-11-30-chictrip2','2026-12-27-ek387'];
 const EK387={oldDep:'2027-06-09T00:30',dep:'2027-06-09T01:30',oldArr:'2027-06-09T05:15',arr:'2027-06-09T06:15',oldNote:'杜拜轉機 2 小時 15 分',note:'杜拜轉機 1 小時 15 分（以 EK159 維持 07:30 起飛計算，請向航空公司確認）'};
 /* Real trip seed: 去趣 chicTrip「尋找維京人- gemini」 export (2026-11-29) + Emirates booking.
    Booking reference is intentionally NOT included: this page is public on GitHub Pages. */
@@ -803,7 +803,7 @@ function sampleRaw(){
   const t=[{id:'t1',name:'易儒',color:'#b4483a'},{id:'t2',name:'姝彤',color:'#cfa053'},{id:'t3',name:'子綺',color:'#5d9a9b'},{id:'t4',name:'沛豪',color:'#7d9a5a'}];
   const I=(time,cat,name,loc,lat,lon,note)=>({id:uid(),time,cat,name,loc,note:note||'',lat,lon});
   const day=(date,title,items)=>({id:uid(),date,title,items});
-  const TPE=[25.077,121.233],OSL=[60.197,11.100],BGO=[60.293,5.218],PG8=[59.9105,10.7445];
+  const TPE=[25.077,121.233],OSL=[60.197,11.100],BGO=[60.293,5.218],AES=[62.5625,6.1197],PG8=[59.9105,10.7445];
   return {
     sample:false, seedVersion:SEED_VERSION,
     trip:{name:'尋找維京人',start:'2027-06-08',end:'2027-06-20'},
@@ -811,12 +811,12 @@ function sampleRaw(){
     days:[
       day('2027-06-09','飛抵挪威・卑爾根',[
         I('01:30','transit','桃園機場出發（EK387）','Taiwan Taoyuan International Airport',...TPE,'第二航廈，經杜拜轉機'),
-        I('12:35','transit','抵達奧斯陸機場（EK159）','Oslo Gardermoen 機場 OSL',...OSL,'轉搭國內線前往卑爾根（尚未訂位）'),
-        I('17:15','transit','抵達卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'搭輕軌進市區約 1 小時'),
+        I('12:35','transit','抵達奧斯陸機場（EK159）','Oslo Gardermoen 機場 OSL',...OSL,'轉搭 14:40 挪威航空 DY616 前往卑爾根'),
+        I('15:35','transit','抵達卑爾根機場（DY616）','Bergen Flesland 機場 BGO',...BGO,'搭輕軌進市區約 1 小時'),
         I('19:16','transit','Byparken 輕軌站','Byparken, Bergen',60.3925,5.3255,'前往住宿'),
         I('20:23','sight','布呂根 Bryggen','Bryggen, Bergen',60.397,5.324,'世界文化遺產漢薩同盟木造建築群，傍晚漫步彩色木屋窄巷。'),
         I('21:27','food','Trekroneren 熱狗攤','Trekroneren, Bergen',60.3945,5.3245,'必點馴鹿肉熱狗（Reinsdyrpølse）配越橘果醬、黃芥末與炸洋蔥，營業到深夜。'),
-        I('22:33','stay','Kong Oscars Apartment 入住','Kong Oscars gate, Bergen',60.3935,5.3305,'6/9–6/10 連住兩晚')]),
+        I('22:33','stay','Kong Oscars Apartment 入住','Kong Oscars gate, Bergen',60.3935,5.3305,'6/9–6/11 兩晚，入住 15:00 起、退房 11:00 前，有廚房')]),
       day('2027-06-10','卑爾根漫遊',[
         I('08:00','stay','Kong Oscars Apartment 出發','Kong Oscars gate, Bergen',60.3935,5.3305,''),
         I('09:00','sight','漢薩博物館與舒特斯圖恩','Hanseatic Museum and Schøtstuene, Bergen',60.398,5.322,'趁早安靜時段拍彩色木屋與歪斜木造迴廊，逛手作設計小店。'),
@@ -825,15 +825,16 @@ function sampleRaw(){
         I('13:22','shop','Kiwi 超市 Allehelgensgate','Kiwi Allehelgensgate, Bergen',60.3905,5.3265,''),
         I('14:29','sight','弗洛伊恩山纜車','Fløibanen, Bergen',60.3962,5.3285,'6 月建議 20:30 後上山，避開郵輪人潮，看永晝粉紫色晚霞與港灣全景。'),
         I('15:36','stay','回 Kong Oscars Apartment','Kong Oscars gate, Bergen',60.3935,5.3305,'第二晚')]),
-      day('2027-06-11','哈丹格峽灣自駕',[
-        I('07:00','transit','Budget 取車（VW ID.4 電動車）','Budget Bergen',60.392,5.322,'租車公司 Budget，車型 VW ID.4（電動車），沿途留意充電站。'),
+      day('2027-06-11','沃斯泛舟・哈丹格峽灣自駕',[
+        I('07:00','transit','Budget 取車（VW ID.4 電動車）','Budget Bergen',60.392,5.322,'租車公司 Budget，車型 VW ID.4（電動車），沿途留意充電站。6/17 在奧勒松機場還車。'),
         I('08:00','stay','Kong Oscars Apartment 退房出發','Kong Oscars gate, Bergen',60.3935,5.3305,''),
-        I('10:17','sight','斯坦達爾瀑布','Steinsdalsfossen',60.373,6.122,'走進瀑布後方不會淋濕的水濂洞步道拍照。'),
-        I('12:16','sight','哈丹格峽灣果園公路（Fv7）','Øystese, Hardanger',60.386,6.205,'沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。'),
-        I('13:32','sight','哈丹格大橋觀景台','Hardanger Bridge',60.4777,6.8288,''),
-        I('15:06','sight','沃林格大瀑布','Vøringsfossen',60.4258,7.2502,'落差 182 公尺，峽谷上方的鋼鐵階梯步道；停車場緊鄰觀景台，約停留 1 小時。'),
-        I('18:14','food','Ægir BrewPub','Ægir BrewPub, Flåm',60.8625,7.1135,''),
-        I('19:29','stay','Wangen Apartments by Fjordresort','Wangen Apartments, Aurland',60.905,7.187,'官網預訂')]),
+        I('10:00','sight','沃斯泛舟（Voss Active 四級激流）','Nedkvitnesvegen 25, 5710 Skulestadmo',60.655,6.415,'10:00–14:00，已訂 4 人。09:45 前到集合地點。'),
+        I('10:17','sight','斯坦達爾瀑布','Steinsdalsfossen',60.373,6.122,'與 10:00–14:00 泛舟撞期，時間待調整。走進瀑布後方不會淋濕的水濂洞步道拍照。'),
+        I('12:16','sight','哈丹格峽灣果園公路（Fv7）','Øystese, Hardanger',60.386,6.205,'與 10:00–14:00 泛舟撞期，時間待調整。沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。'),
+        I('15:10','sight','哈丹格大橋觀景台','Hardanger Bridge',60.4777,6.8288,'泛舟 14:00 結束後出發，時間為暫估。'),
+        I('16:10','sight','沃林格大瀑布','Vøringsfossen',60.4258,7.2502,'落差 182 公尺，峽谷上方的鋼鐵階梯步道；停車場緊鄰觀景台，約停留 1 小時。'),
+        I('19:30','food','Ægir BrewPub','Ægir BrewPub, Flåm',60.8625,7.1135,''),
+        I('20:45','stay','Wangen Apartments by Fjordresort','Wangen Apartments, Aurland',60.905,7.187,'官網預訂，入住 15:00 起、隔天 10:00 前退房，有廚房')]),
       day('2027-06-12','弗洛姆鐵路・納柔依峽灣',[
         I('08:00','stay','Wangen Apartments 出發','Wangen Apartments, Aurland',60.905,7.187,''),
         I('09:15','transit','弗洛姆鐵路','Flåm Station',60.863,7.113,'復古列車上山，沿途停靠喬斯福森瀑布。'),
@@ -848,10 +849,10 @@ function sampleRaw(){
         I('','stay','Sogndal Apartment（約 00:18 抵達）','61.2309, 7.1032',61.2309,7.1032,'房東 Angelina。住宿座標 61°13\'51.1"N 7°06\'11.5"E。在鎮上大超市買隔天冰川健行的行動糧。')]),
       day('2027-06-13','尼加斯冰川・羅恩',[
         I('08:00','stay','Sogndal Apartment 出發','61.2309, 7.1032',61.2309,7.1032,''),
-        I('10:08','sight','尼加斯冰川健行','Nigardsbreen parking',61.675,7.235,'跟著專業嚮導穿冰爪走進蒂芬妮藍冰川裂隙，約 6 小時。'),
+        I('10:00','sight','尼加斯冰川獨木舟＋健行（IceTroll）','Breheimsenteret',61.6625,7.27,'已訂，10:00–16:00。划獨木舟橫越冰河湖，再跟嚮導穿冰爪走上冰川。請提早 15 分鐘到，集合地點以訂單為準。'),
         I('16:17','sight','Breheimsenteret 冰川中心','Breheimsenteret',61.6625,7.27,''),
         I('18:56','rest','Bøyabreen 冰川觀景點','Bøyabreen',61.49,6.77,'途中於路邊休息站停 15 分鐘拍冰川支流。'),
-        I('21:23','stay','Hotel Alexandra 亞歷山德拉酒店','Hotel Alexandra, Loen',61.871,6.854,'官網預訂'),
+        I('21:23','stay','Hotel Alexandra 亞歷山德拉酒店','Hotel Alexandra, Loen',61.871,6.854,'官網預訂，含晚餐與早餐，可免費使用 Alexandra Bath。21:23 才到，請先確認晚餐供應到幾點。'),
         I('22:33','sight','Loen Skylift 纜車','Loen Skylift',61.8725,6.853,'永晝夕陽金光中搭纜車上 1,011 公尺霍文山頂，走 Gjølmunnebrua 高空懸索橋俯瞰北峽灣。'),
         I('23:43','stay','回 Hotel Alexandra','Hotel Alexandra, Loen',61.871,6.854,'')]),
       day('2027-06-14','布里克斯達爾冰川・景觀公路',[
@@ -859,7 +860,7 @@ function sampleRaw(){
         I('13:48','sight','布里克斯達爾冰川步道','Briksdalsbreen',61.664,6.815,''),
         I('16:48','sight','Gamle Strynefjellsvegen 景觀公路','Gamle Strynefjellsvegen',61.958,7.4,'收費景觀路直達山頂，鐵網觀景台拍雪牆、冰湖與蓋朗厄爾峽灣郵輪。'),
         I('18:45','sight','達爾斯尼巴觀景台','Dalsnibba',62.046,7.27,'可開車上山的 1,476 公尺觀景點。'),
-        I('20:13','stay','Grande Hytteutleige og Camping','Grande Hytteutleige og Camping, Geiranger',62.108,7.169,'官網預訂（住宿名稱取自去趣行程）')]),
+        I('20:13','stay','Grande Hytteutleige og Camping','Grande Hytteutleige og Camping, Geiranger',62.108,7.169,'官網預訂，兩房小木屋，有廚房、免費停車，可看蓋朗厄爾峽灣')]),
       day('2027-06-15','老鷹之路・精靈之路',[
         I('08:00','stay','Grande Camping 出發','Grande Hytteutleige og Camping, Geiranger',62.108,7.169,''),
         I('09:09','sight','老鷹之路觀景台','Ørnesvingen viewpoint',62.126,7.158,'11 個髮夾彎頂點，蓋朗厄爾 S 型峽灣與七姊妹瀑布同框。'),
@@ -868,18 +869,18 @@ function sampleRaw(){
         I('13:08','food','Valldal 草莓','Valldal',62.298,7.262,'路邊誠實小木亭刷卡買新鮮草莓、吃草莓霜淇淋。'),
         I('14:20','sight','Gudbrandsjuvet 峽谷步道','Gudbrandsjuvet',62.307,7.46,'走過蜿蜒於激流上的鋼鐵步道。'),
         I('15:48','sight','精靈之路','Trollstigen 精靈之路',62.457,7.668,''),
-        I('18:35','stay','Scandic Alexandra Molde','Scandic Alexandra, Molde',62.7375,7.161,'含早餐，無廚房。')]),
+        I('18:35','stay','Scandic Alexandra Molde','Scandic Alexandra, Molde',62.7375,7.161,'含早餐，無廚房。入住 16:00 起、退房 12:00 前。')]),
       day('2027-06-16','大西洋海濱公路・奧勒松',[
         I('08:00','stay','Scandic Alexandra 出發（含早餐）','Scandic Alexandra, Molde',62.7375,7.161,''),
         I('09:52','sight','斯托爾塞桑德橋','Storseisundet Bridge',63.012,7.351,'車停 Eldhusøya 休息區，走礁石步道拍「衝向天際斷橋」，再開車來回 8 座跨海橋。'),
         I('13:25','food','奧勒松運河邊午餐','Ålesund',62.4723,6.1549,'新藝術風格港都，運河邊吃炸鱈魚或海鮮午餐（去趣行程標為 Ålesund first-aid station）。'),
         I('14:43','sight','Fjellstua 觀景台','Fjellstua, Ålesund',62.475,6.161,'開車繞後山直達山頂停車場（免爬 418 階），拍老城加遠方雪山全景。'),
-        I('','stay','Modern holiday home','Bergen',60.392,5.322,'住宿簡報上的 6/16 住宿，地址待補（去趣行程這天目前沒有列住宿）。隔天早上從卑爾根機場出發。')]),
+        I('','stay','Modern holiday home','Borgundvegen 499, 6015 Ålesund',62.466,6.33,'入住 15:00–23:30，有廚房、免費停車。隔天早上從奧勒松機場出發。')]),
       day('2027-06-17','飛回奧斯陸・桑拿船',[
-        I('08:00','transit','卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'國內線飛奧斯陸（尚未訂位）'),
-        I('12:00','transit','抵達奧斯陸機場','Oslo Gardermoen 機場 OSL',...OSL,''),
+        I('08:00','transit','奧勒松機場還車・報到（DY403）','Ålesund Airport Vigra 機場 AES',...AES,'DY403 10:10 起飛。租車單的還車時間是 12:00，要提早還車；08:00 為暫估。'),
+        I('11:05','transit','抵達奧斯陸機場（DY403）','Oslo Gardermoen 機場 OSL',...OSL,''),
         I('13:37','sight','奧斯陸歌劇院','Oslo Opera House 奧斯陸歌劇院',59.907,10.753,'走上斜坡屋頂俯瞰港區與峽灣。'),
-        I('14:56','sight','KOK 桑拿船，阿克爾碼頭','KOK Oslo Aker Brygge',59.9095,10.726,'4 人包一艘漂浮桑拿船 2 小時，85°C 桑拿後跳進 15°C 峽灣海水，再上船頂喝啤酒看歌劇院。'),
+        I('14:00','sight','KOK 桑拿船，Langkaia 碼頭','KOK Oslo Langkaia',59.907,10.748,'已訂，14:00–16:00。4 人包一艘漂浮桑拿船 2 小時，85°C 桑拿後跳進 15°C 峽灣海水，再上船頂喝啤酒看歌劇院。'),
         I('16:23','food','比約維卡海港晚餐','Bjørvika, Oslo',59.906,10.757,''),
         I('17:35','stay','Prinsens gate 8 公寓','Prinsens gate 8, Oslo',...PG8,'6/17–6/18 連住兩晚。房東 Elsa，入住 15:00、退房 11:00，有廚房、提供毛巾。')]),
       day('2027-06-18','奧斯陸藝術與購物',[
@@ -898,8 +899,8 @@ function sampleRaw(){
     flights:[
       {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 387',fromCode:'TPE',fromName:'臺灣桃園國際機場',fromTerm:'第二航廈',dep:EK387.dep,toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:EK387.arr,ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg。'+EK387.note},
       {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 159',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-09T07:30',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-09T12:35',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg'},
-      {id:uid(),type:'other',airline:'國內線（未訂）',no:'OSL→BGO',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-09T16:15',toCode:'BGO',toName:'卑爾根弗萊斯蘭機場',toTerm:'',arr:'2027-06-09T17:15',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
-      {id:uid(),type:'other',airline:'國內線（未訂）',no:'BGO→OSL',fromCode:'BGO',fromName:'卑爾根弗萊斯蘭機場',fromTerm:'',dep:'2027-06-17T08:00',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-17T12:00',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
+      {id:uid(),type:'other',airline:'挪威航空 Norwegian',no:'DY 616',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-09T14:40',toCode:'BGO',toName:'卑爾根弗萊斯蘭機場',toTerm:'',arr:'2027-06-09T15:35',ref:'',seat:'',note:'EK159 12:35 落地，轉機 2 小時 5 分。與阿聯酋航空分開訂票'},
+      {id:uid(),type:'other',airline:'挪威航空 Norwegian',no:'DY 403',fromCode:'AES',fromName:'奧勒松維格拉機場',fromTerm:'',dep:'2027-06-17T10:10',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-17T11:05',ref:'',seat:'',note:''},
       {id:uid(),type:'ret',airline:'阿聯酋航空 Emirates',no:'EK 160',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-19T14:35',toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:'2027-06-19T23:25',ref:'',seat:'',note:'A350-900，經濟艙，託運 30kg。杜拜轉機 4 小時 20 分'},
       {id:uid(),type:'ret',airline:'阿聯酋航空 Emirates',no:'EK 366',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-20T03:45',toCode:'TPE',toName:'臺灣桃園國際機場',toTerm:'第二航廈',arr:'2027-06-20T16:15',ref:'',seat:'',note:'A380-800，經濟艙，託運 30kg'}
     ],
@@ -907,17 +908,15 @@ function sampleRaw(){
     rates:{...DEFAULT_RATES}, ratesAt:null, ratesSrc:'default', settleCur:'TWD',
     todos:[
       {id:uid(),text:'填入阿聯酋航空訂位代號（公開網站不預先放入）',due:'',done:false},
-      {id:uid(),text:'訂國內線：6/9 奧斯陸→卑爾根（EK159 12:35 落地後）',due:'',done:false},
-      {id:uid(),text:'訂國內線：6/17 卑爾根→奧斯陸',due:'',done:false},
       {id:uid(),text:'EK 航班線上報到與選位（起飛前 48 小時）',due:'2027-06-07',done:false},
       {id:uid(),text:'申請國際駕照（租車已訂：Budget VW ID.4，6/11 07:00 取車）',due:'2027-05-15',done:false},
       {id:uid(),text:'電動車充電準備：下載挪威充電站 App、綁定信用卡',due:'',done:false},
-      {id:uid(),text:'補上 6/16 Modern holiday home 地址',due:'',done:false},
-      {id:uid(),text:'預約尼加斯冰川健行嚮導（6/13）',due:'',done:false},
       {id:uid(),text:'預訂 FjordSafari 納柔依峽灣快艇（6/12）',due:'',done:false},
       {id:uid(),text:'預訂弗洛姆鐵路車票（6/12）',due:'',done:false},
-      {id:uid(),text:'預約 KOK 奧斯陸桑拿船（6/17）',due:'',done:false},
       {id:uid(),text:'確認精靈之路、Aurlandsfjellet、Gamle Strynefjellsvegen 6 月開放',due:'',done:false},
+      {id:uid(),text:'確認 6/17 早上可在奧勒松機場提早還車（租車單寫 12:00，班機 10:10）',due:'',done:false},
+      {id:uid(),text:'確認 6/13 Hotel Alexandra 晚餐供應到幾點',due:'',done:false},
+      {id:uid(),text:'6/11 泛舟（10:00–14:00）與斯坦達爾瀑布、果園公路（Fv7）撞期，調整時間',due:'',done:false},
       {id:uid(),text:'下載 Google 離線地圖（峽灣區訊號不穩）',due:'',done:false}
     ],
     packing:[
@@ -943,6 +942,42 @@ function patchEK387(st){const is387=s=>/EK\s*0?387/i.test(s||'');
     f.dep=EK387.dep;if(f.arr===EK387.oldArr)f.arr=EK387.arr;f.note=(f.note||'').replace(EK387.oldNote,EK387.note);return true});
   st.days.filter(d=>d.date==='2027-06-09').forEach(d=>{const has=d.items.some(i=>is387(i.name)&&i.time==='01:30');
     d.items=d.items.filter(i=>{if(!is387(i.name)||i.time!=='00:30')return true;if(has)return false;i.time='01:30';return true})})}
+/* Bookings from the accommodation slides (2026-12-26). Each row: date, old time|name, old note, new time|name.
+   Only records still exactly as the old seed had them are touched; new values are copied from sample() so they live in one place. */
+const SLIDE_ITEMS=[
+  ['2027-06-09','12:35|抵達奧斯陸機場（EK159）','轉搭國內線前往卑爾根（尚未訂位）','12:35|抵達奧斯陸機場（EK159）'],
+  ['2027-06-09','17:15|抵達卑爾根機場','搭輕軌進市區約 1 小時','15:35|抵達卑爾根機場（DY616）'],
+  ['2027-06-09','22:33|Kong Oscars Apartment 入住','6/9–6/10 連住兩晚','22:33|Kong Oscars Apartment 入住'],
+  ['2027-06-11','07:00|Budget 取車（VW ID.4 電動車）','租車公司 Budget，車型 VW ID.4（電動車），沿途留意充電站。','07:00|Budget 取車（VW ID.4 電動車）'],
+  ['2027-06-11','10:17|斯坦達爾瀑布','走進瀑布後方不會淋濕的水濂洞步道拍照。','10:17|斯坦達爾瀑布'],
+  ['2027-06-11','12:16|哈丹格峽灣果園公路（Fv7）','沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。','12:16|哈丹格峽灣果園公路（Fv7）'],
+  ['2027-06-11','13:32|哈丹格大橋觀景台','','15:10|哈丹格大橋觀景台'],
+  ['2027-06-11','15:06|沃林格大瀑布','落差 182 公尺，峽谷上方的鋼鐵階梯步道；停車場緊鄰觀景台，約停留 1 小時。','16:10|沃林格大瀑布'],
+  ['2027-06-11','18:14|Ægir BrewPub','','19:30|Ægir BrewPub'],
+  ['2027-06-11','19:29|Wangen Apartments by Fjordresort','官網預訂','20:45|Wangen Apartments by Fjordresort'],
+  ['2027-06-13','10:08|尼加斯冰川健行','跟著專業嚮導穿冰爪走進蒂芬妮藍冰川裂隙，約 6 小時。','10:00|尼加斯冰川獨木舟＋健行（IceTroll）'],
+  ['2027-06-13','21:23|Hotel Alexandra 亞歷山德拉酒店','官網預訂','21:23|Hotel Alexandra 亞歷山德拉酒店'],
+  ['2027-06-14','20:13|Grande Hytteutleige og Camping','官網預訂（住宿名稱取自去趣行程）','20:13|Grande Hytteutleige og Camping'],
+  ['2027-06-15','18:35|Scandic Alexandra Molde','含早餐，無廚房。','18:35|Scandic Alexandra Molde'],
+  ['2027-06-16','|Modern holiday home','住宿簡報上的 6/16 住宿，地址待補（去趣行程這天目前沒有列住宿）。隔天早上從卑爾根機場出發。','|Modern holiday home'],
+  ['2027-06-17','08:00|卑爾根機場','國內線飛奧斯陸（尚未訂位）','08:00|奧勒松機場還車・報到（DY403）'],
+  ['2027-06-17','12:00|抵達奧斯陸機場','','11:05|抵達奧斯陸機場（DY403）'],
+  ['2027-06-17','14:56|KOK 桑拿船，阿克爾碼頭','4 人包一艘漂浮桑拿船 2 小時，85°C 桑拿後跳進 15°C 峽灣海水，再上船頂喝啤酒看歌劇院。','14:00|KOK 桑拿船，Langkaia 碼頭']];
+const SLIDE_FLIGHTS=[['OSL→BGO','2027-06-09T16:15','DY 616'],['BGO→OSL','2027-06-17T08:00','DY 403']];
+const SLIDE_TODOS_DONE=['訂國內線：6/9 奧斯陸→卑爾根（EK159 12:35 落地後）','訂國內線：6/17 卑爾根→奧斯陸','補上 6/16 Modern holiday home 地址','預約尼加斯冰川健行嚮導（6/13）','預約 KOK 奧斯陸桑拿船（6/17）'];
+const SLIDE_TODOS_NEW=['確認 6/17 早上','確認 6/13 Hotel','6/11 泛舟'];
+function patchSlides(st){const n=sample(),key=i=>(i.time||'')+'|'+(i.name||'').trim(),newDay=dt=>n.days.find(d=>d.date===dt);
+  SLIDE_ITEMS.forEach(([dt,was,note,now])=>st.days.filter(d=>d.date===dt).forEach(d=>{
+    const it=d.items.find(i=>key(i)===was&&(i.note||'')===note);if(!it)return;
+    Object.assign(it,newDay(dt).items.find(i=>key(i)===now),{id:it.id})}));
+  st.days.filter(d=>d.date==='2027-06-11').forEach(d=>{const nd=newDay(d.date);if(d.title==='哈丹格峽灣自駕')d.title=nd.title;
+    if(!d.items.some(i=>/泛舟|rafting/i.test(i.name||'')))d.items.push(nd.items.find(i=>i.name.includes('泛舟')))});
+  SLIDE_FLIGHTS.forEach(([no,dep,now])=>{const nf=n.flights.find(f=>f.no===now),bare=x=>(x||'').replace(/\s/g,'').toUpperCase();
+    const old=st.flights.find(f=>f.no===no&&f.dep===dep);if(!old)return;
+    if(st.flights.some(f=>bare(f.no)===bare(now)))st.flights=st.flights.filter(f=>f!==old);
+    else Object.assign(old,nf,{id:old.id,ref:old.ref||'',seat:old.seat||''})});
+  st.todos.forEach(t=>{if(SLIDE_TODOS_DONE.includes(t.text))t.done=true});
+  n.todos.filter(t=>SLIDE_TODOS_NEW.some(p=>t.text.startsWith(p))&&!st.todos.some(x=>x.text===t.text)).forEach(t=>st.todos.push(t))}
 /* Merge records that describe the same thing (same date, same flight, same to-do...). Returns true if anything changed. */
 function dedupe(st){let ch=false;
   const byDate={};const days=[];
@@ -1284,8 +1319,8 @@ function renderMemo(){
 
 /* ======================= render all ======================= */
 function renderAll(){
-  $('#sampleBanner').hidden=RO||state.seedVersion===SEED_VERSION||state.seedVersion===SEED_PATCH_FROM;
-  $('#patchBanner').hidden=RO||state.seedVersion!==SEED_PATCH_FROM;
+  $('#sampleBanner').hidden=RO||state.seedVersion===SEED_VERSION||SEED_PATCH_FROM.includes(state.seedVersion);
+  $('#patchBanner').hidden=RO||!SEED_PATCH_FROM.includes(state.seedVersion);
   if(RO)$$('main input:not([type=search]):not([type=checkbox]),main textarea').forEach(el=>{if(!el.closest('#mapSearch'))el.readOnly=true});
   if(RO)$$('main input[type=checkbox],#tripStart,#tripEnd').forEach(el=>el.disabled=true);
   renderHome();renderPlan();renderFlights();renderCrew();renderMoney();renderMemo();renderStories();renderLatestStory();renderDrama();
@@ -1321,7 +1356,7 @@ document.addEventListener('click',ev=>{
     case 'share-create':startSync(newTripId());break;
     case 'share-copy':{const v=$('#'+(b.dataset.target||'shareLink')).value;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(()=>toast('連結已複製，傳給旅伴吧'),()=>{$('#shareLink').select();toast('請長按連結複製')});else{$('#shareLink').select();toast('請長按連結複製')}break}
     case 'share-leave':if(!armed(b))return;stopSync();toast('這支手機已停止共用，資料仍保留在本機');break;
-    case 'seed-patch':patchEK387(state);state.seedVersion=SEED_VERSION;commit();toast('已更新 EK387 時間');break;
+    case 'seed-patch':patchEK387(state);patchSlides(state);state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已更新航班與訂位資訊');break;
     case 'seed-merge':{const n=sample();state.trip=n.trip;state.days=n.days;state.flights=n.flights;
       {const old=state.travelers.find(x=>x.name==='彤');if(old)old.name='姝彤';}
       n.travelers.forEach(t=>{if(!state.travelers.some(x=>x.name===t.name))state.travelers.push(t)});dedupe(state);state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已套用最新行程與航班');break}
