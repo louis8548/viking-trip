@@ -624,5 +624,61 @@
     "url": "https://en.wikipedia.org/wiki/L%C3%A1trabjarg"
    }
   ]
+ },
+ {
+  "id": "djupivogur-hans-jonatan",
+  "introduced": "2026-12-28",
+  "airAt": "2026-12-28T00:30:00+08:00",
+  "places": [
+   "Djúpivogur",
+   "都皮沃古爾",
+   "Langabúð"
+  ],
+  "title": "把自己偷走的人：都皮沃古爾的店長漢斯·約納坦",
+  "era": "1784 年 · 1802 年 · 1827 年 · 2018 年重建基因",
+  "summary": "8/20 下午，我們在都皮沃古爾的紅色老倉庫 Langabúð 歇腳。兩百年前，這裡的商站來了一個年輕人。哥本哈根的法院剛判定，他是別人的財產。",
+  "relation": "我們在這裡",
+  "lookFor": "找 8/20 在 Langabúð 拍的照片，看看背後的港口。1802 年，他就是從這個港灣上岸的。",
+  "body": [
+   "8/20 下午，我們停在都皮沃古爾，看了港邊的三十四顆石蛋，也看了鎮上最老的房子 Langabúð。那是一棟長長的紅色木屋，從前是丹麥商人的倉庫。",
+   "漢斯·約納坦（Hans Jónatan）1784 年生在加勒比海的聖克羅伊島，那裡當時是丹麥的殖民地，種甘蔗。母親艾蜜莉亞·蕾吉娜是黑人女奴，父親大概是個白人。照當時的規矩，母親是奴隸，孩子也是。他小時候被主人西梅爾曼家帶到哥本哈根，在宅子裡當僕人。",
+   "1801 年，英國艦隊開到哥本哈根外海。漢斯·約納坦十幾歲，從主人家跑出去，上了丹麥軍艦。4 月 2 日那場海戰，他那條船上死了三十九個人，他活了下來。王儲弗雷德里克寫信替他說話，他以為自己從此自由了。",
+   "主人的遺孀不這麼想。她叫人把他抓了起來，告上法院。1802 年，法官判她勝訴：他在丹麥住了多久都一樣，仍然是她的財產，可以送回西印度群島。王儲那封信，他手上沒有副本，拿不出來。",
+   "判決以後，他不見了。丹麥那邊再也沒有人知道他去了哪裡，一直到兩百年後。",
+   "他上了一條往冰島的船，在都皮沃古爾下船，到商站當學徒，跟店長學做生意。他沒有改名字，也沒有躲起來。有個來測量海岸的丹麥人見過他，在日記裡寫到他深褐色的皮膚和一頭黑色鬈髮，並沒有把他當成逃犯。",
+   "1819 年老店長過世，他接下了那間店。隔年，他娶了附近農莊的女兒卡特琳·安東尼烏斯多蒂爾，有兩個孩子長大成人。鄉親提起他，說他人緣很好。1827 年 12 月，他在田裡幹活時倒下，死的時候才四十三歲。",
+   "他的後代現在大約有一千人。2018 年，冰島的研究人員從其中一百八十二人的基因裡，一段一段找出不屬於北歐的部分，拼回了他母親三成八的基因，推測她的家族來自今天的貝南、奈及利亞與喀麥隆一帶。整個過程沒有用到他的遺骨。",
+   "人類學家吉斯利·保爾松（Gísli Pálsson）替他寫了傳記，書名叫《偷走自己的人》。2021 年 7 月，都皮沃古爾立起一座紀念他的雕塑，名字是「自由」。",
+   "《熔岩與王冠》第十三集裡，海爾格的母親從阿爾斯特被抓到挪威，她教給兒子的話，後來替兩邊的人傳了一次信。漢斯·約納坦的母親從哪裡來，沒有人記下來。兩百年後，答案在她冰島的子孫身上。"
+  ],
+  "images": [
+   {
+    "file": "Djupivogur-12-Langabud-2018-gje.jpg",
+    "caption": "都皮沃古爾的 Langabúð（8/20 我們在這裡）。",
+    "after": 0
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hans Jonatan（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/Hans_Jonatan"
+   },
+   {
+    "title": "Under the Staircase（London Review of Books）",
+    "url": "https://lrb.co.uk/v39/n20/karl-whitney/under-the-staircase"
+   },
+   {
+    "title": "Hans Jónatan（Visit Djúpivogur）",
+    "url": "https://visitdjupivogur.is/?p=6594"
+   },
+   {
+    "title": "Memorial to Rise of First Black Settler in Iceland（Iceland Monitor）",
+    "url": "https://icelandmonitor.mbl.is/news/news/2021/03/06/memorial_to_rise_of_first_black_settler_in_iceland"
+   },
+   {
+    "title": "Reconstructing an African haploid genome from the 18th century（Nature Genetics）",
+    "url": "https://www.nature.com/articles/s41588-017-0031-6"
+   }
+  ]
  }
 ]
