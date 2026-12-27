@@ -1039,5 +1039,53 @@
     "url": "https://www.italia.it/it/sicilia/siracusa/castello-maniace-siracusa-ortigia"
    }
   ]
+ },
+ {
+  "id": "palermo-vucciria-renamed-square",
+  "introduced": "2026-12-28",
+  "places": [
+   "武奇里亞市集夜宴",
+   "La Vucciria, Palermo",
+   "武奇里亞市集"
+  ],
+  "title": "改了兩次名字的市場：巴勒摩的武奇里亞",
+  "era": "十五至十八世紀 · 巴勒摩",
+  "summary": "6/26 晚上去的武奇里亞市集，官方替它改過兩次名字，巴勒摩人兩次都沒有改口。",
+  "relation": "我們在這裡",
+  "lookFor": "在市場中央找路牌，上面寫的是卡拉喬洛廣場（Piazza Caracciolo）。再聽聽旁邊的人怎麼叫它。",
+  "body": [
+   "6/26 晚上我們去武奇里亞吃牛脾麵包。這個地方的正式名稱是卡拉喬洛廣場，只是跟人問路的時候，還是說「武奇里亞」比較快。",
+   "這個名字本來跟肉有關。中世紀的巴勒摩人把宰牲口、賣肉的地方叫作 bucheria，一般認為跟法文的 boucherie（肉舖）同源。到了十五世紀中葉，屠宰已經搬走，文書上寫的是「舊肉市廣場」。",
+   "1454 年，官方想整頓這裡，禁止再開新的肉攤，要廣場「永遠替來來往往的人空出來」，還替它取了新名字，叫新廣場。研究這段歷史的學者寫得很乾脆：新的名稱沒能讓人忘掉舊的。後來這裡改賣蔬菜，大家就叫它「賣菜葉的肉市」。",
+   "1783 年又來了一次。總督多梅尼科・卡拉喬洛下令整頓廣場，由建築師卡洛・肯基沿著四周蓋起一圈柱廊，柱子整整齊齊，上面有石欄杆和花瓶。當時的貴族作家維拉比安卡侯爵誇它像一座高貴的圓形劇場。廣場從此用了總督的名字。",
+   "柱廊沒能完整留到今天。1895 到 1898 年開闢羅馬街，廣場東側連同一部分柱廊都拆了，旁邊那條做通心粉的麵條街也跟著消失。1908 年，市政府又在廣場上蓋了一棟辦公樓，空地剩下不到一半。",
+   "名字倒是留了下來。在巴勒摩話裡，vucciria 還有「吵吵鬧鬧、一團亂」的意思。當地從前有句俗話，說等武奇里亞的石板乾了，世界就要完了，因為攤販整天往貨上灑水，地上從來沒有乾過。如今攤子少了，石板乾了，晚上來的多半是喝酒吃小吃的人。",
+   "這一集的連載裡，卡倫在木籌背面添了一隻碗，想讓陶工家的窯從此算在糧行名下。老書記翻出二十年前的泥片，兩邊一對，添上去的那隻碗就不算數了。巴勒摩人沒有那麼麻煩，他們只是照舊喊原來的名字，一喊就是好幾百年。"
+  ],
+  "images": [
+   {
+    "file": "Mercato Vucciria, Castellammare, Palermo, Sicily, Italy - panoramio.jpg",
+    "caption": "巴勒摩的武奇里亞市集。",
+    "after": 0
+   }
+  ],
+  "sources": [
+   {
+    "title": "巴勒摩大學典藏：武奇里亞廣場的歷史研究（義大利文 PDF）",
+    "url": "https://iris.unipa.it/retrieve/e3ad891a-d5d7-da0e-e053-3705fe0a2b96/vucciria%20.pdf"
+   },
+   {
+    "title": "Balarm：巴勒摩市場的故事與軼聞（義大利文）",
+    "url": "https://www.balarm.it/news/la-verita-vi-prego-sui-mercati-di-palermo-storie-e-aneddoti-su-la-vucciria-e-gli-altri-95756"
+   },
+   {
+    "title": "義大利國家旅遊局：武奇里亞市集（英文）",
+    "url": "https://www.italia.it/en/sicily/palermo/vucciria-market"
+   },
+   {
+    "title": "維基百科：Vucciria（義大利文）",
+    "url": "https://it.wikipedia.org/wiki/Vucciria"
+   }
+  ]
  }
 ]
