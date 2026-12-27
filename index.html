@@ -527,7 +527,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 <main class="wrap">
   <div class="ro-banner" id="roBanner"><span>👁 唯讀檢視：這是旅伴分享的行程，只能觀看，不能修改。內容會自動更新。</span><span class="muted" id="roState">讀取中…</span></div>
   <div id="patchBanner" class="banner" hidden>
-    <span>行程有更新：EK387 改為 01:30 起飛、國內線 DY616 與 DY403、6/11 泛舟、6/13 冰川、6/17 桑拿與各晚住宿。6/11 會拿掉排不進去的斯坦達爾瀑布與果園公路。你們自己新增或改過的內容都不動。</span>
+    <span>行程有更新：EK387 改為 01:30 起飛、國內線 DY616 與 DY403、6/11 泛舟、6/13 冰川、6/17 桑拿與各晚住宿。6/11 的斯坦達爾瀑布與果園公路和泛舟撞期，先保留並加註。你們自己新增或改過的內容都不動。</span>
     <span class="row"><button class="btn sm gold" data-act="seed-patch">套用更新</button><button class="btn sm ghost" data-act="seed-dismiss">不用了</button></span>
   </div>
   <div id="sampleBanner" class="banner" hidden>
@@ -829,6 +829,8 @@ function sampleRaw(){
         I('07:00','transit','Budget 取車（VW ID.4 電動車）','Budget Bergen',60.392,5.322,'租車公司 Budget，車型 VW ID.4（電動車），沿途留意充電站。6/17 在奧勒松機場還車。'),
         I('08:00','stay','Kong Oscars Apartment 退房出發','Kong Oscars gate, Bergen',60.3935,5.3305,''),
         I('10:00','sight','沃斯泛舟（Voss Active 四級激流）','Nedkvitnesvegen 25, 5710 Skulestadmo',60.655,6.415,'10:00–14:00，已訂 4 人。09:45 前到集合地點。'),
+        I('10:17','sight','斯坦達爾瀑布','Steinsdalsfossen',60.373,6.122,'與 10:00–14:00 泛舟撞期，時間待調整。走進瀑布後方不會淋濕的水濂洞步道拍照。'),
+        I('12:16','sight','哈丹格峽灣果園公路（Fv7）','Øystese, Hardanger',60.386,6.205,'與 10:00–14:00 泛舟撞期，時間待調整。沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。'),
         I('15:10','sight','哈丹格大橋觀景台','Hardanger Bridge',60.4777,6.8288,'泛舟 14:00 結束後出發，時間為暫估。'),
         I('16:10','sight','沃林格大瀑布','Vøringsfossen',60.4258,7.2502,'落差 182 公尺，峽谷上方的鋼鐵階梯步道；停車場緊鄰觀景台，約停留 1 小時。'),
         I('19:30','food','Ægir BrewPub','Ægir BrewPub, Flåm',60.8625,7.1135,''),
@@ -914,7 +916,7 @@ function sampleRaw(){
       {id:uid(),text:'確認精靈之路、Aurlandsfjellet、Gamle Strynefjellsvegen 6 月開放',due:'',done:false},
       {id:uid(),text:'確認 6/17 早上可在奧勒松機場提早還車（租車單寫 12:00，班機 10:10）',due:'',done:false},
       {id:uid(),text:'確認 6/13 Hotel Alexandra 晚餐供應到幾點',due:'',done:false},
-      {id:uid(),text:'6/11 改去泛舟後，斯坦達爾瀑布與果園公路（Fv7）排不進當天，決定要不要改天去',due:'',done:false},
+      {id:uid(),text:'6/11 泛舟（10:00–14:00）與斯坦達爾瀑布、果園公路（Fv7）撞期，調整時間',due:'',done:false},
       {id:uid(),text:'下載 Google 離線地圖（峽灣區訊號不穩）',due:'',done:false}
     ],
     packing:[
@@ -940,15 +942,15 @@ function patchEK387(st){const is387=s=>/EK\s*0?387/i.test(s||'');
     f.dep=EK387.dep;if(f.arr===EK387.oldArr)f.arr=EK387.arr;f.note=(f.note||'').replace(EK387.oldNote,EK387.note);return true});
   st.days.filter(d=>d.date==='2027-06-09').forEach(d=>{const has=d.items.some(i=>is387(i.name)&&i.time==='01:30');
     d.items=d.items.filter(i=>{if(!is387(i.name)||i.time!=='00:30')return true;if(has)return false;i.time='01:30';return true})})}
-/* Bookings from the accommodation slides (2026-12-26). Each row: date, old time|name, old note, new time|name (null = drop).
+/* Bookings from the accommodation slides (2026-12-26). Each row: date, old time|name, old note, new time|name.
    Only records still exactly as the old seed had them are touched; new values are copied from sample() so they live in one place. */
 const SLIDE_ITEMS=[
   ['2027-06-09','12:35|抵達奧斯陸機場（EK159）','轉搭國內線前往卑爾根（尚未訂位）','12:35|抵達奧斯陸機場（EK159）'],
   ['2027-06-09','17:15|抵達卑爾根機場','搭輕軌進市區約 1 小時','15:35|抵達卑爾根機場（DY616）'],
   ['2027-06-09','22:33|Kong Oscars Apartment 入住','6/9–6/10 連住兩晚','22:33|Kong Oscars Apartment 入住'],
   ['2027-06-11','07:00|Budget 取車（VW ID.4 電動車）','租車公司 Budget，車型 VW ID.4（電動車），沿途留意充電站。','07:00|Budget 取車（VW ID.4 電動車）'],
-  ['2027-06-11','10:17|斯坦達爾瀑布','走進瀑布後方不會淋濕的水濂洞步道拍照。',null],
-  ['2027-06-11','12:16|哈丹格峽灣果園公路（Fv7）','沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。',null],
+  ['2027-06-11','10:17|斯坦達爾瀑布','走進瀑布後方不會淋濕的水濂洞步道拍照。','10:17|斯坦達爾瀑布'],
+  ['2027-06-11','12:16|哈丹格峽灣果園公路（Fv7）','沿途峽灣與櫻桃果園，在 Norheimsund 或 Øystese 午餐，路邊無人攤買果醬或櫻桃。','12:16|哈丹格峽灣果園公路（Fv7）'],
   ['2027-06-11','13:32|哈丹格大橋觀景台','','15:10|哈丹格大橋觀景台'],
   ['2027-06-11','15:06|沃林格大瀑布','落差 182 公尺，峽谷上方的鋼鐵階梯步道；停車場緊鄰觀景台，約停留 1 小時。','16:10|沃林格大瀑布'],
   ['2027-06-11','18:14|Ægir BrewPub','','19:30|Ægir BrewPub'],
@@ -963,11 +965,10 @@ const SLIDE_ITEMS=[
   ['2027-06-17','14:56|KOK 桑拿船，阿克爾碼頭','4 人包一艘漂浮桑拿船 2 小時，85°C 桑拿後跳進 15°C 峽灣海水，再上船頂喝啤酒看歌劇院。','14:00|KOK 桑拿船，Langkaia 碼頭']];
 const SLIDE_FLIGHTS=[['OSL→BGO','2027-06-09T16:15','DY 616'],['BGO→OSL','2027-06-17T08:00','DY 403']];
 const SLIDE_TODOS_DONE=['訂國內線：6/9 奧斯陸→卑爾根（EK159 12:35 落地後）','訂國內線：6/17 卑爾根→奧斯陸','補上 6/16 Modern holiday home 地址','預約尼加斯冰川健行嚮導（6/13）','預約 KOK 奧斯陸桑拿船（6/17）'];
-const SLIDE_TODOS_NEW=['確認 6/17 早上','確認 6/13 Hotel','6/11 改去泛舟後'];
+const SLIDE_TODOS_NEW=['確認 6/17 早上','確認 6/13 Hotel','6/11 泛舟'];
 function patchSlides(st){const n=sample(),key=i=>(i.time||'')+'|'+(i.name||'').trim(),newDay=dt=>n.days.find(d=>d.date===dt);
   SLIDE_ITEMS.forEach(([dt,was,note,now])=>st.days.filter(d=>d.date===dt).forEach(d=>{
     const it=d.items.find(i=>key(i)===was&&(i.note||'')===note);if(!it)return;
-    if(!now){d.items=d.items.filter(i=>i!==it);return}
     Object.assign(it,newDay(dt).items.find(i=>key(i)===now),{id:it.id})}));
   st.days.filter(d=>d.date==='2027-06-11').forEach(d=>{const nd=newDay(d.date);if(d.title==='哈丹格峽灣自駕')d.title=nd.title;
     if(!d.items.some(i=>/泛舟|rafting/i.test(i.name||'')))d.items.push(nd.items.find(i=>i.name.includes('泛舟')))});
