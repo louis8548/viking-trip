@@ -565,5 +565,64 @@
     "url": "https://en.wikipedia.org/wiki/Clement_of_Rome"
    }
   ]
+ },
+ {
+  "id": "latrabjarg-dhoon-1947",
+  "introduced": "2026-12-27",
+  "airAt": "2026-12-27T14:50:00+08:00",
+  "places": [
+   "Látrabjarg",
+   "拉特拉爾懸崖"
+  ],
+  "title": "採鳥蛋的繩子：拉特拉爾懸崖下的十二個船員",
+  "era": "1947 年 12 月 12 日 · 1948 年重拍時又遇船難 · 1949 年電影上映",
+  "summary": "8/24 下午，我們開了很久的爛路，到拉特拉爾懸崖看海鸚。1947 年冬天，這裡沒有路。一艘英國拖網船擱淺在崖下，附近的農夫帶著一匹馬和幾捆繩子走了過去。",
+  "relation": "我們在這裡",
+  "lookFor": "翻 8/24 下午在崖頂拍的照片，找一張往下看得到海的。想像冬天、天黑、下著雨，有人從那裡沿著一條繩子下去。",
+  "body": [
+   "8/24 下午，我們在 612 號公路上顛了一個多小時，三十六公里的路，為的是看海鸚。拉特拉爾懸崖長約十四公里，最高的地方超過四百四十公尺，是冰島最西邊的一角。夏天，崖壁上擠滿了海鳥。",
+   "住在附近的農家，從前每年夏天都下去撿鳥蛋。人綁在繩子上，從崖頂放下去，崖上的人拉著。誰的手穩，哪一塊石頭會鬆，大家心裡都有數。",
+   "1947 年 12 月 12 日，英國拖網船「敦號」（Dhoon）遇上惡劣天氣，擱淺在懸崖底下。船上有十五個人。那時候沒有公路通到這裡，船的上方是一整面石壁。",
+   "消息傳到附近的農莊，救難隊的農夫在黑暗裡走到崖邊，帶了一匹馱馬。十二個人沿著繩子下到崖底，那一段大約有一百二十公尺；三個人留在上面，把繩子拉住。他們趕到以前，已經有三名船員喪命。剩下的十二個，靠著一只救生圈，一個一個從船上被拉到岸邊。",
+   "可是潮水漲了，天也黑了。那天只來得及把七名船員和一名救難隊員吊上去。其他人在崖下一小塊突出的岩石上過了一夜。第二天又是風又是雨，才把剩下的人全部拉上崖頂，在帳棚裡再過一夜。",
+   "前後折騰了七十五個鐘頭。有人牽馬來接，船員卻不肯騎。他們太冷了，非得自己走路不可。",
+   "故事還沒完。隔年，冰島救難協會請導演奧斯卡·吉斯拉松（Óskar Gíslason）把這件事拍成電影，請人回到崖上重演。拍攝期間，另一艘英國拖網船「薩爾貢號」（Sargon）在不遠的帕特雷克斯峽灣擱淺了。導演扛著攝影機趕過去，拍下了真正的救援，後來剪進片子裡。電影在 1949 年上映，在國外也放映過。",
+   "懸崖附近現在立著一塊紀念碑。",
+   "《熔岩與王冠》第十二集裡，修士和海盜都跟著銜魚的海鸚找到了陸地。拉特拉爾的農夫也是跟著海鳥學會這門本事的。他們年年為了幾顆蛋練習上下懸崖，到了那年冬天，拉上來的是人。"
+  ],
+  "images": [
+   {
+    "file": "Iceland2008-Latrabjarg.bird.cliff.JPG",
+    "caption": "拉特拉爾懸崖（8/24 我們在這裡）。",
+    "after": 0
+   },
+   {
+    "file": "Björgunarafrekið við Látrabjarg - Minnisvarði 078.jpg",
+    "caption": "拉特拉爾懸崖附近的救援紀念碑。",
+    "after": 7
+   }
+  ],
+  "sources": [
+   {
+    "title": "Björgunarafrekið við Látrabjarg – endurfundir hljóðs og myndar（冰島國家檔案館）",
+    "url": "https://island.is/frett/bjoergunarafrekid-vid-latrabjarg-endurfundir-hljods-og-myndar"
+   },
+   {
+    "title": "In Depth in Westfjords（Frommer’s）",
+    "url": "https://www.frommers.com/destinations/westfjords/in-depth/"
+   },
+   {
+    "title": "Heimildarmynd um björgunarafrekið við Látrabjarg（Bæjarins besta）",
+    "url": "https://bb.is/2023/01/bio-paradis-heimildarmynd-um-bjorgunarafrekid-vid-latrabjarg/"
+   },
+   {
+    "title": "Látrabjarg in the Westfjords of Iceland（Guide to Iceland）",
+    "url": "https://guidetoiceland.is/connect-with-locals/regina/latrabjarg-in-the-westfjords"
+   },
+   {
+    "title": "Látrabjarg（Wikipedia）",
+    "url": "https://en.wikipedia.org/wiki/L%C3%A1trabjarg"
+   }
+  ]
  }
 ]
