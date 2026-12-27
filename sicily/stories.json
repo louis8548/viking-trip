@@ -986,5 +986,58 @@
     "url": "https://www.monrealetour.it/chiostro-dei-benedettini-monreale/"
    }
   ]
+ },
+ {
+  "id": "siracusa-maniace-bronze-rams",
+  "introduced": "2026-12-27",
+  "places": [
+   "馬尼亞塞城堡",
+   "Castello Maniace, Siracusa",
+   "諾曼王宮與帕拉提那禮拜堂"
+  ],
+  "title": "一頓飯換來兩隻銅羊：錫拉庫薩的馬尼亞塞城堡",
+  "era": "十五世紀 · 亞拉岡王朝治下的西西里",
+  "summary": "6/21 行程裡的馬尼亞塞城堡，大門兩側從前各趴著一隻古代銅羊。1448 年，有人在城堡裡請了一頓飯，後來銅羊就成了他的賞賜。",
+  "relation": "我們在這裡",
+  "lookFor": "站在城堡大門前，先看尖拱兩側牆上的托座，那是從前放銅羊的地方。真品只剩一隻，在巴勒摩的薩利納斯考古博物館。",
+  "body": [
+   "馬尼亞塞城堡在奧提伽島的最南端，三面都是海。十三世紀，腓特烈二世下令蓋了它，名字卻來自更早的一個人：1038 年替拜占庭攻下這座城的將軍馬尼亞切斯。",
+   "城堡的大門是一座尖拱，用各色古代大理石拼成。從前門的兩側各趴著一隻銅羊，跟真的公羊差不多大，回過頭來，嘴微微張著。牠們比城堡老得多。有人看風格，認為是西元前三世紀的希臘作品；也有人主張是羅馬帝國時代鑄的，到現在還沒有定論。",
+   "1448 年，錫拉庫薩人受不了重稅，鬧了起來。國王阿方索派傑拉奇侯爵喬萬尼・文蒂米利亞去收拾。照當地流傳的說法，他裝作跟城裡的貴族交好，請他們到城堡裡吃飯。客人來了大約二十位。坐定以後，大門的鐵閘落了下來，沒有一個人能走出去。他們都被砍了頭。",
+   "十六世紀的史家法澤洛記下了後面的事：國王為了酬謝他平亂，把門口那對銅羊賞給了他。侯爵把羊運回自己的領地卡斯泰爾博諾。他死後，兒子把牠們擺在父親的墓上。",
+   "羊沒有在墓上待太久。到了孫子那一代，這家人被控叛國，總督沒收家產，連銅羊一起搬到巴勒摩。牠們換過好幾個地方，最後住進王宮，有一間廳堂就叫「公羊廳」。那座王宮，就是我們 6/26 行程裡的諾曼王宮。歌德到西西里旅行的時候，在那裡看過牠們，那時還是一對。",
+   "1848 年巴勒摩起義，一隻銅羊毀在砲火裡。剩下的那隻修好以後送進博物館，身上還留著一個刻痕，像是被兩筆截斷的字母 D，有人猜是羅馬數字的五百。是誰刻的，什麼時候刻的，沒有人說得準。",
+   "這一集的連載裡，黛拉也拿著一件東西問了同樣的話。木籌正面的印子老了，背面的碗卻還是白的。能替東西作證的，有時候只剩東西自己身上那幾刀。"
+  ],
+  "images": [
+   {
+    "file": "Castello Maniace Portal.jpg",
+    "caption": "馬尼亞塞城堡的大門。銅羊從前就放在尖拱的兩側。",
+    "after": 1
+   },
+   {
+    "file": "DSC00165 - Ariete in bronzo, sec. III a.C. - Foto di G. Dall'Orto.jpg",
+    "caption": "倖存的那隻銅羊，現藏巴勒摩薩利納斯考古博物館。",
+    "after": 5
+   }
+  ],
+  "sources": [
+   {
+    "title": "Aretusapedia：馬尼亞塞城堡（義大利文）",
+    "url": "https://aretusapedia.it/scheda/castello-maniace/"
+   },
+   {
+    "title": "MediterraneoAntico：銅羊特展〈Il magnifico cornuto〉（義大利文）",
+    "url": "https://mediterraneoantico.it/articoli/eventi-mostre-musei/il-magnifico-cornuto/"
+   },
+   {
+    "title": "BlogSicilia：薩利納斯博物館的銅羊（義大利文）",
+    "url": "https://www.blogsicilia.it/palermo/lariete-in-bronzo-esposto-al-museo-salinas-di-palermo/346281/"
+   },
+   {
+    "title": "義大利國家旅遊局：馬尼亞塞城堡（義大利文）",
+    "url": "https://www.italia.it/it/sicilia/siracusa/castello-maniace-siracusa-ortigia"
+   }
+  ]
  }
 ]
