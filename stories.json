@@ -992,5 +992,46 @@
       "file": "Gudbrandsjuvet waterfalls.jpg",
       "caption": "瓦爾多拉河從古德布蘭峽谷的窄縫裡衝下來（挪威瓦爾達爾）"
     }
+  },
+  {
+    "id": "dalsnibba-road-1939",
+    "introduced": "2026-12-27",
+    "title": "達爾斯尼巴：一條 1939 年就修好、卻等了九年才開幕的山路",
+    "era": "山路完工：1939 年；正式開通：1948 年 7 月 19 日；柏油路面：2013 年",
+    "summary": "達爾斯尼巴山頂海拔 1,476 公尺，是能開車上去俯瞰蓋朗厄爾峽灣的最高點之一。通往山頂的收費山路 1939 年就修好了，可是第二次世界大戰接著爆發，這條路一直等到 1948 年夏天才正式開通。",
+    "body": [
+      "達爾斯尼巴（Dalsnibba）是蓋朗厄爾（Geiranger）南邊山谷盡頭的一座山，海拔 1,476 公尺，離蓋朗厄爾約 21 公里。就算到了夏天，山頂也常常積著雪。站在山頂往北看，整條蓋朗厄爾峽灣、山谷裡的村子和停在峽灣裡的郵輪，都縮成了一條細細的藍線和幾個小白點。",
+      "通往山頂的那段路叫尼巴路（Nibbevegen），是一條私人收費道路，由地方上的運輸公司 Geiranger Skysslag 經營。觀光局的介紹說，這段約 5 公里的山路有 11 個髮夾彎，坡度大約 10%，1939 年完工時，被看作挪威最有野心的築路工程之一。",
+      "這條路修好的時間點很不巧。1939 年秋天，第二次世界大戰在歐洲爆發；隔年 4 月，德軍入侵挪威，接下來五年，挪威都在佔領之下，沒有人有心思替一條觀光山路剪綵。路就這樣在山上空等著，冬天被雪埋，夏天再露出來，一直等到戰後，1948 年 7 月 19 日才正式開通。從完工到開幕，整整隔了九年。",
+      "這條路直到 2013 年才鋪上柏油。今天山頂多了一座叫「蓋朗厄爾天空步道」（Geiranger Skywalk）的觀景平台，平台邊緣底下，是一道約 500 公尺深的陡壁。"
+    ],
+    "places": [
+      "達爾斯尼巴",
+      "Dalsnibba",
+      "尼巴路",
+      "Nibbevegen",
+      "蓋朗厄爾天空步道",
+      "Geiranger Skywalk"
+    ],
+    "relation": "6/14 傍晚 18:45，從老斯特林山路下來以後，開車上達爾斯尼巴觀景台，再下山到蓋朗厄爾的 Grande 小木屋過夜。",
+    "lookFor": "上山時數一數髮夾彎，看是不是剛好 11 個。到了山頂，找找峽灣裡的郵輪，再看看路邊有沒有還沒融完的雪。想一想，這條路修好以後，在山上空等了九個冬天。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Dalsnibba",
+        "title": "Wikipedia · Dalsnibba"
+      },
+      {
+        "url": "https://fjordnorway.com/en/see-and-do/geiranger-skywalk---dalsnibba",
+        "title": "Fjord Norway · Geiranger Skywalk – Dalsnibba"
+      },
+      {
+        "url": "https://www.visitnorway.com/listings/geiranger-skywalk-dalsnibba/239272/",
+        "title": "Visit Norway · Geiranger Skywalk – Dalsnibba"
+      }
+    ],
+    "image": {
+      "file": "View of Dalsnibba from the access road, Stranda, 2006.jpg",
+      "caption": "從上山的路上望向達爾斯尼巴（挪威斯特蘭達，2006 年攝）"
+    }
   }
 ]
