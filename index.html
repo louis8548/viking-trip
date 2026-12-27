@@ -302,6 +302,31 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .route-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 @media (max-width:860px){.route-grid{grid-template-columns:minmax(0,1fr)}}
 .viewtog{flex:none}
+/* 緊急資訊 */
+.sos-panel{margin-top:16px;font-family:var(--f-cjk)}
+.sos-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.m .sos-grid,.m .sos-clinics{grid-template-columns:minmax(0,1fr)}
+.sos-call{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:10px 14px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel2);color:var(--fg);text-decoration:none}
+.sos-call:hover{border-color:var(--gold)}
+.sos-call .n{font-family:var(--f-cjk);font-variant-numeric:tabular-nums;font-size:22px;font-weight:900;line-height:1.25;color:var(--gold);white-space:nowrap}
+.sos-call.hot{border-color:#a92f22;background:#a92f22;color:#fff}
+.sos-call.hot .n{color:#fff}
+.sos-call .t b{display:block;font-size:15px}
+.sos-call .t small{display:block;font-size:13px;line-height:1.5}
+.sos-p{font-family:var(--f-cjk);font-size:14.5px;line-height:1.75;margin:12px 0;overflow-wrap:anywhere}
+.sos-say{margin-top:14px;font-size:14.5px}
+.sos-say p{margin:6px 0 10px;font-size:15px}
+#sosGeo{font-variant-numeric:tabular-nums;font-weight:700;user-select:all}
+.sos-warn{margin:10px 0;padding:9px 12px;border:1px solid var(--warn);border-radius:var(--r);font-size:14px;line-height:1.7}
+.sos-steps{margin:14px 0;padding-left:22px;font-size:14.5px;line-height:1.75}
+.sos-steps li{margin-bottom:6px}
+.sos-src{margin:14px 0 0;font-size:12.5px;line-height:2;color:var(--muted)}
+.sos-clinics{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sos-clinic{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);font-size:15px;line-height:1.55}
+.sos-clinic .w{font-size:13px;color:var(--gold);font-weight:700}
+.sos-clinic .ad{font-size:14px;user-select:all}
+.sos-clinic .nt{font-size:13px;color:var(--muted)}
+.sos-clinic .row{margin-top:8px}
 .syncbadge{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--ok);border-radius:999px;color:var(--ok);font-family:var(--f-cjk);font-size:12.5px;font-weight:700;white-space:nowrap}
 .syncbadge i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .syncbadge.off{border-color:var(--warn);color:var(--warn)}
@@ -445,8 +470,8 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .story-sources a{display:inline-block;padding-block:5px;text-underline-offset:4px;overflow-wrap:anywhere}
 /* Keep all tabs readable and reachable on phones. */
 .m body{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
-.m nav.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-.m nav.tabs a{font-size:13px;min-height:52px}
+.m nav.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.m nav.tabs a{font-size:clamp(11.5px,3.3vw,13px);min-height:52px}
 .m nav.tabs a .full{display:inline}
 .m nav.tabs a svg{width:20px;height:20px}
 .m .music{position:relative;right:auto;bottom:auto;z-index:auto}
@@ -454,6 +479,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .m .music-player{position:absolute;top:calc(100% + 14px);right:0;z-index:60}
 .m .toast{bottom:calc(138px + env(safe-area-inset-bottom,0px))}
 .m .story{scroll-margin-top:80px}
+nav.tabs a.sos-tab:not([aria-current=page]),nav.tabs a.sos-tab:not([aria-current=page]) svg{color:var(--bad)}
 
 /* ---------- View-only link ---------- */
 .ro [data-act^="add-"],.ro [data-act^="edit-"],.ro [data-act^="del-"],.ro [data-act="pack-reset"],.ro #todoForm,.ro #packForm,.ro #crewForm,.ro #sharePanel,.ro #recordsPanel,.ro #sampleBanner,.ro #patchBanner,.ro [data-recolor]{display:none!important}
@@ -531,6 +557,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-desk" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-drama" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4M10 8.5v5l4-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3.5L22 20.5H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17v1.6" stroke="currentColor" stroke-width="2.2"/></symbol>
     <symbol id="i-saga" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 17a3 3 0 0 1 3-3h11M10 7v4l2-1.5 2 1.5V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14v-3h5M12 8.5l2.5 2.5L12 13.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   </defs>
@@ -557,6 +584,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
       <a href="#memo"><svg><use href="#i-memo"/></svg>備忘錄</a>
       <a href="#stories"><svg><use href="#i-saga"/></svg><span><span class="full">歷史</span>故事</span></a>
       <a href="#drama"><svg><use href="#i-drama"/></svg><span><span class="full">挪威</span>八點檔</span></a>
+      <a href="#sos" class="sos-tab"><svg><use href="#i-sos"/></svg>緊急</a>
     </nav>
   </div>
   <div class="knot" aria-hidden="true"></div>
@@ -777,6 +805,90 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
         <div class="checklist" id="packList"></div>
         <div class="row" style="margin-top:12px"><button class="btn sm ghost" data-act="pack-reset">全部取消勾選</button></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= SOS: static on purpose, so the saved offline copy always has it ================= -->
+  <section class="page" id="p-sos">
+    <div class="page-head"><h2>緊急資訊 <span class="en">EMERGENCY</span></h2></div>
+    <p class="sos-p" style="margin-top:0">點號碼就能撥打。沒有網路也能看這一頁。電話與地址查核於 2026/12/28，出發前請再對一次來源。</p>
+    <div class="panel sos-panel">
+      <h3>有危險，馬上打 <span class="en">CALL NOW</span></h3>
+      <div class="sos-grid">
+        <a class="sos-call hot" href="tel:113"><span class="n">113</span><span class="t"><b>救護車</b><small>有人昏迷、胸痛、大量出血、重傷</small></span></a>
+        <a class="sos-call hot" href="tel:112"><span class="n">112</span><span class="t"><b>警察</b><small>車禍、犯罪、有立即危險；不確定打哪支時也打這支</small></span></a>
+        <a class="sos-call hot" href="tel:110"><span class="n">110</span><span class="t"><b>消防</b><small>火災、受困、電動車起火</small></span></a>
+        <a class="sos-call hot" href="tel:120"><span class="n">120</span><span class="t"><b>海上救援</b><small>遊船或快艇在峽灣出事</small></span></a>
+      </div>
+      <div class="sos-say"><b>接通後先說位置，再說發生什麼事</b>
+        <p lang="en">We need help. We are at … (place or road number). There are … people injured. We speak English.</p>
+        <div class="row"><button class="btn sm" type="button" data-act="sos-geo">顯示我現在的座標</button><span id="sosGeo" aria-live="polite"></span></div>
+      </div>
+      <p class="sos-src">來源：<a href="https://oslo.kommune.no/english/life-in-oslo/emergency-services" target="_blank" rel="noopener">奧斯陸市政府</a>、<a href="https://www.dsb.no/contentassets/708f07e26f2340f2b6843c89c393ab2a/safe_at_sea_in_norway_english_juni_2025_final.pdf" target="_blank" rel="noopener">挪威民防局海上安全手冊</a></p>
+    </div>
+    <div class="panel sos-panel">
+      <h3>不緊急，但需要幫忙 <span class="en">NON-URGENT</span></h3>
+      <div class="sos-grid">
+        <a class="sos-call" href="tel:116117"><span class="n">116 117</span><span class="t"><b>急診門診 Legevakt</b><small>今天就要看醫生，但沒有生命危險。24 小時，先打再去</small></span></a>
+        <a class="sos-call" href="tel:02800"><span class="n">02800</span><span class="t"><b>警察（不緊急）</b><small>護照或財物遭竊要報案。撥不通改打 +47 02800</small></span></a>
+        <a class="sos-call" href="tel:+4722591300"><span class="n">+47 22 59 13 00</span><span class="t"><b>中毒諮詢</b><small>誤食野菇、藥物或化學品</small></span></a>
+      </div>
+      <p class="sos-src">來源：<a href="https://helsenorge.no/other-languages/english/out-of-hours-medical-service" target="_blank" rel="noopener">挪威衛生入口</a>、<a href="https://www.politiet.no/english/contact-the-police" target="_blank" rel="noopener">挪威警察</a>、<a href="https://www.fhi.no/en/ab/niph/emergency-numbers/" target="_blank" rel="noopener">挪威公衛院</a></p>
+    </div>
+    <div class="panel sos-panel">
+      <h3>車子拋錨或車禍 <span class="en">ROADSIDE</span></h3>
+      <div class="sos-grid">
+        <a class="sos-call hot" href="tel:+4722950026"><span class="n">+47 22 95 00 26</span><span class="t"><b>Budget 道路救援</b><small>24 小時。故障、爆胎、沒電都先打這支</small></span></a>
+        <a class="sos-call" href="tel:+4722175175"><span class="n">+47 22 175 175</span><span class="t"><b>道路管制中心</b><small>路上有落石、淹水或障礙物</small></span></a>
+        <a class="sos-call" href="tel:+4722073000"><span class="n">+47 22 07 30 00</span><span class="t"><b>挪威公路局</b><small>問路況，按 9 聽英文</small></span></a>
+        <a class="sos-call" href="tel:+4766771111"><span class="n">+47 66 77 11 11</span><span class="t"><b>Budget 客服</b><small>週一至週五 09:00–18:00，不是救援電話</small></span></a>
+      </div>
+      <ol class="sos-steps">
+        <li>開雙黃燈，穿上反光背心，人退到護欄外，再放三角警示牌。</li>
+        <li>有人受傷打 113；車禍有危險打 112；冒煙或起火打 110，離車子遠一點。</li>
+        <li>打租車合約上的救援電話；找不到合約就打上面的 Budget 道路救援。不要自己找拖車，Budget 要求只能聯絡他們或他們的救援公司。</li>
+        <li>拍下車損、對方車牌、路牌和現場。</li>
+      </ol>
+      <p class="sos-warn">爆胎、鑰匙遺失只有加購完整道路救援才包含，沒加購會另外收費。電動車沒電拖吊算不算在內，官網沒有寫，取車時請問清楚。</p>
+      <p class="sos-src">來源：<a href="https://www.budget.no/kontakt-oss" target="_blank" rel="noopener">Budget 挪威</a>、<a href="https://faq.budget.no/question-category/your-vehicle/" target="_blank" rel="noopener">Budget 常見問題</a>、<a href="https://vegvesen.no/en/about-us/contact-us/give-us-a-call" target="_blank" rel="noopener">挪威公路局</a></p>
+    </div>
+    <div class="panel sos-panel">
+      <h3>台灣駐外館處 <span class="en">TAIWAN MISSION</span></h3>
+      <p class="sos-p">台灣在挪威沒有館處，由<b>駐瑞典台北代表團</b>兼管。護照遺失、被捕、重大傷病時聯絡。</p>
+      <div class="sos-grid">
+        <a class="sos-call hot" href="tel:+46706755089"><span class="n">+46 70 675 5089</span><span class="t"><b>代表團緊急電話</b><small>只接急難重大事件</small></span></a>
+        <a class="sos-call" href="tel:+4687288513"><span class="n">+46 8 728 85 13</span><span class="t"><b>代表團辦公室</b><small>週一至週五 09:00–12:00、13:00–17:00</small></span></a>
+        <a class="sos-call" href="tel:+886800085095"><span class="n">+886 800 085 095</span><span class="t"><b>外交部緊急聯絡中心</b><small>從國外撥打，要付國際電話費</small></span></a>
+      </div>
+      <p class="sos-p">地址：Sveavägen 168, 3tr., 113 46 Stockholm，瑞典<br>Email：<a href="mailto:swe@mofa.gov.tw">swe@mofa.gov.tw</a></p>
+      <p class="sos-warn">地址待確認：領事局英文頁寫的是 Sveavägen 166, 18tr，和中文頁不同。要親自過去前，先打電話問。</p>
+      <p class="sos-warn">800-0885-0885 全球免付費專線的適用名單沒有挪威，在挪威請不要指望這支。</p>
+      <p class="sos-src">來源：<a href="https://www.boca.gov.tw/sp-foof-countrycp-03-67-641bb-03-1.html" target="_blank" rel="noopener">領事局：駐瑞典代表團</a>、<a href="https://www.boca.gov.tw/np-53-1.html" target="_blank" rel="noopener">領事局：緊急聯絡中心</a>、<a href="https://depart.moe.edu.tw/ed2500/cp.aspx?n=0beff50b81923e92&amp;s=2421206077ebb11f" target="_blank" rel="noopener">免付費專線適用國家</a></p>
+    </div>
+    <div class="panel sos-panel">
+      <h3>沿途急診門診 <span class="en">CLINICS</span></h3>
+      <p class="sos-p">去之前都先打 116 117，由他們告訴你該去哪裡。有生命危險直接打 113。</p>
+      <div class="sos-clinics">
+        <div class="sos-clinic"><div class="w">6/9–6/11　卑爾根</div><b>Bergen legevakt</b><div class="ad">Solheimsgaten 9, Bergen</div><div class="row"><a class="btn sm" href="tel:116117">116 117</a><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Bergen%20legevakt%20Solheimsgaten%209%2C%20Bergen" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="sos-clinic"><div class="w">6/11　沃斯泛舟</div><b>Voss legevakt（在 Voss 醫院）</b><div class="ad">Sjukehusvegen 16, Voss</div><div class="nt">24 小時</div><div class="row"><a class="btn sm" href="tel:116117">116 117</a><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Voss%20legevakt%EF%BC%88%E5%9C%A8%20Voss%20%E9%86%AB%E9%99%A2%EF%BC%89%20Sjukehusvegen%2016%2C%20Voss" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="sos-clinic"><div class="w">6/11–6/12　艾於蘭、弗洛姆</div><b>Lærdal legevakt（在 Lærdal 醫院）</b><div class="ad">Sjukehusvegen 9, 6887 Lærdal</div><div class="nt">平日 15:30–08:00，週末全天。平日白天打 Aurland 診所 <a href="tel:+4757632999">+47 57 63 29 99</a></div><div class="row"><a class="btn sm" href="tel:116117">116 117</a><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=L%C3%A6rdal%20legevakt%EF%BC%88%E5%9C%A8%20L%C3%A6rdal%20%E9%86%AB%E9%99%A2%EF%BC%89%20Sjukehusvegen%209%2C%206887%20L%C3%A6rdal" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="sos-clinic"><div class="w">6/12–6/13　松恩達爾、尼加斯冰川</div><b>松恩達爾地區 Legevakt</b><div class="nt">看診地點待確認，打電話時會告知</div><div class="row"><a class="btn sm" href="tel:116117">116 117</a></div></div>
+        <div class="sos-clinic"><div class="w">6/13–6/14　羅恩</div><b>Nordfjord legevakt</b><div class="ad">Sjukehusvegen 14, 6770 Nordfjordeid</div><div class="nt">平日 16:00–08:00 與週末。平日白天打 Stryn 診所 <a href="tel:+4758876980">+47 58 87 69 80</a>。地址取自電話簿，去之前請確認</div><div class="row"><a class="btn sm" href="tel:116117">116 117</a><a class="btn sm" href="tel:+4757885761">+47 57 88 57 61</a><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Nordfjord%20legevakt%20Sjukehusvegen%2014%2C%206770%20Nordfjordeid" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="sos-clinic"><div class="w">6/14–6/15　蓋朗厄爾</div><b>Sjøholt legevakt</b><div class="ad">Sjøholtvegen 86, Sjøholt</div><div class="nt">平日 16:00–22:00、週末 08:00–22:00；22:00 後改去奧勒松。平日白天打 Stranda 診所 <a href="tel:+4770268120">+47 70 26 81 20</a></div><div class="row"><a class="btn sm" href="tel:116117">116 117</a><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Sj%C3%B8holt%20legevakt%20Sj%C3%B8holtvegen%2086%2C%20Sj%C3%B8holt" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="sos-clinic"><div class="w">6/15–6/16　莫爾德</div><b>Molde legevakt</b><div class="ad">Veøygata 1, 6413 Molde</div><div class="nt">第二支是給外國旅客的電話</div><div class="row"><a class="btn sm" href="tel:116117">116 117</a><a class="btn sm" href="tel:+4771274020">+47 71 27 40 20</a><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Molde%20legevakt%20Ve%C3%B8ygata%201%2C%206413%20Molde" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="sos-clinic"><div class="w">6/16–6/17　奧勒松</div><b>Ålesund legevakt</b><div class="ad">Åsesvingen 16, 6017 Ålesund</div><div class="nt">東側入口</div><div class="row"><a class="btn sm" href="tel:116117">116 117</a><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%85lesund%20legevakt%20%C3%85sesvingen%2016%2C%206017%20%C3%85lesund" target="_blank" rel="noopener">地圖</a></div></div>
+        <div class="sos-clinic"><div class="w">6/17–6/19　奧斯陸</div><b>Oslo legevakt（在 Aker 醫院）</b><div class="ad">Trondheimsveien 233, Oslo</div><div class="nt">24 小時</div><div class="row"><a class="btn sm" href="tel:116117">116 117</a><a class="btn sm" href="tel:+4723487200">+47 23 48 72 00</a><a class="btn sm ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Oslo%20legevakt%EF%BC%88%E5%9C%A8%20Aker%20%E9%86%AB%E9%99%A2%EF%BC%89%20Trondheimsveien%20233%2C%20Oslo" target="_blank" rel="noopener">地圖</a></div></div>
+      </div>
+      <p class="sos-src">來源：<a href="https://www.bergen.kommune.no/omkommunen/avdelinger/bergen-legevakt" target="_blank" rel="noopener">卑爾根</a>、<a href="https://voss.herad.no/tenester/helse-sosial-og-omsorg/legetenester/legevakt/" target="_blank" rel="noopener">沃斯</a>、<a href="https://laerdal.kommune.no/tenester/helse-og-omsorg/helsetenester/legetenester/legevakt/" target="_blank" rel="noopener">Lærdal</a>、<a href="https://www.aurland.kommune.no/article/kontakt-oss" target="_blank" rel="noopener">Aurland</a>、<a href="https://www.sogndal.kommune.no/snarvegar/viktige-telefonnummer" target="_blank" rel="noopener">松恩達爾</a>、<a href="https://www.stryn.kommune.no/tenester/helse-og-sosial/akutt-hjelp-og-kriser/legevakt/" target="_blank" rel="noopener">Stryn</a>、<a href="https://www.1881.no/legevakt/legevakt-vestland/legevakt-nordfjordeid/nordfjord-legevakt_105987150S1/" target="_blank" rel="noopener">Nordfjordeid（電話簿）</a>、<a href="https://www.stranda.kommune.no/tenester/helse-og-sosial/helse/legeteneste/" target="_blank" rel="noopener">Stranda</a>、<a href="https://www.molde.kommune.no/helse-og-omsorg/akutt-helsehjelp/kontakt-legevakten/" target="_blank" rel="noopener">莫爾德</a>、<a href="https://alesund.kommune.no/kommunen/alle-einingar/kommunalomrade-helse/legetenester-og-akutt-helseberedskap/alesund-interkommunale-legevakt/" target="_blank" rel="noopener">奧勒松</a>、<a href="https://www.oslo.kommune.no/english/healthcare/emergency-room" target="_blank" rel="noopener">奧斯陸</a></p>
+    </div>
+    <div class="panel sos-panel">
+      <h3>出發前準備 <span class="en">BEFORE YOU GO</span></h3>
+      <ul class="sos-steps">
+        <li>用平常的方式開一次這個網站，之後沒有網路也能看這一頁。打電話仍然需要手機訊號。</li>
+        <li>裝 <a href="https://norskluftambulanse.no/eng/hjelp113/" target="_blank" rel="noopener">Hjelp 113</a>（免費，有英文）：能直接撥緊急電話，並顯示你的座標。</li>
+        <li>每個人把自己的旅遊保險海外急難電話和保單號碼存進手機。這個網站是公開的，不要寫在這裡。</li>
+        <li>護照照片存一份在手機裡，不要只放雲端。</li>
+      </ul>
     </div>
   </section>
 </main>
@@ -1099,7 +1211,7 @@ function armed(btn){if(btn.classList.contains('armed'))return true;
   setTimeout(()=>{if(btn.isConnected&&btn.classList.contains('armed')){btn.classList.remove('armed');btn.innerHTML=btn.dataset.label}},3500);return false}
 
 /* ======================= router ======================= */
-const PAGES=['home','plan','route','flights','money','memo','stories','drama'];
+const PAGES=['home','plan','route','flights','money','memo','stories','drama','sos'];
 function route(){let h=(location.hash||'').slice(1);if(h==='crew'){history.replaceState(null,'','#money');h='money'}const [pg,...sub]=h.split('/');const p=PAGES.includes(pg)?pg:'home';
   if(p==='drama')openDramaHash(sub);else if(reader)closeReader();
   $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
@@ -1600,6 +1712,9 @@ document.addEventListener('click',ev=>{
     case 'share-create':startSync(newTripId());break;
     case 'share-copy':{const v=$('#'+(b.dataset.target||'shareLink')).value;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(()=>toast('連結已複製，傳給旅伴吧'),()=>{$('#shareLink').select();toast('請長按連結複製')});else{$('#shareLink').select();toast('請長按連結複製')}break}
     case 'share-leave':if(!armed(b))return;stopSync();toast('這支手機已停止共用，資料仍保留在本機');break;
+    case 'sos-geo':{const g=$('#sosGeo');if(!navigator.geolocation){g.textContent='這支手機不支援定位';break}g.textContent='定位中…';
+      navigator.geolocation.getCurrentPosition(p=>g.textContent=`${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}（誤差約 ${Math.round(p.coords.accuracy)} 公尺）`,
+        e=>g.textContent=e.code===1?'沒有定位權限，請到手機設定開啟':'抓不到位置，請到空曠處再試',{enableHighAccuracy:true,timeout:30000,maximumAge:0});break}
     case 'seed-patch':patchEK387(state);patchSlides(state);state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已更新航班與訂位資訊');break;
     case 'seed-merge':{const n=sample();keepTravel(state.days,n.days);state.trip=n.trip;state.days=n.days;state.flights=n.flights;
       {const old=state.travelers.find(x=>x.name==='彤');if(old)old.name='姝彤';}
