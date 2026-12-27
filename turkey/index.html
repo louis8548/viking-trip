@@ -440,7 +440,9 @@ body{padding-bottom:64px}
 .m nav.tabs a{font-size:13px;min-height:52px}
 .m nav.tabs a .full{display:inline}
 .m nav.tabs a svg{width:20px;height:20px}
-.m .music{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+.m .music{position:relative;right:auto;bottom:auto;z-index:auto}
+.m .music-btn{width:44px;min-height:44px;padding:0;justify-content:center;box-shadow:none}
+.m .music-player{position:absolute;top:calc(100% + 14px);right:0;z-index:60}
 .m .toast{bottom:calc(138px + env(safe-area-inset-bottom,0px))}
 .m .story{scroll-margin-top:80px}
 
@@ -487,35 +489,57 @@ body{padding-bottom:64px}
 .ro #lb [data-act="photo-del"],.ro #lb [data-act="photo-cap"],#lb.drv [data-act="photo-del"],#lb.drv [data-act="photo-cap"]{display:none!important}
 
 /* ---------- 土耳其八點檔 serial ---------- */
-.arcs{display:flex;gap:4px;margin:0 0 16px}
-.arcs{flex-wrap:wrap}
-.arcs span{flex:1 1 110px;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:3px;font-family:var(--f-cjk);font-size:13px;color:var(--muted);background:var(--panel)}
-.arcs span.on{border-color:var(--gold);color:var(--gold-ink);background:var(--gold);font-weight:700}
-.arcs span.done{color:var(--gold);border-color:var(--gold)}
-.ep{padding:18px 20px;width:100%;max-width:780px;margin:0 auto}
-.ep .eyebrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-family:var(--f-cjk)}
-.ep .eyebrow .no{font-family:var(--f-num);color:var(--gold);font-weight:700;letter-spacing:.08em}
-.ep .eyebrow .arc{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 8px}
-.ep h3{font-size:19px;margin-bottom:8px}
-.ep .recap{font-family:var(--f-cjk);font-size:14px;color:var(--muted);margin:0 0 10px;border-left:3px solid var(--line2);padding-left:10px}
-.ep .txt p{font-family:var(--f-cjk);margin:0 0 10px;font-size:15.5px;line-height:1.95}
-.ep .next{font-family:var(--f-cjk);font-weight:700;color:var(--gold);margin:14px 0 6px;font-size:14.5px}
-.ep .note{font-family:var(--f-cjk);font-size:13px;color:var(--muted);margin:10px 0 0}
-.ep details summary{cursor:pointer;color:var(--gold);font-family:var(--f-cjk);font-size:13.5px;font-weight:700;margin-bottom:8px;list-style:none}
-.ep details summary::-webkit-details-marker{display:none}
-.ep details[open] summary .more{display:none}
-.ep details:not([open]) summary .less{display:none}
-.ep.latest{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.ep .note ul{margin:6px 0 0;padding-left:1.3em}
-.ep .note li{margin:0 0 6px;line-height:1.75}
-.ep-list{display:grid;gap:12px}
-.ep .ep-sc{font-family:var(--f-cjk);font-size:16px;color:var(--gold);margin:22px 0 10px;letter-spacing:.06em}
-.ep .txt p{text-indent:2em}
+.arcs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.arcs button{padding:8px 2px;min-height:48px;border:1px solid var(--line2);border-radius:4px;font-family:var(--f-cjk);font-size:13px;line-height:1.35;background:var(--panel);cursor:pointer}
+.arcs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold-ink);background:var(--gold);font-weight:700}
+.arcs button:disabled{color:var(--muted);border-style:dashed;cursor:default;background:none}
+.ep-list{display:grid;gap:10px}
+.ep-card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);color:var(--fg);text-decoration:none;font-family:var(--f-cjk)}
+.ep-card:hover{border-color:var(--gold)}
+.ep-card .n{grid-row:1/4;font-family:var(--f-num);font-weight:700;font-size:23px;line-height:1.3;color:var(--gold);text-align:center}
+.ep-card .n.x{font-size:14px;line-height:2.1;font-family:var(--f-cjk)}
+.ep-card b{font-size:17px;line-height:1.45}
+.ep-card .bl{font-size:14px;line-height:1.65;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep-card .mt{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+.ep-card .mt .hl{color:var(--gold);font-weight:700}
+.ep-card.latest{border-color:var(--gold)}
+.ep-resume{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 16px;border-radius:var(--r);background:var(--gold);color:var(--gold-ink);text-decoration:none;font-family:var(--f-cjk)}
+.ep-resume span{flex:1;min-width:0;font-size:13px}.ep-resume b{display:block;font-size:16px;line-height:1.45}
+
+/* ---------- 八點檔 reader: one scene per page, site header and tabs out of the way ---------- */
+.reading header.top,.reading footer.wrap{display:none}
+.reading body,.m.reading body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.reading main.wrap{padding-top:0}
+.reading:not(.m) .music{bottom:84px}
+.reader{font-family:var(--f-cjk);max-width:42em;margin:0 auto;font-size:var(--rd,18px);touch-action:pan-y pinch-zoom}
+.rd-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;display:flex;align-items:center;gap:8px;padding:8px 0;font-size:14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.rd-top .tt{flex:1;min-width:0;text-align:center;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-bar{position:absolute;left:0;bottom:-2px;height:3px;background:var(--gold);width:0}
+.rd-set{font-size:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:12px 14px;margin:12px 0;display:grid;gap:10px}
+.rd-set .row{align-items:center}
+.rd-title{margin:26px 0 20px;text-align:center}
+.rd-title .no{color:var(--gold);font-family:var(--f-num);font-weight:700;font-size:15px;letter-spacing:.1em}
+.rd-title h3{display:block;font-family:var(--f-cjk);font-size:1.5em;line-height:1.45;margin:6px 0 0;text-wrap:balance}
+.rd-sc{font-family:var(--f-cjk);font-size:1.2em;line-height:1.5;color:var(--gold);margin:28px 0 20px;text-align:center}
+.reader .txt p{margin:0 0 1em;line-height:2;text-indent:2em;overflow-wrap:anywhere}
+.reader details.fold{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin:12px 0;font-size:15px}
+.reader details.fold summary{cursor:pointer;padding:11px 14px;font-weight:700;color:var(--gold);min-height:44px}
+.reader details.fold>div{padding:0 14px 12px;line-height:1.85}
+.reader details.fold p{margin:0 0 .8em}
+.rd-toc{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.rd-toc button{width:100%;text-align:left;padding:10px 8px;min-height:44px;border:0;border-radius:4px;background:none;cursor:pointer}
+.rd-toc button[aria-current=true]{background:color-mix(in srgb,var(--gold) 16%,transparent);font-weight:700}
+.rd-end{margin:34px 0 10px;padding:18px 0 0;border-top:1px solid var(--line2);font-size:15px}
+.rd-end .next{color:var(--fg);line-height:1.9;margin:0 0 14px}
+.rd-nav{position:fixed;left:0;right:0;bottom:0;z-index:13;background:var(--bg2);border-top:1px solid var(--line2);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.rd-nav>div{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;max-width:760px;margin:0 auto;font-size:15px}
+.rd-nav .btn{min-height:46px;justify-content:center}
+.rd-nav .btn:disabled{opacity:.45;cursor:default}
 .ep-fig{margin:14px 0 18px}
 .ep-fig img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;background:var(--panel2);border:1px solid var(--line);border-radius:3px}
 .ep-fig figcaption{font-family:var(--f-cjk);font-size:12.5px;color:var(--muted);margin-top:6px}
-.m .arcs span{font-size:12px}
-.m .ep{scroll-margin-top:80px}
+.m .arcs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m .arcs button{font-size:12px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -754,12 +778,16 @@ body{padding-bottom:64px}
 
 
   <section class="page" id="p-drama">
-    <div class="page-head"><h2>鬱金香與王冠 <span class="en">THE TULIP AND THE CROWN</span></h2>
-      <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新一集在上</button></div>
+    <div id="dIndex">
+      <div class="page-head"><h2>鬱金香與王冠 <span class="en">THE TULIP AND THE CROWN</span></h2>
+        <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新在上</button></div>
+      </div>
+      <p class="story-intro">原創土耳其歷史八點檔《鬱金香與王冠》，每天晚上八點一集，從特洛伊城下的神話一路演到土耳其共和國，八季八個時代：特洛伊、赫梯、呂底亞、拜占庭、塞爾柱、鄂圖曼崛起、後宮與共和。2026/12/21 首播，2027/9/30 大結局，共八季 284 集。劇中很多地方，都是我們這趟旅程走過的景點。</p>
+      <div id="dResume"></div>
+      <div class="arcs" id="dArcs"></div>
+      <div class="ep-list" id="dList"></div>
     </div>
-    <p class="story-intro">原創土耳其歷史八點檔《鬱金香與王冠》，每天晚上八點一集，從特洛伊城下的神話一路演到土耳其共和國，八季八個時代：特洛伊、赫梯、呂底亞、拜占庭、塞爾柱、鄂圖曼崛起、後宮與共和。2026/12/21 首播，2027/9/30 大結局，共八季 284 集。劇中很多地方，都是我們這趟旅程走過的景點。</p>
-    <div class="arcs" id="dArcs"></div>
-    <div class="ep-list" id="dList"></div>
+    <div class="reader" id="dReader" hidden></div>
   </section>
 
   <!-- ================= MEMO ================= -->
@@ -976,7 +1004,7 @@ let ui={day:null,catOff:[],routeDay:'all',routeZoom:'fit'};
 try{Object.assign(ui,JSON.parse(localStorage.getItem(UI_KEY)||'{}'))}catch(e){}
 let storageOK=true;
 function save(){if(RO)return;
-  try{localStorage.setItem(LS_KEY,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state));storageOK=true;writeBase()}catch(e){storageOK=false}
   const el=$('#savedState');
   el.innerHTML=storageOK?'<b>✓ 已自動保存</b><br><span class="num">'+hm(new Date())+'</span>':'<span style="color:var(--bad)">此瀏覽器無法保存<br>請記得匯出備份</span>';
 }
@@ -999,6 +1027,8 @@ function gdir(stops){if(stops.length<1)return '#';if(stops.length===1)return gq(
   return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')}
 const icon=(id,cls='')=>`<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 function catIco(cat,sz){const c=CATS[cat]||CATS.other;return `<span class="cat-ico" style="background:${c.color}${sz?`;width:${sz}px;height:${sz}px;border-width:1px`:''}" title="${c.label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></span>`}
+/* note text with web addresses turned into links */
+const linkify=s=>esc(s).replace(/https?:\/\/[^\s<>（），。、；「」]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function findPlace(q){if(!q)return null;const s=q.trim().toLowerCase();if(!s)return null;
   let p=PLACES.find(x=>x[0].toLowerCase()===s)||PLACES.find(x=>x[0].toLowerCase().split(' ')[0]===s.split(' ')[0]&&s.split(' ')[0].length>2)||PLACES.find(x=>x[0].toLowerCase().includes(s)||s.includes(x[0].toLowerCase().split(' ')[0]));
@@ -1018,10 +1048,12 @@ function armed(btn){if(btn.classList.contains('armed'))return true;
 
 /* ======================= router ======================= */
 const PAGES=['home','plan','album','route','flights','money','memo','stories','drama'];
-function route(){let h=(location.hash||'').slice(1);if(h==='crew'){h='money';setTimeout(()=>{const c=document.getElementById('crewBlock');c&&c.scrollIntoView({behavior:'smooth'})},50)}const p=PAGES.includes(h)&&!(NOALBUM&&h==='album')?h:'home';
+function route(){let h=(location.hash||'').slice(1);if(h==='crew'){h='money';setTimeout(()=>{const c=document.getElementById('crewBlock');c&&c.scrollIntoView({behavior:'smooth'})},50)}const [pg,...sub]=h.split('/');const p=PAGES.includes(pg)&&!(NOALBUM&&pg==='album')?pg:'home';
+  if(p==='drama')openDramaHash(sub);else if(reader)closeReader();
   $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   $$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(p==='route')renderRoute();
+  if(p==='drama'){renderDrama();loadDrama()}
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
 
@@ -1134,7 +1166,7 @@ function renderPlan(){
     <a class="btn sm" href="${esc(gdir(stops))}" target="_blank" rel="noopener">${icon('i-dir')}當日 Google 路線</a>
     <button class="btn sm" data-act="edit-day" data-id="${day.id}">${icon('i-edit')}編輯此日</button>
     <button class="btn sm danger" data-act="del-day" data-id="${day.id}">${icon('i-del')}刪除此日</button></h3>
-    <div class="timeline">${shown.map(it=>`<div class="ti"><div class="tm">${esc(it.time||'—')}</div>${catIco(it.cat)}<div class="body"><div class="nm">${esc(it.name)}<small>${(CATS[it.cat]||CATS.other).label}</small></div>${it.loc?`<div class="loc">📍 ${esc(it.loc)}</div>`:''}${it.note?`<div class="note">${esc(it.note)}</div>`:''}${storiesFor(it).map(st=>`<button class="saga-badge" data-story="${esc(st.id)}" title="${esc(st.title)}">✦ ${esc(st.title.split('：')[0])}</button>`).join('')}</div>
+    <div class="timeline">${shown.map(it=>`<div class="ti"><div class="tm">${esc(it.time||'—')}</div>${catIco(it.cat)}<div class="body"><div class="nm">${esc(it.name)}<small>${(CATS[it.cat]||CATS.other).label}</small></div>${it.loc?`<div class="loc">📍 ${esc(it.loc)}</div>`:''}${it.note?`<div class="note">${linkify(it.note)}</div>`:''}${storiesFor(it).map(st=>`<button class="saga-badge" data-story="${esc(st.id)}" title="${esc(st.title)}">✦ ${esc(st.title.split('：')[0])}</button>`).join('')}</div>
       <div class="acts"><a class="btn sm icon" href="${esc(gq(it.loc||it.name))}" target="_blank" rel="noopener" title="在 Google Maps 開啟" aria-label="在 Google Maps 開啟">${icon('i-map')}</a><button class="btn sm icon" data-act="edit-item" data-id="${it.id}" title="編輯" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-item" data-id="${it.id}" title="刪除" aria-label="刪除">${icon('i-del')}</button></div></div>`).join('')
       ||`<div class="empty">${items.length?'目前篩選的分類沒有行程。':'這天還沒有行程，按「新增行程」加入景點、餐廳、加油站或休息站。'}</div>`}</div>${dayMemStrip(day)}`;
 }
@@ -1215,7 +1247,7 @@ function renderFlights(){
      <div class="legs"><div class="leg"><div class="code">${esc(f.fromCode||'???')}</div><div class="an">${esc(f.fromName)}</div>${f.fromTerm?`<div class="term">${esc(f.fromTerm)}</div>`:''}<div class="tt">${esc(d.t)}</div><div class="an num">${esc(d.d)}</div></div>
      <div class="plane">${icon('i-plane')}起飛 → 抵達</div>
      <div class="leg to"><div class="code">${esc(f.toCode||'???')}</div><div class="an">${esc(f.toName)}</div>${f.toTerm?`<div class="term">${esc(f.toTerm)}</div>`:''}<div class="tt">${esc(a.t)}</div><div class="an num">${esc(a.d)}</div></div></div>
-     ${f.note?`<div class="nt">${esc(f.note)}</div>`:''}<div class="muted cjk" style="font-size:11.5px;margin-top:6px">時間皆為當地時間</div></div>
+     ${f.note?`<div class="nt">${linkify(f.note)}</div>`:''}<div class="muted cjk" style="font-size:11.5px;margin-top:6px">時間皆為當地時間</div></div>
      <div class="stub"><div><div class="k">訂位代號</div><div class="v">${esc(f.ref||'—')}</div></div>${f.seat?`<div><div class="k">座位</div><div class="v">${esc(f.seat)}</div></div>`:''}
       <div class="row" style="gap:4px"><a class="btn sm icon" href="https://www.google.com/search?q=${encodeURIComponent((f.no||'')+' flight status')}" target="_blank" rel="noopener" title="查詢航班動態" aria-label="查詢航班動態">${icon('i-plane')}</a><button class="btn sm icon" data-act="edit-flight" data-id="${f.id}" aria-label="編輯">${icon('i-edit')}</button><button class="btn sm icon danger" data-act="del-flight" data-id="${f.id}" aria-label="刪除">${icon('i-del')}</button></div></div></article>`}).join('')
     :'<div class="empty">尚未加入航班。按「新增航段」輸入去程、回程或國內線資訊。</div>';
@@ -1302,7 +1334,7 @@ function renderAll(){
   $('#sampleBanner').hidden=RO||state.seedVersion===SEED_VERSION;
   if(RO)$$('main input:not([type=search]):not([type=checkbox]),main textarea').forEach(el=>{if(!el.closest('#mapSearch'))el.readOnly=true});
   if(RO)$$('main input[type=checkbox],#tripStart,#tripEnd').forEach(el=>el.disabled=true);
-  renderHome();renderPlan();renderAlbum();renderFlights();renderCrew();renderMoney();renderMemo();renderStories();renderLatestStory();renderDrama();
+  renderHome();renderPlan();renderAlbum();renderFlights();renderCrew();renderMoney();renderMemo();renderStories();renderLatestStory();
   if($('#p-route').classList.contains('on'))renderRoute();
   saveUI();
 }
@@ -1312,6 +1344,7 @@ const dlg=$('#dlg');let dlgSubmit=null;
 function openDlg(title,html,onSubmit){$('#dlgTitle').textContent=title;$('#dlgBody').innerHTML=html;$('#dlgErr').textContent='';dlgSubmit=onSubmit;
   if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
   setTimeout(()=>{const f=$('#dlgBody').querySelector('input[type=text],input[type=number],input[type=date]');f&&f.focus()},30)}
+const GONE='旅伴剛剛刪除了這一筆，請關閉視窗';
 function closeDlg(){if(dlg.open){if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')}}
 $('#dlgForm').addEventListener('submit',ev=>{ev.preventDefault();if(!dlgSubmit)return closeDlg();const fd=new FormData(ev.target);
   const r=dlgSubmit(fd);if(typeof r==='string'){$('#dlgErr').textContent=r;return}closeDlg();commit()});
@@ -1322,6 +1355,8 @@ document.addEventListener('click',ev=>{
   const sb=ev.target.closest('[data-story]');if(sb){openStory(sb.dataset.story);return}
   const gd=ev.target.closest('[data-goto-day]');if(gd){ui.day=gd.dataset.gotoDay;ui.catOff=[];saveUI();renderPlan();location.hash='#plan';return}
   const dv=ev.target.closest('[data-dorder]');if(dv){ui.dorder=dv.dataset.dorder;saveUI();renderDrama();return}
+  const ds=ev.target.closest('[data-dseason]');if(ds){dSeason=+ds.dataset.dseason;renderDrama();return}
+  const rd=ev.target.closest('[data-rd]');if(rd){readerAct(rd.dataset.rd,rd.dataset.v);return}
   const sv=ev.target.closest('[data-stview]');if(sv){ui.stview=sv.dataset.stview;saveUI();renderStories();return}
   const dayOpen=ev.target.closest('[data-day-open]');if(dayOpen){ui.day=dayOpen.dataset.dayOpen;saveUI();renderPlan();location.hash='#plan';return}
   const b=ev.target.closest('[data-act],[data-day],[data-cat],[data-near]');if(!b)return;
@@ -1329,7 +1364,7 @@ document.addEventListener('click',ev=>{
   if(b.dataset.cat){const k=b.dataset.cat;ui.catOff=ui.catOff.includes(k)?ui.catOff.filter(x=>x!==k):[...ui.catOff,k];renderPlan();saveUI();return}
   if(b.dataset.near){const q=$('#mapQ').value.trim()||'Istanbul';window.open(gq(b.dataset.near+' near '+q),'_blank','noopener')||(location.href=gq(b.dataset.near+' near '+q));return}
   const act=b.dataset.act,id=b.dataset.id;
-  if(RO&&!['dlg-close','wx-refresh','fx-refresh','export','share-copy','photo-open','lb-prev','lb-next','lb-close'].includes(act))return;
+  if(RO&&!['dlg-close','drama-retry','wx-refresh','fx-refresh','export','share-copy','photo-open','lb-prev','lb-next','lb-close'].includes(act))return;
   switch(act){
     case 'dlg-close':closeDlg();break;
     case 'share-create':startSync(newTripId());break;
@@ -1343,23 +1378,24 @@ document.addEventListener('click',ev=>{
     case 'keep-sample':state.sample=false;commit();toast('已保留範例，可以開始修改了');break;
     case 'clear-sample':case 'reset-all':if(!armed(b))return;{const keepRates={rates:state.rates,ratesAt:state.ratesAt,ratesSrc:state.ratesSrc};state=Object.assign(blank(),keepRates);ui.day=null;commit();toast('已清空，從頭開始規劃吧');}break;
     case 'load-sample':if(!armed(b))return;state=sample();ui.day=null;commit();toast('已載入原始行程');break;
+    case 'drama-retry':loadDrama();break;
     case 'wx-refresh':loadWeather();break;
     case 'fx-refresh':loadFx(true);break;
     case 'export':doExport();break;
     case 'add-day':{const ds=sortedDays();const def=ds.length?addDays(ds[ds.length-1].date,1):(state.trip.start||new Date().toISOString().slice(0,10));
       openDlg('新增一天',dayForm({date:def}),fd=>{const d={id:uid(),date:fd.get('date'),title:fd.get('title').trim(),items:[]};if(!d.date)return '請選擇日期';state.days.push(d);ui.day=d.id});break}
-    case 'edit-day':{const d=state.days.find(x=>x.id===id);openDlg('編輯此日',dayForm(d),fd=>{d.date=fd.get('date');d.title=fd.get('title').trim();if(!d.date)return '請選擇日期'});break}
+    case 'edit-day':{const d=state.days.find(x=>x.id===id);openDlg('編輯此日',dayForm(d),fd=>{const d=state.days.find(x=>x.id===id);if(!d)return GONE;d.date=fd.get('date');d.title=fd.get('title').trim();if(!d.date)return '請選擇日期'});break}
     case 'del-day':if(!armed(b))return;state.days=state.days.filter(d=>d.id!==id);ui.day=null;commit();break;
     case 'add-item':if(!state.days.length){toast('請先新增一天');return}
       openDlg('新增行程',itemForm(null),fd=>saveItem(null,fd));break;
-    case 'edit-item':{const d=state.days.find(x=>x.items.some(i=>i.id===id));const it=d.items.find(i=>i.id===id);openDlg('編輯行程',itemForm({...it,_day:d.id}),fd=>saveItem(it,fd,d));break}
+    case 'edit-item':{const d=state.days.find(x=>x.items.some(i=>i.id===id));const it=d.items.find(i=>i.id===id);openDlg('編輯行程',itemForm({...it,_day:d.id}),fd=>{const nd=state.days.find(x=>x.items.some(i=>i.id===id));return nd?saveItem(nd.items.find(i=>i.id===id),fd,nd):GONE});break}
     case 'del-item':if(!armed(b))return;state.days.forEach(d=>d.items=d.items.filter(i=>i.id!==id));commit();break;
     case 'add-flight':openDlg('新增航段',flightForm(null),fd=>saveFlight(null,fd));break;
-    case 'edit-flight':{const f=state.flights.find(x=>x.id===id);openDlg('編輯航段',flightForm(f),fd=>saveFlight(f,fd));break}
+    case 'edit-flight':{const f=state.flights.find(x=>x.id===id);openDlg('編輯航段',flightForm(f),fd=>{const x=state.flights.find(v=>v.id===id);return x?saveFlight(x,fd):GONE});break}
     case 'del-flight':if(!armed(b))return;state.flights=state.flights.filter(f=>f.id!==id);commit();break;
     case 'del-crew':if(!armed(b))return;state.travelers=state.travelers.filter(t=>t.id!==id);commit();break;
     case 'add-exp':openDlg('新增支出',expForm(null),fd=>saveExp(null,fd));if(!state.travelers.length)dlgSubmit=()=>{location.hash='#money';const c=$('#crewBlock');c&&c.scrollIntoView({behavior:'smooth'})};break;
-    case 'edit-exp':{const e=state.expenses.find(x=>x.id===id);openDlg('編輯支出',expForm(e),fd=>saveExp(e,fd));break}
+    case 'edit-exp':{const e=state.expenses.find(x=>x.id===id);openDlg('編輯支出',expForm(e),fd=>{const x=state.expenses.find(v=>v.id===id);return x?saveExp(x,fd):GONE});break}
     case 'del-exp':if(!armed(b))return;state.expenses=state.expenses.filter(e=>e.id!==id);commit();break;
     case 'split-all':$$('#dlgBody input[name=split]').forEach(c=>c.checked=true);break;
     case 'del-todo':state.todos=state.todos.filter(t=>t.id!==id);commit();break;
@@ -1373,7 +1409,7 @@ document.addEventListener('click',ev=>{
     case 'photo-cap':if(photoRef&&lbId&&PHOTOS[lbId]){photoRef.child('pt/'+lbId+'/cap').set($('#lbCap').value.trim()).then(()=>toast('已儲存說明'))}break;
     case 'photo-del':if(!armed(b))return;if(photoRef&&lbId&&PHOTOS[lbId]){const pid=lbId;$('#lb').close();photoRef.update({['pt/'+pid]:null,['pf/'+pid]:null}).then(()=>toast('已刪除照片'))}break;
     case 'add-note':openDlg('寫下回憶',noteForm({date:b.dataset.date,by:ui.me}),fd=>saveNote(null,fd));break;
-    case 'edit-note':{const n=state.memories.find(x=>x.id===id);if(n)openDlg('編輯回憶',noteForm(n),fd=>saveNote(n,fd));break}
+    case 'edit-note':{const n=state.memories.find(x=>x.id===id);if(n)openDlg('編輯回憶',noteForm(n),fd=>{const x=(state.memories||[]).find(v=>v.id===id);return x?saveNote(x,fd):GONE});break}
     case 'del-note':if(!armed(b))return;state.memories=state.memories.filter(x=>x.id!==id);commit();break;
   }
 });
@@ -1418,6 +1454,7 @@ document.addEventListener('change',e=>{const t=e.target;if(RO&&(t.dataset.todo||
 });
 
 /* ======================= FX ======================= */
+function autoFx(){if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false)}
 async function loadFx(manual){
   try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);
     const r=await fetch('https://open.er-api.com/v6/latest/TWD',{signal:ctl.signal});clearTimeout(to);const j=await r.json();
@@ -1443,15 +1480,42 @@ document.addEventListener('paste',e=>{if(e.target.id!=='exportBox')return});
    Records are stored one per path (days/<id>, expenses/<id>, ...) so two people editing different
    things never overwrite each other. Per-device settings (settlement currency, weather city) stay local. */
 const FIREBASE_CONFIG={apiKey:"AIzaSyAn4sJBGjRi2ka-WL5ghvk4okYufURHpL0",authDomain:"viking-trip.firebaseapp.com",databaseURL:"https://viking-trip-default-rtdb.europe-west1.firebasedatabase.app",projectId:"viking-trip",storageBucket:"viking-trip.firebasestorage.app",messagingSenderId:"316514822076",appId:"1:316514822076:web:8f86009ec05b4588376db9"};
-const TRIP_KEY='turkey-trip-shared-id';
+const TRIP_KEY='turkey-trip-shared-id', BASE_KEY='turkey-trip-base';
 const SYNC_COLS=['travelers','days','flights','expenses','todos','packing','memories'];
-let sync={on:false,ref:null,last:{},online:false,pendingRender:false,people:0,started:false};
+/* ready: the shared trip has been read, so sending is allowed. last: what the shared trip looks like from here.
+   base: what the server has confirmed; kept in localStorage so edits made offline can be told apart from old data.
+   pend: records sent but not confirmed yet. */
+const newSync=()=>({on:false,ref:null,last:{},base:{},pend:{},ready:false,online:false,pendingRender:false,people:0,started:false});
+let sync=newSync();
+const hadLocal=!RO&&!!load();
+/* Stable JSON: sorted keys, and no nulls or empty lists because the database drops those. */
+function canon(v){const c=x=>{if(x==null)return undefined;if(Array.isArray(x))return x.length?x.map(y=>c(y)??null):undefined;
+    if(typeof x==='object'){const o={};Object.keys(x).sort().forEach(k=>{const y=c(x[k]);if(y!==undefined)o[k]=y});return Object.keys(o).length?o:undefined}return x};
+  return JSON.stringify(c(v))||'null'}
+/* Three-way merge. Only one side changed: take it. Both changed: combine field by field, this phone wins on the
+   same field, and an edit wins over a delete. */
+function merge3(b,l,r){const lj=canon(l),rj=canon(r),bj=canon(b);
+  if(lj===rj||lj===bj)return r;if(rj===bj)return l;if(l==null)return r;if(r==null)return l;
+  const recs=a=>Array.isArray(a)&&a.every(x=>x&&x.id);
+  if(recs(l)&&recs(r)){const by=a=>new Map((recs(a)?a:[]).map(x=>[x.id,x])),B=by(b),L=by(l),X=by(r);
+    return [...new Set([...X.keys(),...L.keys()])].map(k=>merge3(B.get(k),L.get(k),X.get(k))).filter(Boolean)}
+  if(typeof l==='object'&&typeof r==='object'&&!Array.isArray(l)&&!Array.isArray(r)){const o={},bb=b&&typeof b==='object'?b:{};
+    new Set([...Object.keys(r),...Object.keys(l)]).forEach(k=>{const v=merge3(bb[k],l[k],r[k]);if(v!=null)o[k]=v});return o}
+  return l}
+function readBase(id){try{const o=JSON.parse(localStorage.getItem(BASE_KEY));return o&&o.id===id&&o.m?o.m:null}catch(e){return null}}
+function writeBase(){if(!sync.ready)return;try{localStorage.setItem(BASE_KEY,JSON.stringify({id:sync.id,m:sync.base}))}catch(e){try{localStorage.removeItem(BASE_KEY)}catch(x){}}}
+function confirmBase(keys){keys.forEach(k=>{if(sync.pend[k])return;if(k in sync.last)sync.base[k]=sync.last[k];else delete sync.base[k]})}
+/* Put edits made on this phone since the last confirmed sync on top of the shared trip. */
+function mergeLocal(base,remote){const L=flatten(state),X=flatten(remote),v={};let n=0;const p=s=>s==null?undefined:JSON.parse(s);
+  [...new Set([...Object.keys(X),...Object.keys(L)])].sort().forEach(k=>{const m=merge3(p(base[k]),p(L[k]),p(X[k]));
+    if(canon(m)!==(X[k]||'null'))n++;if(m==null)return;const [c,id]=k.split('/');if(id==null)v[c]=m;else(v[c]=v[c]||{})[id]=m});
+  return {n,state:fromRemote(v)}}
 function tripIdFromUrl(){try{const q=new URLSearchParams(location.search).get('trip');if(q&&/^[A-Za-z0-9_-]{20,64}$/.test(q))return q}catch(e){}return null}
 function storedTripId(){try{return localStorage.getItem(TRIP_KEY)}catch(e){return null}}
 function shareLink(id){return location.origin+location.pathname+'?trip='+id}
 function newTripId(){const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('')+'x'}
-function flatten(st){const o={};o.meta=JSON.stringify({trip:st.trip,rates:st.rates,ratesAt:st.ratesAt||null,ratesSrc:st.ratesSrc||'default',seedVersion:st.seedVersion||null});
-  SYNC_COLS.forEach(c=>(st[c]||[]).forEach(r=>{o[c+'/'+r.id]=JSON.stringify(r)}));return o}
+function flatten(st){const o={};o.meta=canon({trip:st.trip,rates:st.rates,ratesAt:st.ratesAt||null,ratesSrc:st.ratesSrc||'default',seedVersion:st.seedVersion||null});
+  SYNC_COLS.forEach(c=>(st[c]||[]).forEach(r=>{o[c+'/'+r.id]=canon(r)}));return o}
 function fromRemote(v){const n=Object.assign(blank(),{settleCur:state.settleCur,wxCity:state.wxCity,lastCur:state.lastCur});
   const m=v.meta||{};n.trip=Object.assign(blank().trip,m.trip||{});n.rates=Object.assign({...DEFAULT_RATES},m.rates||{});n.ratesAt=m.ratesAt||null;n.ratesSrc=m.ratesSrc||'default';n.seedVersion=m.seedVersion||null;n.sample=false;
   SYNC_COLS.forEach(c=>{n[c]=Object.values(v[c]||{}).filter(Boolean)});
@@ -1460,12 +1524,16 @@ function fromRemote(v){const n=Object.assign(blank(),{settleCur:state.settleCur,
   n.travelers.sort((a,b)=>(a.order??0)-(b.order??0));
   return n}
 function toRemoteValue(path,json){const v=JSON.parse(json);return v}
-function syncPush(){if(!sync.on||!sync.ref)return;
+/* Nothing is sent before the shared trip has been read once: an old copy on this phone must not replace it. */
+function syncPush(){if(!sync.on||!sync.ref||!sync.ready)return;
   state.travelers.forEach((t,i)=>t.order=i);
   const cur=flatten(state),up={};
   Object.keys(cur).forEach(k=>{if(sync.last[k]!==cur[k])up[k]=toRemoteValue(k,cur[k])});
   Object.keys(sync.last).forEach(k=>{if(!(k in cur))up[k]=null});
-  sync.last=cur;pushView();if(Object.keys(up).length)sync.ref.update(up).catch(()=>toast('同步失敗，連線後會再試'));renderSync()}
+  sync.last=cur;pushView();const ks=Object.keys(up),s=sync;
+  if(ks.length){ks.forEach(k=>s.pend[k]=(s.pend[k]||0)+1);const done=()=>ks.forEach(k=>{if(!--s.pend[k])delete s.pend[k]});
+    s.ref.update(up).then(()=>{done();if(s!==sync)return;confirmBase(ks);writeBase()},()=>{done();toast('同步失敗，重新打開網頁後會再試')})}
+  renderSync()}
 function editing(){const a=document.activeElement;return !!(a&&a.matches&&a.matches('#tripName,#tripStart,#tripEnd,[data-rename],[data-rate]'))}
 function viewSnapshot(){const o={};['trip','travelers','days','flights','expenses','todos','packing','memories','rates','ratesAt','ratesSrc','seedVersion'].forEach(k=>o[k]=state[k]);return JSON.stringify(o)}
 let viewTimer=null,lastView='';
@@ -1474,8 +1542,15 @@ function pushView(){if(!sync.on||!sync.db||!sync.viewId)return;clearTimeout(view
 function onRemote(snap){const v=snap.val();
   if(v&&v.meta){if(v.viewId)sync.viewId=v.viewId;else if(!sync.viewId){sync.viewId=newTripId();sync.ref.child('viewId').set(sync.viewId)}}
   if(sync.viewId&&!photoRef)watchPhotos(sync.db.ref('trips/'+photoKey(sync.viewId)));
-  if(!v||!v.meta){/* empty trip: this browser creates it from what it has */sync.last={};syncPush();toast('已建立共用行程');return}
-  state=fromRemote(v);sync.last=flatten(state);if(dedupe(state)){setTimeout(syncPush,0)}try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
+  if(!v||!v.meta){/* empty trip: this browser creates it from what it has */sync.last={};sync.base={};sync.ready=true;syncPush();toast('已建立共用行程');return}
+  const first=!sync.ready,remote=fromRemote(v),base=first&&hadLocal?readBase(sync.id):null;let mine=0;
+  sync.last=flatten(remote);sync.ready=true;
+  if(base){const m=mergeLocal(base,remote);mine=m.n;state=m.state;sync.base=base}else state=remote;
+  confirmBase(new Set([...Object.keys(sync.last),...Object.keys(sync.base)]));
+  if(dedupe(state)||mine)setTimeout(syncPush,0);
+  try{localStorage.setItem(LS_KEY,JSON.stringify(state));writeBase()}catch(e){try{localStorage.removeItem(BASE_KEY)}catch(x){}}
+  if(mine)toast('已把離線時的修改同步給旅伴');
+  if(first)setTimeout(autoFx,0);
   pushView();renderSync();
   if(editing()||$('#dlg').open){sync.pendingRender=true;return}renderAll()}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(sync.pendingRender&&!editing()&&!$('#dlg').open){sync.pendingRender=false;renderAll()}},50));
@@ -1494,7 +1569,7 @@ async function startSync(id){
    keys.forEach(k=>{const r=sync.ref.child(k);sync.subs.push(r);r.on('value',sn=>{cache[k]=sn.val();got.add(k);if(got.size<keys.length)return;
      const v={};keys.forEach(x=>{if(cache[x]!=null)v[x]=cache[x]});onRemote({val:()=>Object.keys(v).length?v:null})},err=>{renderSync('無法讀取共用行程（連結可能有誤）')})})}
   renderSync()}
-function stopSync(){if(sync.ref)sync.ref.off();(sync.subs||[]).forEach(r=>r.off());if(photoRef){photoRef.child('pt').off();photoRef=null;PHOTOS={};}sync={on:false,ref:null,last:{},online:false,pendingRender:false,started:false};try{localStorage.removeItem(TRIP_KEY)}catch(e){}
+function stopSync(){if(sync.ref)sync.ref.off();(sync.subs||[]).forEach(r=>r.off());if(photoRef){photoRef.child('pt').off();photoRef=null;PHOTOS={};}sync=newSync();try{localStorage.removeItem(TRIP_KEY);localStorage.removeItem(BASE_KEY)}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}renderSync()}
 function renderSync(err){
   const b=$('#syncBadge'),box=$('#shareBox');if(!box)return;
@@ -1653,7 +1728,7 @@ function renderLatestStory(){const P=$('#latestStory');const st=[...STORIES].sor
 function openStory(id){ui.stview='story';saveUI();renderStories();if(location.hash!=='#stories')location.hash='#stories';
   setTimeout(()=>{const el=document.getElementById('story-'+id);if(!el)return;const d=el.querySelector('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},80)}
 async function loadStories(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
-  try{const r=await fetch('stories.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){STORIES=j.filter(x=>x&&x.id&&x.title);renderAll()}}catch(e){}}
+  try{const r=await fetch('stories.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){STORIES=j.filter(x=>x&&x.id&&x.title);renderAll()}}catch(e){}}
 
 
 /* ======================= 土耳其八點檔 serial ======================= */
@@ -1661,60 +1736,132 @@ const DRAMA_TOTAL=284;
 const DRAMA_ARCS=['特洛伊','赫梯','呂底亞','拜占庭','塞爾柱','鄂圖曼崛起','後宮','共和'];
 const DRAMA_ARC_LABEL={'特洛伊':'第一季 特洛伊的女兒','赫梯':'第二季 雷神之后','呂底亞':'第三季 黃金與神諭','拜占庭':'第四季 紫袍之城','塞爾柱':'第五季 新月與草原','鄂圖曼崛起':'第六季 征服者','後宮':'第七季 鬱金香後宮','共和':'第八季 黎明共和'};
 const DRAMA_TAG=e=>e.ep===0?'序章':`EP${String(e.ep||'').padStart(3,'0')}${e.code?' · '+e.code:''} / ${DRAMA_TOTAL}`;
+/* Leave this empty: episodes live in drama.json and are read only when the 八點檔 tab is opened. */
 const DRAMA_FALLBACK=[];
-let DRAMA=DRAMA_FALLBACK;
+let DRAMA=DRAMA_FALLBACK, dramaLoad='';
 let DRAMA_EXTRAS=[]; // 番外：不編集數、不算進總集數，排在同日正篇之後
-function extraCard(e){return `<article class="panel ep extra" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="arc">${esc(e.label||'番外')}</span><span>${esc(e.era||'')}</span><span>公開於 ${esc(fmtDate(e.introduced||''))}</span></div>
-      <h3>${esc(e.title)}</h3>${e.lead?`<p class="recap">${esc(e.lead)}</p>`:''}
-      <details><summary><span class="more">閱讀番外</span><span class="less">收起番外</span></summary><div class="txt">${dramaBody(e)}</div>
-      ${(e.notes||[]).length?`<div class="note"><b>史實對照</b><ul>${e.notes.map(n=>`<li><b>${esc(n.k)}：</b>${esc(n.t)}</li>`).join('')}</ul></div>`:''}
-      ${storySources(e)}</details></article>`}
-function extrasAfter(e,eps){const next=eps[eps.indexOf(e)+1];return DRAMA_EXTRAS.filter(x=>(x.introduced||'')>=(e.introduced||'')&&(!next||(x.introduced||'')<(next.introduced||''))).map(extraCard).join('')}
+function withExtras(eps){const out=[...eps];
+  [...DRAMA_EXTRAS].sort((a,b)=>a.introduced<b.introduced?-1:1).forEach(x=>{
+    let i=out.length;while(i>0&&(out[i-1].introduced||'')>(x.introduced||''))i--;out.splice(i,0,{...x,isExtra:true})});
+  return out}
+/* Reading progress stays on this device: pos[id]=[scene, how far down 0-1], done[id]=1, last=id. */
+const READ_KEY='turkey-drama-read';
+let readLog=(()=>{try{return Object.assign({pos:{},done:{},last:null},JSON.parse(localStorage.getItem(READ_KEY)))}catch(e){return {pos:{},done:{},last:null}}})();
+function saveRead(){try{localStorage.setItem(READ_KEY,JSON.stringify(readLog))}catch(e){}}
+const SC_RE=/^[一二三四五六七八九十]+、/;
+let dSeason=null,reader=null; /* reader = {key, scene}; key is the episode number or the extra's id */
+const epKey=e=>e.isExtra?e.id:String(e.ep);
+const allEps=()=>withExtras([...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0)));
+const seasonOf=(e,list)=>{let i=list.indexOf(e);while(i>0&&list[i].isExtra)i--;return Math.max(0,DRAMA_ARCS.indexOf(list[i]?.arc))};
+/* Scenes: a body line such as 「一、冰與火的孩子」 starts a new one. Lines before the first heading belong to scene one. */
+function scenesOf(e){const b=e.body||[],out=[];b.forEach((x,i)=>{if(SC_RE.test(x)&&x.length<20){if(!out.length&&i)out.push({name:'',from:0,to:i});out.push({name:x,from:i+1,to:b.length});if(out.length>1)out[out.length-2].to=i}});
+  if(!out.length)out.push({name:'',from:0,to:b.length});return out}
+const readMin=e=>Math.max(1,Math.round((e.body||[]).reduce((n,x)=>n+x.length,0)/500));
+const epHref=e=>'#drama/'+encodeURIComponent(epKey(e));
+const epNo=e=>e.isExtra?(e.label||'番外'):e.ep===0?'序章':'EP '+String(e.ep||'').padStart(3,'0');
+const exLead=e=>e.lead||e.intro||'', exFacts=e=>[...(e.facts||[]).map(f=>[f.k,f.v]),...(e.notes||[]).map(n=>[n.label||n.k,n.text||n.t])];
+/* some titles repeat the number, e.g. 「EP001　赫卡柏的噩夢」 */
+const epTitle=e=>String(e.title||'').replace(/^(?:EP\s*\d+|序章)[\s：:]+/,'');
+/* the preview without its 「下一集〈…〉：」 opening */
+const teaser=x=>String(x||'').replace(/^(?:下一集|接下來)[｜：:]?\s*(?:第[^〈]{1,4}集)?\s*(?:〈[^〉]*〉)?[：:。]?\s*/,'');
 function renderDrama(){const L=$('#dList');if(!L)return;
+  $('#dIndex').hidden=!!reader;$('#dReader').hidden=!reader;if(reader){renderReader();return}
   const order=ui.dorder||'desc';$$('[data-dorder]').forEach(b=>{const on=b.dataset.dorder===order;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const eps=[...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0));const last=eps[eps.length-1];
-  const cur=last?DRAMA_ARCS.indexOf(last.arc):-1;
-  $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${esc(DRAMA_ARC_LABEL[a]||a)}</span>`).join('');
-  if(!eps.length){L.innerHTML='<div class="empty">《鬱金香與王冠》2026/12/21 晚上八點首播。</div>';return}
-  const list=order==='asc'?eps:[...eps].reverse();
-  L.innerHTML=list.map(e=>{const isLast=e===last;
-    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">${esc(DRAMA_TAG(e))}</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
-      <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
-      <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${dramaBody(e)}</div>
-      ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.trip?`<aside class="story-look"><h4>和這趟旅程的連結</h4><p>${esc(e.trip)}</p></aside>`:''}${e.trivia?`<p class="note"><b>歷史冷知識：</b>${esc(e.trivia)}</p>`:''}${e.cast?`<p class="note"><b>人物關係：</b>${esc(e.cast)}</p>`:''}${e.note?`<p class="note"><b>史實對照：</b>${esc(e.note)}</p>`:''}
-      ${storySources(e)}</details></article>${extrasAfter(e,eps)}`}).join('')}
+  const all=allEps(),eps=all.filter(e=>!e.isExtra),last=eps[eps.length-1];$('#dResume').innerHTML='';
+  if(!eps.length){$('#dArcs').innerHTML='';L.innerHTML=dramaLoad==='fail'?'<div class="empty">讀不到劇集，請確認網路。<br><button class="btn" style="margin-top:10px" data-act="drama-retry">再試一次</button></div>':'<div class="empty">正在讀取劇集…</div>';return}
+  const now=seasonOf(last,all),sel=dSeason==null?now:dSeason;
+  $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<button type="button" data-dseason="${i}" aria-pressed="${i===sel}" ${i>now?'disabled title="還沒播出"':''}>${esc(DRAMA_ARC_LABEL[a]||a).replace(' ','<br>')}</button>`).join('');
+  const lr=all.find(e=>epKey(e)===readLog.last);let to=lr;if(lr&&readLog.done[epKey(lr)])to=all.slice(all.indexOf(lr)+1).find(e=>!readLog.done[epKey(e)]);
+  if(to){const p=readLog.pos[epKey(to)];$('#dResume').innerHTML=`<a class="ep-resume" href="${epHref(to)}"><span>${to===lr?'繼續閱讀':'接著看'}<b>${esc(epNo(to))}　${esc(epTitle(to))}</b>${to===lr&&p?`讀到第 ${p[0]+1} 場，共 ${scenesOf(to).length} 場`:''}</span><strong aria-hidden="true">›</strong></a>`}
+  const list=all.filter(e=>seasonOf(e,all)===sel);if(order!=='asc')list.reverse();
+  L.innerHTML=list.map(e=>{const k=epKey(e),i=eps.indexOf(e),blurb=e.isExtra?exLead(e):i>0?teaser(eps[i-1].next):e.recap,p=readLog.pos[k]; /* the previous episode's preview says what this one is about without giving it away */
+    return `<a class="ep-card ${e===last?'latest':''}" href="${epHref(e)}"><span class="n ${e.isExtra||e.ep===0?'x':''}">${e.isExtra?'番外':e.ep===0?'序章':e.ep}</span><b>${esc(epTitle(e))}</b>${blurb?`<span class="bl">${esc(blurb)}</span>`:'<span></span>'}<span class="mt">${e===last?'<span class="hl">最新</span>':''}<span>${esc(fmtDate(e.introduced||''))}</span><span>約 ${readMin(e)} 分鐘</span>${readLog.done[k]?'<span class="hl">✓ 已讀</span>':p?`<span class="hl">讀到第 ${p[0]+1} 場</span>`:''}</span></a>`}).join('')||'<div class="empty">這一季還沒有播出。</div>'}
+/* text such as 「史料｜…」 on separate lines becomes paragraphs with a bold label */
+const labelled=s=>String(s||'').split('\n').filter(x=>x.trim()).map(x=>{const i=x.indexOf('｜');return `<p>${i>0&&i<40?`<b>${esc(x.slice(0,i))}</b>　${esc(x.slice(i+1))}`:esc(x)}</p>`}).join('');
+const fold=(title,html,open)=>html?`<details class="fold" ${open?'open':''}><summary>${title}</summary><div>${html}</div></details>`:'';
+const RD_SIZES=[16,18,20,23,26];
+function openDramaHash(sub){let k='';try{k=decodeURIComponent(sub[0]||'')}catch(e){}if(!k){if(reader)closeReader();return}
+  if(reader?.key!==k)reader={key:k,scene:readLog.done[k]?0:readLog.pos[k]?.[0]||0,at:readLog.done[k]?0:readLog.pos[k]?.[1]||0,set:false}}
+function closeReader(){reader=null;document.documentElement.classList.remove('reading');document.documentElement.removeAttribute('data-theme')}
+function renderReader(){const B=$('#dReader'),all=allEps(),e=all.find(x=>epKey(x)===reader.key);
+  document.documentElement.classList.add('reading');
+  const th=ui.rdTheme||'auto';if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=th;
+  if(!e){B.innerHTML=`<div class="rd-top"><a class="btn sm" href="#drama">‹ 目錄</a></div><div class="empty">${dramaLoad==='done'?'找不到這一集。':dramaLoad==='fail'?'讀不到劇集，請確認網路。<br><button class="btn" style="margin-top:10px" data-act="drama-retry">再試一次</button>':'正在讀取劇集…'}</div>`;return}
+  const sc=scenesOf(e),n=sc.length,s=reader.scene=Math.min(Math.max(0,reader.scene),n-1),c=sc[s],i=all.indexOf(e),pv=all[i-1],nx=all[i+1],size=RD_SIZES[ui.rdSize??1]||18;
+  B.style.setProperty('--rd',size+'px');
+  const toc=sc.map((x,j)=>`<li><button type="button" data-rd="go" data-v="${j}" ${j===s?'aria-current="true"':''}>${esc(x.name||'開場')}</button></li>`).join('');
+  B.innerHTML=`<div class="rd-top"><a class="btn sm" href="#drama">‹ 目錄</a><span class="tt">${esc(epNo(e))}　${esc(epTitle(e))}</span><button class="btn sm" type="button" data-rd="set" aria-expanded="${!!reader.set}" aria-label="字級與場次">Aa ☰</button><i class="rd-bar" id="rdBar"></i></div>
+   ${reader.set?`<div class="rd-set"><div class="row"><span>字級</span><button class="btn sm" type="button" data-rd="size" data-v="-1" ${size===RD_SIZES[0]?'disabled':''} aria-label="縮小字級">A－</button><button class="btn sm" type="button" data-rd="size" data-v="1" ${size===RD_SIZES[4]?'disabled':''} aria-label="放大字級">A＋</button></div>
+     <div class="row"><span>底色</span>${[['auto','自動'],['light','淺色'],['dark','深色']].map(x=>`<button class="chip ${th===x[0]?'on':''}" type="button" data-rd="theme" data-v="${x[0]}" aria-pressed="${th===x[0]}">${x[1]}</button>`).join('')}</div>
+     <ol class="rd-toc">${toc}</ol></div>`:''}
+   ${s===0?`<div class="rd-title"><div class="no">${esc(epNo(e))}</div><h3>${esc(epTitle(e))}</h3></div>${e.isExtra?(exLead(e)?`<p class="muted">${esc(exLead(e))}</p>`:''):fold('前情提要',e.recap?`<p>${esc(e.recap)}</p>`:'')+fold('時代與地點',e.era?`<p>${esc(e.era)}</p>`:'')}`:''}
+   ${c.name?`<h4 class="rd-sc">${esc(c.name)}</h4>`:''}
+   <div class="txt">${e.isExtra?dramaBody(e,c.from,c.to).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'):dramaBody(e,c.from,c.to)}</div>
+   ${s===n-1?`<div class="rd-end">${e.next?`<b style="color:var(--gold)">下集預告</b><p class="next">${esc(e.next)}</p>`:''}
+     ${fold('人物關係',labelled(e.cast))}${fold('史實對照',labelled(e.note)+(exFacts(e).length?`<ul>${exFacts(e).map(f=>`<li><b>${esc(f[0])}：</b>${esc(f[1])}</li>`).join('')}</ul>`:''))}${fold('歷史冷知識',labelled(e.trivia))}${fold('和這趟旅程的連結',labelled(e.trip))}${fold('故事來源',storySources(e))}</div>`:''}
+   <nav class="rd-nav" aria-label="翻頁"><div><button class="btn" type="button" data-rd="prev" ${s===0&&!pv?'disabled':''}>‹ ${s===0?'上一集':'上一場'}</button><button class="btn" type="button" data-rd="set" aria-label="選擇場次">${s+1} / ${n}</button><button class="btn gold" type="button" data-rd="next" ${s===n-1&&!nx?'disabled':''}>${s===n-1?(nx?'下一集 ›':'已是最新'):'下一場 ›'}</button></div></nav>`;
+  readLog.last=reader.key;
+  if(reader.at!=null){const at=reader.at;reader.at=null;readLog.pos[reader.key]=[s,at];requestAnimationFrame(()=>{window.scrollTo(0,at*rdMax());rdScroll()})}
+  saveRead()}
+const rdMax=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+let rdT=null;
+function rdScroll(){if(!reader||!$('#rdBar'))return;const f=Math.min(1,Math.max(0,scrollY/rdMax()));$('#rdBar').style.width=f*100+'%';
+  clearTimeout(rdT);const k=reader.key,s=reader.scene;rdT=setTimeout(()=>{if(reader?.key!==k||reader.scene!==s)return;readLog.pos[k]=[s,+f.toFixed(3)];
+    const e=allEps().find(x=>epKey(x)===k),end=$('#dReader .rd-end');if(e&&end&&end.getBoundingClientRect().top<innerHeight)readLog.done[k]=1;saveRead()},250)}
+window.addEventListener('scroll',rdScroll,{passive:true});
+function readerAct(a,v){if(!reader)return;const all=allEps(),i=all.findIndex(x=>epKey(x)===reader.key),e=all[i];if(!e)return;const n=scenesOf(e).length;
+  if(a==='set'){reader.set=!reader.set;renderReader();if(reader.set)window.scrollTo(0,0);return}
+  if(a==='size'||a==='theme'){if(a==='size')ui.rdSize=Math.min(RD_SIZES.length-1,Math.max(0,(ui.rdSize??1)+ +v));else ui.rdTheme=v;saveUI();renderReader();return}
+  let ep=e,s=a==='go'?+v:reader.scene+(a==='next'?1:-1);
+  if(s>=n){ep=all[i+1];if(!ep)return;readLog.done[reader.key]=1;s=0}else if(s<0){ep=all[i-1];if(!ep)return;s=scenesOf(ep).length-1}
+  reader={key:epKey(ep),scene:s,at:0,set:false};history.replaceState(null,'',epHref(ep));renderReader()}
+document.addEventListener('keydown',ev=>{if(!reader||ev.altKey||ev.ctrlKey||ev.metaKey||$('#dlg').open)return;if(ev.key==='ArrowRight')readerAct('next');else if(ev.key==='ArrowLeft')readerAct('prev')});
+/* swipe sideways to turn the page; the screen edges are left to the phone's own back gesture */
+{let x0=null,y0=0;const B=$('#dReader');
+ B.addEventListener('touchstart',ev=>{const t=ev.touches[0];x0=ev.touches.length===1&&t.clientX>30&&t.clientX<innerWidth-30?t.clientX:null;y0=t.clientY},{passive:true});
+ B.addEventListener('touchend',ev=>{if(x0==null)return;const t=ev.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>80&&Math.abs(dy)<50&&!String(getSelection()))readerAct(dx<0?'next':'prev')},{passive:true})}
 function dramaImg(im){const file=String(im.file||'');const src=im.url&&/^https:\/\//.test(im.url)?im.url:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=900';
   const page=im.page||(file?'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_')):src);
   return `<figure class="ep-fig"><img src="${esc(src)}" alt="${esc(im.caption||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${esc(im.caption||'')} · <a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>`}
-function dramaBody(e){const body=e.body||[],ims=e.images||[];const at={};
+function dramaBody(e,from,to){const body=e.body||[],ims=e.images||[];const at={};
   ims.forEach((im,k)=>{const i=Number.isInteger(im.after)?im.after:Math.min(body.length-1,Math.round((k+1)*body.length/(ims.length+1))-1);(at[i]=at[i]||[]).push(im)});
-  return body.map((x,i)=>`${/^[一二三四五六七八九十]+、/.test(x)&&x.length<20?`<h4 class="ep-sc">${esc(x)}</h4>`:`<p>${esc(x)}</p>`}${(at[i]||[]).map(dramaImg).join('')}`).join('')}
-async function loadDrama(){if(location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
-  try{const r=await fetch('drama.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}
-  try{const r=await fetch('drama-extras.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)&&j.length){DRAMA_EXTRAS=j.filter(x=>x&&x.id&&x.title);renderDrama()}}catch(e){}}
+  /* a picture placed right after a scene heading (from-1) opens that scene */
+  const pics=i=>(at[i]||[]).map(im=>dramaImg(im)).join('');
+  return (from>0?pics(from-1):'')+body.slice(from,to).map((x,j)=>`<p>${esc(x)}</p>`+pics(from+j)).join('')}
+async function loadDrama(){if(dramaLoad==='busy'||dramaLoad==='done')return;dramaLoad='busy';renderDrama();
+  const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j))throw new Error('bad data');return j.filter(x=>x&&x.id&&x.title)};
+  const [eps,extras]=await Promise.allSettled([get('drama.json'),get('drama-extras.json')]);
+  if(eps.status==='fulfilled'&&eps.value.length)DRAMA=eps.value;
+  if(extras.status==='fulfilled')DRAMA_EXTRAS=extras.value.filter(x=>x.introduced);
+  dramaLoad=DRAMA.length?'done':'fail';renderDrama()}
 
 /* ======================= init ======================= */
 $('#placeList').innerHTML=PLACES.map(p=>`<option value="${esc(p[0])}"></option>`).join('');
 const mq=window.matchMedia('(max-width:760px)');
 function applyView(){const m=ui.view==='mobile'||(ui.view!=='desktop'&&mq.matches);document.documentElement.classList.toggle('m',m);
+  /* on phones the music button sits in the header, so it never covers the buttons in the page */
+  const mu=$('#music');if(m){if(mu.parentNode===document.body)$('#viewTog').before(mu)}else if(mu.parentNode!==document.body)document.body.appendChild(mu);
   const t=$('#viewTog');t.innerHTML=m?icon('i-desk')+'電腦版':icon('i-phone')+'手機版';t.title=m?'切換成電腦版版面':'切換成手機版版面';t.setAttribute('aria-label',t.title)}
 $('#viewTog').addEventListener('click',()=>{const m=document.documentElement.classList.contains('m');ui.view=m?'desktop':'mobile';
   if((ui.view==='mobile')===mq.matches)ui.view='auto';saveUI();applyView();toast(ui.view==='desktop'||(!mq.matches&&ui.view==='auto')?'已切換成電腦版':'已切換成手機版')});
 mq.addEventListener?.('change',applyView);applyView();
 renderNear();renderAll();route();tick();setInterval(tick,1000);loadWeather();loadDrive();loadVideos();
-if(state.ratesSrc!=='manual'&&(!state.ratesAt||Date.now()-state.ratesAt>6*36e5))loadFx(false);
 const sv=$('#savedState');sv.innerHTML=storageOK?'<b>✓ 自動保存已開啟</b>':'';
-loadStories();loadDrama();
+loadStories();
 async function startView(id){
   try{await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js')}
-  catch(e){$('#roState').textContent='無法載入（請確認網路）';return}
+  catch(e){$('#roState').textContent=state.days.length?'沒有網路，這是上次看到的內容':'無法載入（請確認網路）';return}
   const app=firebase.apps.length?firebase.app():firebase.initializeApp(FIREBASE_CONFIG);
-  app.database().ref('views/'+id+'/d').on('value',snap=>{const raw=snap.val();if(!raw){$('#roState').textContent='找不到這份行程，連結可能有誤';return}
+  app.database().ref('views/'+id+'/d').on('value',snap=>{const raw=snap.val();if(raw){try{localStorage.setItem('roCache:'+id,raw)}catch(e){}}if(!raw){$('#roState').textContent='找不到這份行程，連結可能有誤';return}
     try{const keep={settleCur:state.settleCur,wxCity:state.wxCity};state=Object.assign(normalize(JSON.parse(raw)),keep,{sample:false});dedupe(state);$('#roState').textContent='更新於 '+hm(new Date());renderAll()}catch(e){$('#roState').textContent='資料格式有誤'}},
     ()=>$('#roState').textContent='無法讀取（連結可能有誤）');
   watchPhotos(app.database().ref('trips/'+photoKey(id)))}
-if(RO){state=Object.assign(blank(),{days:[],seedVersion:SEED_VERSION});renderAll();if(FIREBASE_CONFIG)startView(VIEW_ID)}
-else{renderSync();const tid=tripIdFromUrl()||storedTripId();if(tid)startSync(tid)}
+if(RO){state=Object.assign(blank(),{days:[],seedVersion:SEED_VERSION});try{const c=localStorage.getItem('roCache:'+VIEW_ID);if(c){state=Object.assign(normalize(JSON.parse(c)),{sample:false});dedupe(state);document.getElementById('roState').textContent='先顯示上次的內容，更新中…'}}catch(e){}renderAll();if(FIREBASE_CONFIG)startView(VIEW_ID)}
+else{renderSync();const tid=tripIdFromUrl()||storedTripId();
+  if(tid){startSync(tid);window.addEventListener('online',()=>{if(!sync.started&&(tripIdFromUrl()||storedTripId()))startSync(tid)})}
+  else autoFx() /* with a shared trip, rates are refreshed after it has been read */}
+/* offline copy of the page (sw.js) */
+if('serviceWorker' in navigator&&/^http/.test(location.protocol)&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
 </body></html>
