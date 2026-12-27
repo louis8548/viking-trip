@@ -456,33 +456,56 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .ro .ro-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 14px;border:1px solid var(--fjord);border-radius:var(--r);background:color-mix(in srgb,var(--fjord) 12%,transparent);margin-bottom:16px;font-family:var(--f-cjk);font-size:14px}
 
 /* ---------- 挪威八點檔 serial ---------- */
-.arcs{display:flex;gap:4px;margin:0 0 16px}
-.arcs span{flex:1;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:3px;font-family:var(--f-cjk);font-size:13px;color:var(--muted);background:var(--panel)}
-.arcs span.on{border-color:var(--gold);color:var(--gold-ink);background:var(--gold);font-weight:700}
-.arcs span.done{color:var(--gold);border-color:var(--gold)}
-.ep{padding:18px 20px;width:100%;margin:0 auto}
-.ep .eyebrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-family:var(--f-cjk)}
-.ep .eyebrow .no{font-family:var(--f-num);color:var(--gold);font-weight:700;letter-spacing:.08em}
-.ep .eyebrow .arc{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 8px}
-.ep h3{font-size:19px;margin-bottom:8px}
-.ep .recap{font-family:var(--f-cjk);font-size:14px;color:var(--muted);margin:0 0 10px;border-left:3px solid var(--line2);padding-left:10px}
-.ep .txt p{font-family:var(--f-cjk);margin:0 0 10px;font-size:15.5px;line-height:1.95}
-.ep .next{font-family:var(--f-cjk);font-weight:700;color:var(--gold);margin:14px 0 6px;font-size:14.5px}
-.ep .note{font-family:var(--f-cjk);font-size:13px;color:var(--muted);margin:10px 0 0}
-.ep details summary{cursor:pointer;color:var(--gold);font-family:var(--f-cjk);font-size:13.5px;font-weight:700;margin-bottom:8px;list-style:none}
-.ep details summary::-webkit-details-marker{display:none}
-.ep details[open] summary .more{display:none}
-.ep details:not([open]) summary .less{display:none}
-.ep .facts ul{margin:6px 0 0;padding-left:20px}.ep .facts li{margin:0 0 6px}
-.ep.latest{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.ep-list{display:grid;gap:12px}
-.ep .ep-sc{font-family:var(--f-cjk);font-size:16px;color:var(--gold);margin:22px 0 10px;letter-spacing:.06em}
-.ep .txt p{text-indent:2em}
+.arcs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.arcs button{padding:8px 2px;min-height:48px;border:1px solid var(--line2);border-radius:4px;font-family:var(--f-cjk);font-size:13px;line-height:1.35;background:var(--panel);cursor:pointer}
+.arcs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold-ink);background:var(--gold);font-weight:700}
+.arcs button:disabled{color:var(--muted);border-style:dashed;cursor:default;background:none}
+.ep-list{display:grid;gap:10px}
+.ep-card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);color:var(--fg);text-decoration:none;font-family:var(--f-cjk)}
+.ep-card:hover{border-color:var(--gold)}
+.ep-card .n{grid-row:1/4;font-family:var(--f-num);font-weight:700;font-size:23px;line-height:1.3;color:var(--gold);text-align:center}
+.ep-card .n.x{font-size:14px;line-height:2.1;font-family:var(--f-cjk)}
+.ep-card b{font-size:17px;line-height:1.45}
+.ep-card .bl{font-size:14px;line-height:1.65;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep-card .mt{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+.ep-card .mt .hl{color:var(--gold);font-weight:700}
+.ep-card.latest{border-color:var(--gold)}
+.ep-resume{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 16px;border-radius:var(--r);background:var(--gold);color:var(--gold-ink);text-decoration:none;font-family:var(--f-cjk)}
+.ep-resume span{flex:1;min-width:0;font-size:13px}.ep-resume b{display:block;font-size:16px;line-height:1.45}
+
+/* ---------- 八點檔 reader: one scene per page, site header and tabs out of the way ---------- */
+.reading header.top,.reading footer.wrap{display:none}
+.reading body,.m.reading body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.reading main.wrap{padding-top:0}
+.reading:not(.m) .music{bottom:84px}
+.reader{font-family:var(--f-cjk);max-width:42em;margin:0 auto;font-size:var(--rd,18px);touch-action:pan-y pinch-zoom}
+.rd-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;display:flex;align-items:center;gap:8px;padding:8px 0;font-size:14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.rd-top .tt{flex:1;min-width:0;text-align:center;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-bar{position:absolute;left:0;bottom:-2px;height:3px;background:var(--gold);width:0}
+.rd-set{font-size:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:12px 14px;margin:12px 0;display:grid;gap:10px}
+.rd-set .row{align-items:center}
+.rd-title{margin:26px 0 20px;text-align:center}
+.rd-title .no{color:var(--gold);font-family:var(--f-num);font-weight:700;font-size:15px;letter-spacing:.1em}
+.rd-title h3{display:block;font-family:var(--f-cjk);font-size:1.5em;line-height:1.45;margin:6px 0 0;text-wrap:balance}
+.rd-sc{font-family:var(--f-cjk);font-size:1.2em;line-height:1.5;color:var(--gold);margin:28px 0 20px;text-align:center}
+.reader .txt p{margin:0 0 1em;line-height:2;text-indent:2em;overflow-wrap:anywhere}
+.reader details.fold{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin:12px 0;font-size:15px}
+.reader details.fold summary{cursor:pointer;padding:11px 14px;font-weight:700;color:var(--gold);min-height:44px}
+.reader details.fold>div{padding:0 14px 12px;line-height:1.85}
+.reader details.fold p{margin:0 0 .8em}
+.rd-toc{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.rd-toc button{width:100%;text-align:left;padding:10px 8px;min-height:44px;border:0;border-radius:4px;background:none;cursor:pointer}
+.rd-toc button[aria-current=true]{background:color-mix(in srgb,var(--gold) 16%,transparent);font-weight:700}
+.rd-end{margin:34px 0 10px;padding:18px 0 0;border-top:1px solid var(--line2);font-size:15px}
+.rd-end .next{color:var(--fg);line-height:1.9;margin:0 0 14px}
+.rd-nav{position:fixed;left:0;right:0;bottom:0;z-index:13;background:var(--bg2);border-top:1px solid var(--line2);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.rd-nav>div{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;max-width:760px;margin:0 auto;font-size:15px}
+.rd-nav .btn{min-height:46px;justify-content:center}
+.rd-nav .btn:disabled{opacity:.45;cursor:default}
 .ep-fig{margin:14px 0 18px}
 .ep-fig img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;background:var(--panel2);border:1px solid var(--line);border-radius:3px}
 .ep-fig figcaption{font-family:var(--f-cjk);font-size:12.5px;color:var(--muted);margin-top:6px}
-.m .arcs span{font-size:12px}
-.m .ep{scroll-margin-top:80px}
+.m .arcs button{font-size:12px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -711,12 +734,16 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 
 
   <section class="page" id="p-drama">
-    <div class="page-head"><h2>冰與王冠：挪威千年史 <span class="en">BLOOD, ICE AND THE CROWN</span></h2>
-      <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新一集在上</button></div>
+    <div id="dIndex">
+      <div class="page-head"><h2>冰與王冠：挪威千年史 <span class="en">BLOOD, ICE AND THE CROWN</span></h2>
+        <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新在上</button></div>
+      </div>
+      <p class="story-intro">每天一集，從北歐神話演到現代挪威，2027/6/20 旅程最後一天播出第 195 集大結局。</p>
+      <div id="dResume"></div>
+      <div class="arcs" id="dArcs"></div>
+      <div class="ep-list" id="dList"></div>
     </div>
-    <p class="story-intro">原創歷史八點檔，每天一集，從北歐神話一路演到現代挪威，共 195 集，一路演到 2027/6/20 旅程最後一天播出大結局；6/9 出發後的每一集都會呼應當天走到的地方。</p>
-    <div class="arcs" id="dArcs"></div>
-    <div class="ep-list" id="dList"></div>
+    <div class="reader" id="dReader" hidden></div>
   </section>
 
   <!-- ================= MEMO ================= -->
@@ -1059,12 +1086,13 @@ function armed(btn){if(btn.classList.contains('armed'))return true;
 
 /* ======================= router ======================= */
 const PAGES=['home','plan','route','flights','money','memo','stories','drama'];
-function route(){let h=(location.hash||'').slice(1);if(h==='crew'){history.replaceState(null,'','#money');h='money'}const p=PAGES.includes(h)?h:'home';
+function route(){let h=(location.hash||'').slice(1);if(h==='crew'){history.replaceState(null,'','#money');h='money'}const [pg,...sub]=h.split('/');const p=PAGES.includes(pg)?pg:'home';
+  if(p==='drama')openDramaHash(sub);else if(reader)closeReader();
   $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   $$('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(p==='route')renderRoute();
   if(p==='plan')showDayChip();
-  if(p==='drama')loadDrama();
+  if(p==='drama'){renderDrama();loadDrama()}
 }
 window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
 
@@ -1522,6 +1550,8 @@ document.addEventListener('click',ev=>{
   const sb=ev.target.closest('[data-story]');if(sb){openStory(sb.dataset.story);return}
   const gd=ev.target.closest('[data-goto-day]');if(gd){ui.day=gd.dataset.gotoDay;ui.catOff=[];saveUI();renderPlan();location.hash='#plan';return}
   const dv=ev.target.closest('[data-dorder]');if(dv){ui.dorder=dv.dataset.dorder;saveUI();renderDrama();return}
+  const ds=ev.target.closest('[data-dseason]');if(ds){dSeason=+ds.dataset.dseason;renderDrama();return}
+  const rd=ev.target.closest('[data-rd]');if(rd){readerAct(rd.dataset.rd,rd.dataset.v);return}
   const sv=ev.target.closest('[data-stview]');if(sv){ui.stview=sv.dataset.stview;saveUI();renderStories();return}
   const dayOpen=ev.target.closest('[data-day-open]');if(dayOpen){ui.day=dayOpen.dataset.dayOpen;saveUI();renderPlan();location.hash='#plan';return}
   const b=ev.target.closest('[data-act],[data-day],[data-cat],[data-near]');if(!b)return;
@@ -1816,25 +1846,78 @@ function withExtras(eps){const out=[...eps];
   DRAMA_EXTRAS.filter(x=>(x.introduced||'')<=taipeiToday()).sort((a,b)=>a.introduced<b.introduced?-1:1).forEach(x=>{
     let i=out.length;while(i>0&&(out[i-1].introduced||'')>x.introduced)i--;out.splice(i,0,{...x,isExtra:true})});
   return out}
-function extraCard(e){const facts=(e.facts||[]).map(f=>`<li><b>${esc(f.k)}：</b>${esc(f.v)}</li>`).join('');
-  return `<article class="panel ep extra" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">${esc(e.label||'番外')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span></div>
-      <h3>${esc(e.title)}</h3>${e.lead?`<p class="recap">${esc(e.lead)}</p>`:''}
-      <details><summary><span class="more">觀看番外</span><span class="less">收起番外</span></summary><div class="txt">${dramaBody(e).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div>
-      ${facts?`<div class="note facts"><b>史實對照</b><ul>${facts}</ul></div>`:''}
-      ${storySources(e)}</details></article>`}
+/* Reading progress stays on this device: pos[id]=[scene, how far down 0-1], done[id]=1, last=id. */
+const READ_KEY='viking-drama-read';
+let readLog=(()=>{try{return Object.assign({pos:{},done:{},last:null},JSON.parse(localStorage.getItem(READ_KEY)))}catch(e){return {pos:{},done:{},last:null}}})();
+function saveRead(){try{localStorage.setItem(READ_KEY,JSON.stringify(readLog))}catch(e){}}
+const SEASON_EPS=[[1,26],[27,60],[61,97],[98,131],[132,163],[164,195]];
+const SC_RE=/^[一二三四五六七八九十]+、/;
+let dSeason=null,reader=null; /* reader = {key, scene}; key is the episode number or the extra's id */
+const epKey=e=>e.isExtra?e.id:String(e.ep);
+const allEps=()=>withExtras([...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0)));
+const seasonOf=(e,list)=>{let i=list.indexOf(e);while(i>0&&list[i].isExtra)i--;const n=list[i]?.ep||1;return Math.max(0,SEASON_EPS.findIndex(r=>n>=r[0]&&n<=r[1]))};
+/* Scenes: a body line such as 「一、冰與火的孩子」 starts a new one. Lines before the first heading belong to scene one. */
+function scenesOf(e){const b=e.body||[],out=[];b.forEach((x,i)=>{if(SC_RE.test(x)&&x.length<20){if(!out.length&&i)out.push({name:'',from:0,to:i});out.push({name:x,from:i+1,to:b.length});if(out.length>1)out[out.length-2].to=i}});
+  if(!out.length)out.push({name:'',from:0,to:b.length});return out}
+const readMin=e=>Math.max(1,Math.round((e.body||[]).reduce((n,x)=>n+x.length,0)/500));
+const epHref=e=>'#drama/'+encodeURIComponent(epKey(e));
+const epNo=e=>e.isExtra?(e.label||'番外'):'EP '+String(e.ep||'').padStart(2,'0');
 function renderDrama(){const L=$('#dList');if(!L)return;
+  $('#dIndex').hidden=!!reader;$('#dReader').hidden=!reader;if(reader){renderReader();return}
   const order=ui.dorder||'desc';$$('[data-dorder]').forEach(b=>{const on=b.dataset.dorder===order;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const eps=[...DRAMA].sort((a,b)=>(a.ep||0)-(b.ep||0));const last=eps[eps.length-1];
-  const cur=last?DRAMA_ARCS.indexOf(last.arc==='近代'?'現代':last.arc):-1;
-  $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<span class="${i===cur?'on':i<cur?'done':''}">${esc(DRAMA_ARC_LABEL[a]||a)}</span>`).join('');
-  if(!eps.length){L.innerHTML=dramaLoad==='fail'?'<div class="empty">讀不到劇集，請確認網路。<br><button class="btn" style="margin-top:10px" data-act="drama-retry">再試一次</button></div>':'<div class="empty">正在讀取劇集…</div>';return}
-  const all=withExtras(eps);const list=order==='asc'?all:all.reverse();
-  L.innerHTML=list.map(e=>{if(e.isExtra)return extraCard(e);const isLast=e===last;
-    return `<article class="panel ep ${isLast?'latest':''}" id="ep-${esc(e.id)}"><div class="eyebrow"><span class="no">EP ${String(e.ep||'').padStart(2,'0')} / 195</span><span class="arc">${esc(DRAMA_ARC_LABEL[e.arc]||e.arc||'')}</span><span>${esc(e.era||'')}</span><span>播出於 ${esc(fmtDate(e.introduced||''))}</span>${isLast?'<span style="color:var(--gold);font-weight:700">最新</span>':''}</div>
-      <h3>${esc(e.title)}</h3>${e.recap?`<p class="recap">前情提要：${esc(e.recap)}</p>`:''}
-      <details ${isLast?'open':''}><summary><span class="more">觀看本集</span><span class="less">收起本集</span></summary><div class="txt">${dramaBody(e)}</div>
-      ${e.next?`<p class="next">${esc(e.next)}</p>`:''}${e.trip?`<aside class="story-look"><h4>和這趟旅程的連結</h4><p>${esc(e.trip)}</p></aside>`:''}${e.trivia?`<p class="note"><b>歷史冷知識：</b>${esc(e.trivia)}</p>`:''}${e.cast?`<p class="note"><b>人物關係：</b>${esc(e.cast)}</p>`:''}${e.note?`<p class="note"><b>史實對照：</b>${esc(e.note)}</p>`:''}
-      ${storySources(e)}</details></article>`}).join('')}
+  const all=allEps(),eps=all.filter(e=>!e.isExtra),last=eps[eps.length-1];$('#dResume').innerHTML='';
+  if(!eps.length){$('#dArcs').innerHTML='';L.innerHTML=dramaLoad==='fail'?'<div class="empty">讀不到劇集，請確認網路。<br><button class="btn" style="margin-top:10px" data-act="drama-retry">再試一次</button></div>':'<div class="empty">正在讀取劇集…</div>';return}
+  const now=seasonOf(last,all),sel=dSeason==null?now:dSeason;
+  $('#dArcs').innerHTML=DRAMA_ARCS.map((a,i)=>`<button type="button" data-dseason="${i}" aria-pressed="${i===sel}" ${i>now?'disabled title="還沒播出"':''}>${esc(DRAMA_ARC_LABEL[a]||a).replace(' ','<br>')}</button>`).join('');
+  const lr=all.find(e=>epKey(e)===readLog.last);let to=lr;if(lr&&readLog.done[epKey(lr)])to=all.slice(all.indexOf(lr)+1).find(e=>!readLog.done[epKey(e)]);
+  if(to){const p=readLog.pos[epKey(to)];$('#dResume').innerHTML=`<a class="ep-resume" href="${epHref(to)}"><span>${to===lr?'繼續閱讀':'接著看'}<b>${esc(epNo(to))}　${esc(to.title)}</b>${to===lr&&p?`讀到第 ${p[0]+1} 場，共 ${scenesOf(to).length} 場`:''}</span><strong aria-hidden="true">›</strong></a>`}
+  const list=all.filter(e=>seasonOf(e,all)===sel);if(order!=='asc')list.reverse();
+  L.innerHTML=list.map(e=>{const k=epKey(e),i=eps.indexOf(e),blurb=e.isExtra?e.lead:i>0?eps[i-1].next:e.recap,p=readLog.pos[k]; /* the previous episode's preview says what this one is about without giving it away */
+    return `<a class="ep-card ${e===last?'latest':''}" href="${epHref(e)}"><span class="n ${e.isExtra?'x':''}">${e.isExtra?'番外':e.ep}</span><b>${esc(e.title)}</b>${blurb?`<span class="bl">${esc(blurb)}</span>`:'<span></span>'}<span class="mt">${e===last?'<span class="hl">最新</span>':''}<span>${esc(fmtDate(e.introduced||''))}</span><span>約 ${readMin(e)} 分鐘</span>${readLog.done[k]?'<span class="hl">✓ 已讀</span>':p?`<span class="hl">讀到第 ${p[0]+1} 場</span>`:''}</span></a>`}).join('')||'<div class="empty">這一季還沒有播出。</div>'}
+/* text such as 「史料｜…」 on separate lines becomes paragraphs with a bold label */
+const labelled=s=>String(s||'').split('\n').filter(x=>x.trim()).map(x=>{const i=x.indexOf('｜');return `<p>${i>0&&i<40?`<b>${esc(x.slice(0,i))}</b>　${esc(x.slice(i+1))}`:esc(x)}</p>`}).join('');
+const fold=(title,html,open)=>html?`<details class="fold" ${open?'open':''}><summary>${title}</summary><div>${html}</div></details>`:'';
+const RD_SIZES=[16,18,20,23,26];
+function openDramaHash(sub){let k='';try{k=decodeURIComponent(sub[0]||'')}catch(e){}if(!k){if(reader)closeReader();return}
+  if(reader?.key!==k)reader={key:k,scene:readLog.done[k]?0:readLog.pos[k]?.[0]||0,at:readLog.done[k]?0:readLog.pos[k]?.[1]||0,set:false}}
+function closeReader(){reader=null;document.documentElement.classList.remove('reading');document.documentElement.removeAttribute('data-theme')}
+function renderReader(){const B=$('#dReader'),all=allEps(),e=all.find(x=>epKey(x)===reader.key);
+  document.documentElement.classList.add('reading');
+  const th=ui.rdTheme||'auto';if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=th;
+  if(!e){B.innerHTML=`<div class="rd-top"><a class="btn sm" href="#drama">‹ 目錄</a></div><div class="empty">${dramaLoad==='done'?'找不到這一集。':dramaLoad==='fail'?'讀不到劇集，請確認網路。<br><button class="btn" style="margin-top:10px" data-act="drama-retry">再試一次</button>':'正在讀取劇集…'}</div>`;return}
+  const sc=scenesOf(e),n=sc.length,s=reader.scene=Math.min(Math.max(0,reader.scene),n-1),c=sc[s],i=all.indexOf(e),pv=all[i-1],nx=all[i+1],size=RD_SIZES[ui.rdSize??1]||18;
+  B.style.setProperty('--rd',size+'px');
+  const toc=sc.map((x,j)=>`<li><button type="button" data-rd="go" data-v="${j}" ${j===s?'aria-current="true"':''}>${esc(x.name||'開場')}</button></li>`).join('');
+  B.innerHTML=`<div class="rd-top"><a class="btn sm" href="#drama">‹ 目錄</a><span class="tt">${esc(epNo(e))}　${esc(e.title)}</span><button class="btn sm" type="button" data-rd="set" aria-expanded="${!!reader.set}" aria-label="字級與場次">Aa ☰</button><i class="rd-bar" id="rdBar"></i></div>
+   ${reader.set?`<div class="rd-set"><div class="row"><span>字級</span><button class="btn sm" type="button" data-rd="size" data-v="-1" ${size===RD_SIZES[0]?'disabled':''} aria-label="縮小字級">A－</button><button class="btn sm" type="button" data-rd="size" data-v="1" ${size===RD_SIZES[4]?'disabled':''} aria-label="放大字級">A＋</button></div>
+     <div class="row"><span>底色</span>${[['auto','自動'],['light','淺色'],['dark','深色']].map(x=>`<button class="chip ${th===x[0]?'on':''}" type="button" data-rd="theme" data-v="${x[0]}" aria-pressed="${th===x[0]}">${x[1]}</button>`).join('')}</div>
+     <ol class="rd-toc">${toc}</ol></div>`:''}
+   ${s===0?`<div class="rd-title"><div class="no">${esc(epNo(e))}</div><h3>${esc(e.title)}</h3></div>${e.isExtra?(e.lead?`<p class="muted">${esc(e.lead)}</p>`:''):fold('前情提要',e.recap?`<p>${esc(e.recap)}</p>`:'')+fold('時代與地點',e.era?`<p>${esc(e.era)}</p>`:'')}`:''}
+   ${c.name?`<h4 class="rd-sc">${esc(c.name)}</h4>`:''}
+   <div class="txt">${e.isExtra?dramaBody(e,c.from,c.to).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'):dramaBody(e,c.from,c.to)}</div>
+   ${s===n-1?`<div class="rd-end">${e.next?`<b style="color:var(--gold)">下集預告</b><p class="next">${esc(e.next)}</p>`:''}
+     ${fold('人物關係',labelled(e.cast))}${fold('史實對照',labelled(e.note)+(e.facts?.length?`<ul>${e.facts.map(f=>`<li><b>${esc(f.k)}：</b>${esc(f.v)}</li>`).join('')}</ul>`:''))}${fold('歷史冷知識',labelled(e.trivia))}${fold('和這趟旅程的連結',labelled(e.trip))}${fold('故事來源',storySources(e))}</div>`:''}
+   <nav class="rd-nav" aria-label="翻頁"><div><button class="btn" type="button" data-rd="prev" ${s===0&&!pv?'disabled':''}>‹ ${s===0?'上一集':'上一場'}</button><button class="btn" type="button" data-rd="set" aria-label="選擇場次">${s+1} / ${n}</button><button class="btn gold" type="button" data-rd="next" ${s===n-1&&!nx?'disabled':''}>${s===n-1?(nx?'下一集 ›':'已是最新'):'下一場 ›'}</button></div></nav>`;
+  readLog.last=reader.key;
+  if(reader.at!=null){const at=reader.at;reader.at=null;readLog.pos[reader.key]=[s,at];requestAnimationFrame(()=>{window.scrollTo(0,at*rdMax());rdScroll()})}
+  saveRead()}
+const rdMax=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+let rdT=null;
+function rdScroll(){if(!reader||!$('#rdBar'))return;const f=Math.min(1,Math.max(0,scrollY/rdMax()));$('#rdBar').style.width=f*100+'%';
+  clearTimeout(rdT);const k=reader.key,s=reader.scene;rdT=setTimeout(()=>{if(reader?.key!==k||reader.scene!==s)return;readLog.pos[k]=[s,+f.toFixed(3)];
+    const e=allEps().find(x=>epKey(x)===k),end=$('#dReader .rd-end');if(e&&end&&end.getBoundingClientRect().top<innerHeight)readLog.done[k]=1;saveRead()},250)}
+window.addEventListener('scroll',rdScroll,{passive:true});
+function readerAct(a,v){if(!reader)return;const all=allEps(),i=all.findIndex(x=>epKey(x)===reader.key),e=all[i];if(!e)return;const n=scenesOf(e).length;
+  if(a==='set'){reader.set=!reader.set;renderReader();if(reader.set)window.scrollTo(0,0);return}
+  if(a==='size'||a==='theme'){if(a==='size')ui.rdSize=Math.min(RD_SIZES.length-1,Math.max(0,(ui.rdSize??1)+ +v));else ui.rdTheme=v;saveUI();renderReader();return}
+  let ep=e,s=a==='go'?+v:reader.scene+(a==='next'?1:-1);
+  if(s>=n){ep=all[i+1];if(!ep)return;readLog.done[reader.key]=1;s=0}else if(s<0){ep=all[i-1];if(!ep)return;s=scenesOf(ep).length-1}
+  reader={key:epKey(ep),scene:s,at:0,set:false};history.replaceState(null,'',epHref(ep));renderReader()}
+document.addEventListener('keydown',ev=>{if(!reader||ev.altKey||ev.ctrlKey||ev.metaKey||$('#dlg').open)return;if(ev.key==='ArrowRight')readerAct('next');else if(ev.key==='ArrowLeft')readerAct('prev')});
+/* swipe sideways to turn the page; the screen edges are left to the phone's own back gesture */
+{let x0=null,y0=0;const B=$('#dReader');
+ B.addEventListener('touchstart',ev=>{const t=ev.touches[0];x0=ev.touches.length===1&&t.clientX>30&&t.clientX<innerWidth-30?t.clientX:null;y0=t.clientY},{passive:true});
+ B.addEventListener('touchend',ev=>{if(x0==null)return;const t=ev.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>80&&Math.abs(dy)<50&&!String(getSelection()))readerAct(dx<0?'next':'prev')},{passive:true})}
 function dramaImg(im,cls){
   const file=String(im.file||'');
   const odin=file==='Odin am Brunnen der Weisheit.jpg';
@@ -1843,9 +1926,11 @@ function dramaImg(im,cls){
   const fallback=odin?'https://upload.wikimedia.org/wikipedia/commons/b/b1/Odin_am_Brunnen_der_Weisheit.jpg':'';
   return `<figure class="${cls||'ep-fig'}"><img src="${esc(src)}" alt="${esc(im.caption||'')}" loading="lazy" referrerpolicy="no-referrer" data-fallback="${esc(fallback)}" onerror="if(this.dataset.fallback){const next=this.dataset.fallback;delete this.dataset.fallback;this.src=next}else{this.hidden=true;this.style.display='none';this.nextElementSibling.querySelector('a').textContent='開啟原圖（Wikimedia Commons）'}"><figcaption>${esc(im.caption||'')} · <a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>`
 }
-function dramaBody(e){const body=e.body||[],ims=e.images||[];const at={};
+function dramaBody(e,from,to){const body=e.body||[],ims=e.images||[];const at={};
   ims.forEach((im,k)=>{const i=Number.isInteger(im.after)?im.after:Math.min(body.length-1,Math.round((k+1)*body.length/(ims.length+1))-1);(at[i]=at[i]||[]).push(im)});
-  return body.map((x,i)=>`${/^[一二三四五六七八九十]+、/.test(x)&&x.length<20?`<h4 class="ep-sc">${esc(x)}</h4>`:`<p>${esc(x)}</p>`}${(at[i]||[]).map(dramaImg).join('')}`).join('')}
+  /* a picture placed right after a scene heading (from-1) opens that scene */
+  const pics=i=>(at[i]||[]).map(im=>dramaImg(im)).join('');
+  return (from>0?pics(from-1):'')+body.slice(from,to).map((x,j)=>`<p>${esc(x)}</p>`+pics(from+j)).join('')}
 async function loadDrama(){if(dramaLoad==='busy'||dramaLoad==='done')return;dramaLoad='busy';renderDrama();
   const get=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!Array.isArray(j))throw new Error('bad data');return j.filter(x=>x&&x.id&&x.title)};
   const [eps,extras]=await Promise.allSettled([get('drama.json'),get('drama-extras.json')]);
