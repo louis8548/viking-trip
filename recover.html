@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>尋找維京人：找回支出</title>
+<style>body{font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;max-width:640px;margin:0 auto;padding:20px;background:#f4ecd8;color:#2a2118}h1{font-size:22px}h2{font-size:17px;margin:0 0 6px}section{border:1px solid #c9b88f;border-radius:6px;padding:12px;margin:14px 0;background:#fbf6e9}li{overflow-wrap:anywhere}button{font:inherit;font-weight:700;padding:10px 16px;border:0;border-radius:4px;background:#8c5c16;color:#fff}textarea{width:100%;height:110px;box-sizing:border-box;margin-top:10px;font-size:13px}.m{color:#6b5c42;font-size:14px}</style></head>
+<body><h1>這支裝置裡存的支出</h1>
+<p class="m">這一頁只讀取這個瀏覽器裡存的資料。它不連線、不同步，也不會更動任何東西。</p>
+<div id="out"></div>
+<script>
+/* Read-only: looks at the copies the trip page keeps in this browser. Never writes and never loads the sync code. */
+(function(){
+"use strict";
+const out=document.getElementById('out'),found=[];
+const parse=s=>{try{return JSON.parse(s)}catch(e){return null}};
+const get=k=>{try{return parse(localStorage.getItem(k))}catch(e){return null}};
+const list=v=>Array.isArray(v)?v.filter(Boolean):Object.values(v||{}).filter(Boolean);
+const add=(label,st)=>{if(st)found.push({label,expenses:list(st.expenses),travelers:list(st.travelers)})};
+add('本機行程',get('viking-trip-v1'));
+const base=get('viking-trip-base');
+if(base&&base.m){const pick=c=>Object.keys(base.m).filter(k=>k.startsWith(c+'/')).map(k=>parse(base.m[k]));add('上次同步的紀錄',{expenses:pick('expenses'),travelers:pick('travelers')})}
+const view=get('viking-trip-view');if(view)add('觀看連結存的版本（'+(view.at||'時間不明')+'）',parse(view.raw));
+const el=(t,x,p)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e};
+if(!found.length)el('p','這個瀏覽器沒有存過這份行程。請換另一個瀏覽器或另一支裝置試試。',out);
+found.forEach(f=>{const s=el('section',null,out);el('h2',f.label+'：'+f.expenses.length+' 筆支出',s);
+  const nm=id=>(f.travelers.find(t=>t.id===id)||{}).name||'？';const ul=el('ul',null,s);
+  f.expenses.forEach(e=>el('li',[e.date||'',e.desc||'',(e.cur||'')+' '+(e.amount??''),nm(e.payer)+(e.repay?' 還給 ':' 付款，分攤：')+list(e.split).map(nm).join('、')].join('　'),ul))});
+if(found.some(f=>f.expenses.length)){const b=el('button','複製支出資料',out),t=el('textarea',null,out);t.readOnly=true;t.value=JSON.stringify(found.filter(f=>f.expenses.length));
+  b.onclick=()=>{t.select();const ok=()=>{b.textContent='已複製，請貼給 Claude'},no=()=>{b.textContent='請長按下方文字複製'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,no);else no()}}
+else if(found.length)el('p','這個瀏覽器存的版本裡沒有支出。',out);
+})();
+</script></body></html>
