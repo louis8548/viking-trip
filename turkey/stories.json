@@ -311,5 +311,43 @@
     "url": "https://en.wikipedia.org/wiki/Erythrae"
    }
   ]
+ },
+ {
+  "id": "sivrihisar-nasreddin-coat",
+  "introduced": "2026-12-28",
+  "places": [
+   "Sivrihisar",
+   "錫夫里希薩爾"
+  ],
+  "title": "錫夫里希薩爾：請外套吃飯的霍加",
+  "era": "相傳 13 世紀，塞爾柱羅姆蘇丹國時代 · 安納托利亞高原",
+  "summary": "今天劇中，斯巴達人先讓遠客吃飽，才問他是誰。在錫夫里希薩爾傳說的那位霍加，赴宴時卻先被人看了衣服。",
+  "relation": "我們經過這裡",
+  "body": [
+   "從埃斯基謝希爾往鹽湖的路上，會經過一座小城，叫錫夫里希薩爾。土耳其人說，他們最愛講的笑話主角納斯雷丁·霍加，就出生在這附近的霍爾圖村。「霍加」是老師的意思。",
+   "有一天，霍加穿著平常的舊衣服去赴宴。主人沒有招呼他，僕人也不替他上菜，他在那裡坐了半天，好像沒有人看見他。",
+   "霍加起身回家，換上最好的一件外套，又走了回來。這回主人親自到門口迎接，請他坐上好位子，熱湯馬上端到他面前。",
+   "霍加不拿湯匙。他拉起袖子，往湯碗裡浸，嘴裡說：「吃吧，我的外套，吃吧！」主人嚇了一跳，問他在做什麼。霍加說：「我穿舊衣服來，沒有人理我；換了這件外套，就有好位子和熱湯。你請的既然是它，當然該讓它先吃。」",
+   "霍加的生平，可靠的資料很少。通行的說法是他 1208 年生在霍爾圖，在錫夫里希薩爾讀書，1237 年搬到阿克謝希爾，1284 年左右在那裡過世；也有學者把他放到更晚的年代。掛在他名下的笑話有好幾百則，從土耳其一路講到中亞。2022 年，聯合國教科文組織把講霍加笑話的傳統列入人類非物質文化遺產，由土耳其、亞塞拜然、哈薩克等七國共同提出。"
+  ],
+  "lookFor": "我們 4 月 5 日早上從埃斯基謝希爾出發，坐車經過錫夫里希薩爾，再往鹽湖去，沒有特地去找霍加的村子。他的墓在阿克謝希爾，這趟也沒有去；聽說墓的四面沒有牆，鐵門上卻掛著一把大鎖，像是他留給後人的最後一個笑話。",
+  "sources": [
+   {
+    "title": "Life of Nasreddin Hoca（土耳其文化觀光部）",
+    "url": "https://www.ktb.gov.tr/EN-117878/life-of-nasreddin-hoca.html"
+   },
+   {
+    "title": "Nasreddin Hodja（匹茲堡大學 D. L. Ashliman）",
+    "url": "https://sites.pitt.edu/~dash/hodja.html"
+   },
+   {
+    "title": "A Turkish Wit for All Ages: Nasreddin Hoca（Turkish Cultural Foundation）",
+    "url": "https://www.turkishculture.org/literature/turkish-culture-portal/a-turkish-wit-132.htm?type=1"
+   },
+   {
+    "title": "Telling tradition of Nasreddin Hodja anecdotes（UNESCO）",
+    "url": "https://ich.unesco.org/en/RL/telling-tradition-of-nasreddin-hodja-molla-nesreddin-molla-ependi-apendi-afendi-kozhanasyr-anecdotes-01705"
+   }
+  ]
  }
 ]
