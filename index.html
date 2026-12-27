@@ -448,7 +448,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 .m .story{scroll-margin-top:80px}
 
 /* ---------- View-only link ---------- */
-.ro [data-act^="add-"],.ro [data-act^="edit-"],.ro [data-act^="del-"],.ro [data-act="pack-reset"],.ro #todoForm,.ro #packForm,.ro #crewForm,.ro #sharePanel,.ro #recordsPanel,.ro #sampleBanner,.ro [data-recolor]{display:none!important}
+.ro [data-act^="add-"],.ro [data-act^="edit-"],.ro [data-act^="del-"],.ro [data-act="pack-reset"],.ro #todoForm,.ro #packForm,.ro #crewForm,.ro #sharePanel,.ro #recordsPanel,.ro #sampleBanner,.ro #patchBanner,.ro [data-recolor]{display:none!important}
 .ro .ck input[type=checkbox]{pointer-events:none}
 .ro-banner{display:none}
 .ro .ro-banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:9px 14px;border:1px solid var(--fjord);border-radius:var(--r);background:color-mix(in srgb,var(--fjord) 12%,transparent);margin-bottom:16px;font-family:var(--f-cjk);font-size:14px}
@@ -533,6 +533,10 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 
 <main class="wrap">
   <div class="ro-banner" id="roBanner"><span>👁 唯讀檢視：這是旅伴分享的行程，只能觀看，不能修改。內容會自動更新。</span><span class="muted" id="roState">讀取中…</span></div>
+  <div id="patchBanner" class="banner" hidden>
+    <span>阿聯酋航空通知：6/9 EK387 改為 01:30 起飛、06:15 抵達杜拜。套用只會改這班飛機的時間，你們改過的其他內容都不動。</span>
+    <span class="row"><button class="btn sm gold" data-act="seed-patch">套用新時間</button><button class="btn sm ghost" data-act="seed-dismiss">不用了</button></span>
+  </div>
   <div id="sampleBanner" class="banner" hidden>
     <span>有新版本的行程（去趣 6/9–6/20 行程與阿聯酋航班）。要套用到這個瀏覽器嗎？</span>
     <span class="row"><button class="btn sm gold" data-act="seed-merge">套用行程與航班（保留分帳、備忘錄）</button><button class="btn sm danger" data-act="seed-replace">全部換成新版</button><button class="btn sm ghost" data-act="seed-dismiss">不用了</button></span>
@@ -796,7 +800,10 @@ const NORWAY=[[11.43,58.99],[11.12,59.12],[10.95,59.2],[10.7,59.55],[10.75,59.9]
 /* ======================= state ======================= */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 function addDays(iso,n){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-const SEED_VERSION='2026-11-30-chictrip2';
+const SEED_VERSION='2026-12-27-ek387';
+/* Trips already on this version only need the EK387 time change; they get a small patch instead of having days and flights replaced. */
+const SEED_PATCH_FROM='2026-11-30-chictrip2';
+const EK387={oldDep:'2027-06-09T00:30',dep:'2027-06-09T01:30',oldArr:'2027-06-09T05:15',arr:'2027-06-09T06:15',oldNote:'杜拜轉機 2 小時 15 分',note:'杜拜轉機 1 小時 15 分（以 EK159 維持 07:30 起飛計算，請向航空公司確認）'};
 /* Real trip seed: 去趣 chicTrip「尋找維京人- gemini」 export (2026-11-29) + Emirates booking.
    Booking reference is intentionally NOT included: this page is public on GitHub Pages. */
 function sampleRaw(){
@@ -810,7 +817,7 @@ function sampleRaw(){
     travelers:t,
     days:[
       day('2027-06-09','飛抵挪威・卑爾根',[
-        I('00:30','transit','桃園機場出發（EK387）','Taiwan Taoyuan International Airport',...TPE,'第二航廈，經杜拜轉機'),
+        I('01:30','transit','桃園機場出發（EK387）','Taiwan Taoyuan International Airport',...TPE,'第二航廈，經杜拜轉機'),
         I('12:35','transit','抵達奧斯陸機場（EK159）','Oslo Gardermoen 機場 OSL',...OSL,'轉搭國內線前往卑爾根（尚未訂位）'),
         I('17:15','transit','抵達卑爾根機場','Bergen Flesland 機場 BGO',...BGO,'搭輕軌進市區約 1 小時'),
         I('19:16','transit','Byparken 輕軌站','Byparken, Bergen',60.3925,5.3255,'前往住宿'),
@@ -896,7 +903,7 @@ function sampleRaw(){
         I('16:15','transit','抵達桃園機場（EK366）','Taiwan Taoyuan International Airport',...TPE,'第二航廈')])
     ],
     flights:[
-      {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 387',fromCode:'TPE',fromName:'臺灣桃園國際機場',fromTerm:'第二航廈',dep:'2027-06-09T00:30',toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:'2027-06-09T05:15',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg。杜拜轉機 2 小時 15 分'},
+      {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 387',fromCode:'TPE',fromName:'臺灣桃園國際機場',fromTerm:'第二航廈',dep:EK387.dep,toCode:'DXB',toName:'杜拜國際機場',toTerm:'第三航廈',arr:EK387.arr,ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg。'+EK387.note},
       {id:uid(),type:'go',airline:'阿聯酋航空 Emirates',no:'EK 159',fromCode:'DXB',fromName:'杜拜國際機場',fromTerm:'第三航廈',dep:'2027-06-09T07:30',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-09T12:35',ref:'',seat:'',note:'A350-900，經濟艙，託運 25kg'},
       {id:uid(),type:'other',airline:'國內線（未訂）',no:'OSL→BGO',fromCode:'OSL',fromName:'奧斯陸加勒穆恩機場',fromTerm:'',dep:'2027-06-09T16:15',toCode:'BGO',toName:'卑爾根弗萊斯蘭機場',toTerm:'',arr:'2027-06-09T17:15',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
       {id:uid(),type:'other',airline:'國內線（未訂）',no:'BGO→OSL',fromCode:'BGO',fromName:'卑爾根弗萊斯蘭機場',fromTerm:'',dep:'2027-06-17T08:00',toCode:'OSL',toName:'奧斯陸加勒穆恩機場',toTerm:'',arr:'2027-06-17T12:00',ref:'',seat:'',note:'尚未訂位，時間依去趣行程暫定。訂好後請按編輯填入航班編號與時間'},
@@ -935,6 +942,14 @@ function sample(){const st=sampleRaw();
   st.days.forEach(d=>{d.id='d-'+d.date;d.items.forEach(it=>it.id=sid('i',d.date+'|'+it.time+'|'+it.name))});
   st.flights.forEach(f=>f.id=sid('f',f.no+'|'+f.dep));st.todos.forEach(t=>t.id=sid('t',t.text));st.packing.forEach(x=>x.id=sid('p',x.group+'|'+x.text));
   return st}
+/* Apply the EK387 time change in place: ids and everyone's other edits stay as they are, so no second EK387 appears. */
+function patchEK387(st){const is387=s=>/EK\s*0?387/i.test(s||'');
+  const done=st.flights.find(f=>is387(f.no)&&f.dep===EK387.dep);
+  st.flights=st.flights.filter(f=>{if(!is387(f.no)||f.dep!==EK387.oldDep)return true;
+    if(done){['ref','seat','note'].forEach(k=>{if(!done[k]&&f[k])done[k]=k==='note'?f[k].replace(EK387.oldNote,EK387.note):f[k]});return false}
+    f.dep=EK387.dep;if(f.arr===EK387.oldArr)f.arr=EK387.arr;f.note=(f.note||'').replace(EK387.oldNote,EK387.note);return true});
+  st.days.filter(d=>d.date==='2027-06-09').forEach(d=>{const has=d.items.some(i=>is387(i.name)&&i.time==='01:30');
+    d.items=d.items.filter(i=>{if(!is387(i.name)||i.time!=='00:30')return true;if(has)return false;i.time='01:30';return true})})}
 /* Merge records that describe the same thing (same date, same flight, same to-do...). Returns true if anything changed. */
 function dedupe(st){let ch=false;
   const byDate={};const days=[];
@@ -1356,7 +1371,8 @@ function renderMemo(){
 
 /* ======================= render all ======================= */
 function renderAll(){
-  $('#sampleBanner').hidden=RO||state.seedVersion===SEED_VERSION;
+  $('#sampleBanner').hidden=RO||state.seedVersion===SEED_VERSION||state.seedVersion===SEED_PATCH_FROM;
+  $('#patchBanner').hidden=RO||state.seedVersion!==SEED_PATCH_FROM;
   if(RO)$$('main input:not([type=search]):not([type=checkbox]),main textarea').forEach(el=>{if(!el.closest('#mapSearch'))el.readOnly=true});
   if(RO)$$('main input[type=checkbox],#tripStart,#tripEnd').forEach(el=>el.disabled=true);
   renderHome();renderPlan();renderFlights();renderCrew();renderMoney();renderMemo();renderStories();renderLatestStory();renderDrama();
@@ -1392,6 +1408,7 @@ document.addEventListener('click',ev=>{
     case 'share-create':startSync(newTripId());break;
     case 'share-copy':{const v=$('#'+(b.dataset.target||'shareLink')).value;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(()=>toast('連結已複製，傳給旅伴吧'),()=>{$('#shareLink').select();toast('請長按連結複製')});else{$('#shareLink').select();toast('請長按連結複製')}break}
     case 'share-leave':if(!armed(b))return;stopSync();toast('這支手機已停止共用，資料仍保留在本機');break;
+    case 'seed-patch':patchEK387(state);state.seedVersion=SEED_VERSION;commit();toast('已更新 EK387 時間');break;
     case 'seed-merge':{const n=sample();keepTravel(state.days,n.days);state.trip=n.trip;state.days=n.days;state.flights=n.flights;
       {const old=state.travelers.find(x=>x.name==='彤');if(old)old.name='姝彤';}
       n.travelers.forEach(t=>{if(!state.travelers.some(x=>x.name===t.name))state.travelers.push(t)});dedupe(state);state.seedVersion=SEED_VERSION;ui.day=null;commit();toast('已套用最新行程與航班');break}
