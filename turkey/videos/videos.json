@@ -1,5 +1,6 @@
 {
  "base": "https://louis8548.github.io/trip-videos/turkey/",
+ "dayBase": "https://louis8548.github.io/trip-videos-2/turkey/",
  "2025-04-03": {
   "src": "2025-04-03/index.m3u8",
   "poster": "2025-04-03.jpg",
