@@ -1043,12 +1043,14 @@ function dedupe(st){let ch=false;
 function blank(){return {sample:false,seedVersion:SEED_VERSION,trip:{name:'我的挪威之旅',start:'',end:''},travelers:[],days:[],flights:[],expenses:[],rates:{...DEFAULT_RATES},ratesAt:null,ratesSrc:'default',settleCur:'TWD',todos:[],packing:[],wxCity:'Oslo'}}
 function normalize(s){const b=blank();s=Object.assign(b,s||{});s.trip=Object.assign(blank().trip,s.trip||{});s.rates=Object.assign({...DEFAULT_RATES},s.rates||{});return s}
 function load(){try{const r=localStorage.getItem(LS_KEY);return r?normalize(JSON.parse(r)):null}catch(e){return null}}
+/* The text of the copy in localStorage that `state` came from; the sync record is only valid for that exact copy. */
+let savedRaw=(()=>{try{return RO?null:localStorage.getItem(LS_KEY)}catch(e){return null}})();
 let state=(()=>{if(RO)return blank();const st=load();if(!st||st.sample===true)return sample();if(dedupe(st)){try{localStorage.setItem(LS_KEY,JSON.stringify(st))}catch(e){}}return st})();
 let ui={day:null,catOff:[],routeDay:'all',routeZoom:'fit'};
 try{Object.assign(ui,JSON.parse(localStorage.getItem(UI_KEY)||'{}'))}catch(e){}
 let storageOK=true;
 function save(){if(RO)return;
-  try{localStorage.setItem(LS_KEY,JSON.stringify(state));storageOK=true;writeBase()}catch(e){storageOK=false}
+  try{writeLocal();storageOK=true}catch(e){storageOK=false}
   const el=$('#savedState');
   el.innerHTML=storageOK?'<b>✓ 已自動保存</b><br><span class="num">'+hm(new Date())+'</span>':'<span style="color:var(--bad)">此瀏覽器無法保存<br>請記得匯出備份</span>';
 }
@@ -1730,12 +1732,18 @@ function merge3(b,l,r){const lj=canon(l),rj=canon(r),bj=canon(b);
   if(typeof l==='object'&&typeof r==='object'&&!Array.isArray(l)&&!Array.isArray(r)){const o={},bb=b&&typeof b==='object'?b:{};
     new Set([...Object.keys(r),...Object.keys(l)]).forEach(k=>{const v=merge3(bb[k],l[k],r[k]);if(v!=null)o[k]=v});return o}
   return l}
-function readBase(id){try{const o=JSON.parse(localStorage.getItem(BASE_KEY));return o&&o.id===id&&o.m?o.m:null}catch(e){return null}}
-function writeBase(){if(!sync.ready)return;try{localStorage.setItem(BASE_KEY,JSON.stringify({id:sync.id,m:sync.base}))}catch(e){try{localStorage.removeItem(BASE_KEY)}catch(x){}}}
+const stamp=s=>{let h=5381;s=s||'';for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))|0;return s.length+':'+h};
+/* `same` is false when another tab, or an older version of this page, has written the saved copy or the sync
+   record since: then a record missing on this phone does not mean that someone deleted it. */
+function readBase(id){try{const o=JSON.parse(localStorage.getItem(BASE_KEY));return o&&o.id===id&&o.m?{m:o.m,same:o.h===stamp(savedRaw)}:null}catch(e){return null}}
+function writeLocal(){const was=savedRaw,raw=JSON.stringify(state);localStorage.setItem(LS_KEY,raw);savedRaw=raw;
+  if(sync.ready){writeBase();return}
+  try{const o=JSON.parse(localStorage.getItem(BASE_KEY));if(o&&o.h===stamp(was)){o.h=stamp(raw);localStorage.setItem(BASE_KEY,JSON.stringify(o))}}catch(e){}}
+function writeBase(){if(!sync.ready)return;try{localStorage.setItem(BASE_KEY,JSON.stringify({id:sync.id,h:stamp(savedRaw),m:sync.base}))}catch(e){try{localStorage.removeItem(BASE_KEY)}catch(x){}}}
 function confirmBase(keys){keys.forEach(k=>{if(sync.pend[k])return;if(k in sync.last)sync.base[k]=sync.last[k];else delete sync.base[k]})}
 /* Put edits made on this phone since the last confirmed sync on top of the shared trip. */
-function mergeLocal(base,remote){const L=flatten(state),X=flatten(remote),v={};let n=0;const p=s=>s==null?undefined:JSON.parse(s);
-  [...new Set([...Object.keys(X),...Object.keys(L)])].sort().forEach(k=>{const m=merge3(p(base[k]),p(L[k]),p(X[k]));
+function mergeLocal(base,remote,same){const L=flatten(state),X=flatten(remote),v={};let n=0;const p=s=>s==null?undefined:JSON.parse(s);
+  [...new Set([...Object.keys(X),...Object.keys(L)])].sort().forEach(k=>{const m=same?merge3(p(base[k]),p(L[k]),p(X[k])):p(k in X?X[k]:k in base?null:L[k]); /* not the same copy: only add what is new here */
     if(canon(m)!==(X[k]||'null'))n++;if(m==null)return;const [c,id]=k.split('/');if(id==null)v[c]=m;else(v[c]=v[c]||{})[id]=m});
   return {n,state:fromRemote(v)}}
 function tripIdFromUrl(){try{const q=new URLSearchParams(location.search).get('trip');if(q&&/^[A-Za-z0-9_-]{20,64}$/.test(q))return q}catch(e){}return null}
@@ -1772,10 +1780,10 @@ function onRemote(snap){const v=snap.val();
   if(!v||!v.meta){/* empty trip: this browser creates it from what it has */sync.last={};sync.base={};sync.ready=true;syncPush();toast('已建立共用行程');return}
   const first=!sync.ready,remote=fromRemote(v),base=first&&hadLocal?readBase(sync.id):null;let mine=0;
   sync.last=flatten(remote);sync.ready=true;
-  if(base){const m=mergeLocal(base,remote);mine=m.n;state=m.state;sync.base=base}else state=remote;
+  if(base){const m=mergeLocal(base.m,remote,base.same);mine=m.n;state=m.state;sync.base=base.m}else state=remote;
   confirmBase(new Set([...Object.keys(sync.last),...Object.keys(sync.base)]));
   if(dedupe(state)||mine)setTimeout(syncPush,0);
-  try{localStorage.setItem(LS_KEY,JSON.stringify(state));writeBase()}catch(e){try{localStorage.removeItem(BASE_KEY)}catch(x){}}
+  try{writeLocal()}catch(e){try{localStorage.removeItem(BASE_KEY)}catch(x){}}
   if(mine)toast('已把離線時的修改同步給旅伴');
   if(first){jumpToday();setTimeout(autoFx,0)}wxFollow();
   pushView();renderSync();
