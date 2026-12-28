@@ -1,7 +1,7 @@
-/* Offline copy of the turkey trip page (same code as ../sw.js). Only the files listed here are handled; photos and videos need a connection. */
-const CACHE='turkey-trip-offline-1';
+/* Offline copy of the turkey trip page (same code as ../sw.js). Only the files listed here are handled; videos need a connection. */
+const CACHE='turkey-trip-offline-2';
 const ROOT=new URL('./',self.location).href;
-const DATA=['stories.json','drama.json','drama-extras.json','drive-photos.json','videos/videos.json'].map(f=>ROOT+f);
+const DATA=['stories.json','drama.json','drama-extras.json','videos/videos.json'].map(f=>ROOT+f);
 const LIBS=['firebase-app-compat.js','firebase-database-compat.js'].map(f=>'https://www.gstatic.com/firebasejs/10.12.2/'+f);
 const PAGE_WAIT=4000; // weak signal: show the saved page after this many ms
 
