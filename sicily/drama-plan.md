@@ -342,8 +342,9 @@ https://docs.google.com/document/d/1D5RAyP0dOvUSSERXFwTuCbuULcyT4IwTzSqEzCJhJvg
 
 ## 番外（extras.json）
 - 番外放在 sicily/extras.json，跟 drama.json 分開，由 index.html 的 extraCard 顯示在同一天正篇旁邊。不給集數、不算進 202 集，不進集數目錄與下集預告。
-- 番外正文照 Yi Ru 核可的定稿，要改字先問 Yi Ru。「每日從頭整部檢視」只看 drama.json，不改 extras.json。
+- 番外的原則（Yi Ru 2026-12-28）：「重點是劇情合理無bug, 語句通順」，文字修正由 Claude 決定，改了要同步原稿文件。「每日從頭整部檢視」只看 drama.json，不改 extras.json。
 - 已刊：2026-12-25 聖誕番外〈第三百零一件絲衣〉（1130 年巴勒摩，羅傑二世加冕；不接正篇）。
+  - 2026-12-28 逐句重讀：修正加冕日「今天／明天」、夜談「昨天／前天晚上」、收衣與侍從混進大廳的邏輯、捧著衣服卻不知手放哪裡等處，並改順多句。
 
 ## 每日歷史故事（2026-12-09 Yi Ru 指示）
 - 每天一篇 stories.json 故事（introduced 填當天），優先選和當集主題或地點相關、而且在行程（index.html 的 sampleRaw）裡的景點；當集地點不在行程時，找主題相關的行程景點。每篇有 2–4 個 https 來源、1–2 張 Commons 圖片（images 欄位格式同 drama.json）。
