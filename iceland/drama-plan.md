@@ -5,8 +5,8 @@
 正本：Yi Ru 的 Google 文件（都在 Drive 資料夾「冰島」1P-iwQ6MnjAt-ORhQehDi2rjEbhllw2ae）
 - 共用總目錄：1jEAYwEwzljDiaNEt3_wG3xZ4hhW9Dh_oYmQqY4rc5OY（規則、八季架構、交接索引、各集索引、審查紀錄）
 - 第一季目錄：1RQE5mqfO_nbIXopYsFCCsssqDsAMZeKJubXc5R_1h1I
-- 第01週 EP001–005：1Udp2_YimSzil9KCQPBirq330cTUfdYkx3AIL2eBdy58
-- 第02週 EP006–012：1r3KdHkp2jI61lckxdfY7eldURlBNZbIRS08YNlI4H5M
+- 第01週 EP001–005：13EQaJbfmABAdw4FaEHbOVx43AKTQr0HsVct3jnYBjYk
+- 第02週 EP006–012：186B0z4QW95g2OvC5kaRiSIEY0gJA1-GRZ4JEllZZNLY
 - 第03週上 EP013–016：189f4_ssviswU1uAk0RSMT_qkq47QVRqc50umVOusFzQ；第03週下 EP017–019：1LzvIc2KqEbyvGGQBNxbPghk0_pRX4jyUlCr13gTD3yk
 - 第04週上 EP020–023：19lTTa0XgsB3lnwl0wbLYTWkR15K-n3WHrLdb7Jn5fBs；第04週下 EP024–026：1IlCHbZcheN5TI3cVI0XKBy4EyfFaqgFX5aRGufQdQns（12/23 改用冰島資料夾裡的這兩份；舊連結 1Vj5DGLk… 在另一個帳號，別再用）
 - 第05週上 EP027–028：1pXhcaNIR7mlgGcQADrt9EHXGQ47X2U9LYIFBhf24ENk；第05週下 EP029–030：1ILkNTENlOO247Lzw5osgxVlkxEkRKJfQYnWIK3e-Yrk（12/18 由另一帳號的稿併入；舊連結 1G7Yh… 不在 Yi Ru 的雲端，別再用）
@@ -26,7 +26,7 @@
   - 第16週上 EP090–093：1Bo9fUiDbAP8VYAZFR503RmCEJ2nZA7a65JIL5f84dv0；第16週下 EP094–096：1ETd9V9ZmuaBP1M-bZCzGzvXsfHZRxYsPJ0xNisnB2Hk
 - 第17週 EP097–098：1uzHCbELtl3WPS5EGRqE1pfmNWvOlb-f449DgD8zQHEI
 - EP063–100 初稿由 Claude 依 Yi Ru 12/22 指示寫好（例外，不影響「Claude 不撰新稿」的規矩）；ChatGPT／Gemini 從 EP101（2027-03-26，第18週）接寫。
-- 第18週 EP099–103（S4）：1zzwRyIP4X8lmv9UDV_0OHFflLyB7Ehx40AVIRAt5cps；第19週：12VtNB-WxSbZcFmHGwAybuvrORqN6wiUpUdDpLxDeXBY；第20週 EP111–117：1qV5g0hfJGS8ffKfpahAZ_QJxE8lmGXlbROznoyIid7Y
+- 第18週 EP099–103（S4）：1zzwRyIP4X8lmv9UDV_0OHFflLyB7Ehx40AVIRAt5cps；第19週：1EPDuuMEgoxY2hOQegS_HWXLTfRJvGGdVq1iUirIASA0；第20週 EP111–117：1eykSO_MmaLHOKvbk1iyAqkj4PczUQGp6aEqlcjHASI8
 - 第21–30週（Yi Ru 12/26 要求先開；都開放編輯，每集先放「（待撰寫）」標題，寫稿時補集名，不要另開）。七集的週與季終週都分上／下；跨季的週依季分開：
 - 第四季（目錄同上）
   - 第21週（上） EP118–121（4/12–4/15）：1deZvAEItd_V0GiLeiiQE-gvqjfV0A6-10hI9tGGA09U
