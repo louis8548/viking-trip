@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101317">
+<title>旅程總覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: page title, then one cover per trip site, newest first. A trip not yet finished gets a full-width cover with the others three per row under it; otherwise two per row. One per row on phones. Each cover keeps its own site's colours. */
+:root{
+  --page:#101317; --ink:#ece6d6; --dim:#9c9584; --rule:#2c333a;
+  --f-lat:"Cinzel","Noto Sans TC",serif;
+  --f-cjk:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root{--page:#ebe3d0; --ink:#241d13; --dim:#6b5e48; --rule:#cdbf9f; color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--f-cjk);line-height:1.6;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:clamp(14px,4vw,28px)}
+header{padding-block:clamp(28px,7vw,64px) clamp(18px,4vw,32px)}
+header .lat{font-family:var(--f-lat);font-size:12px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase}
+header h1{margin:6px 0 0;font-weight:900;font-size:clamp(30px,7vw,52px);letter-spacing:.14em;line-height:1.15}
+header p{margin:10px 0 0;color:var(--dim);font-size:15px;max-width:34em}
+.covers{display:grid;gap:clamp(12px,2.4vw,20px);grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:32px}
+.cover{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:6px;overflow:hidden;
+  background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.28);
+  transition:transform .18s ease,border-color .18s ease}
+.cover:hover,.cover:focus-within{border-color:var(--gold);transform:translateY(-2px)}
+.cover.next{grid-column:1/-1}
+.stripe{height:9px;flex:none;border-bottom:1px solid var(--line)}
+.in{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:clamp(16px,3vw,26px);align-content:start}
+.em{grid-row:1/3;width:64px;height:44px;color:var(--gold);margin-top:4px}
+.yr{font-family:var(--f-lat);font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--gold);font-variant-numeric:tabular-nums}
+.cover h2{margin:0;font-weight:900;font-size:clamp(22px,3.6vw,30px);letter-spacing:.1em;line-height:1.2;text-wrap:balance}
+.cover.next h2{font-size:clamp(26px,5vw,40px)}
+.cover h2 a{color:inherit;text-decoration:none}
+.cover h2 a::after{content:"";position:absolute;inset:0}
+.cover h2 a:focus-visible{outline:none}
+.cover:has(h2 a:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.sub{grid-column:1/-1;font-family:var(--f-lat);font-size:11px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;margin-top:8px}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:12.5px;font-weight:700;white-space:nowrap}
+.cover.next .chip{background:var(--gold);color:var(--gold-ink)}
+.drama{position:relative;z-index:1;grid-column:1/-1;display:block;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--blood);border-radius:4px;
+  background:var(--panel);color:var(--fg);text-decoration:none;font-size:14px}
+.drama:hover,.drama:focus-visible{border-color:var(--gold);border-left-color:var(--blood);outline:none}
+.drama b{display:block;font-weight:700;letter-spacing:.04em}
+.drama span{display:block;color:var(--muted);font-size:13px;min-height:1.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{grid-column:1/-1;margin-top:14px;font-size:14px;font-weight:700;color:var(--gold)}
+footer{border-top:1px solid var(--rule);padding-block:18px 28px;color:var(--dim);font-size:12.5px}
+@media (max-width:680px){.covers{grid-template-columns:1fr}.em{width:48px;height:33px}}
+@media (min-width:900px){.covers.lead{grid-template-columns:repeat(3,minmax(0,1fr))}.lead .cover:not(.next) .in{padding:20px}.lead .cover:not(.next) h2{font-size:22px}.lead .cover:not(.next) .em{width:48px;height:33px}}
+@media (prefers-reduced-motion:reduce){.cover{transition:none}.cover:hover,.cover:focus-within{transform:none}}
+
+.c-norway{--bg:#121619;--bg2:#171c20;--panel:#1c2227;--line:#38424a;--fg:#ece4d2;--muted:#a59c88;--gold:#cfa053;--gold-ink:#1a1408;--blood:#b4483a;--fjord:#5d9a9b;--moss:#7d9a5a}
+.c-norway .stripe{background:repeating-linear-gradient(45deg,transparent 0 5px,color-mix(in srgb,var(--gold) 55%,transparent) 5px 6.5px,transparent 6.5px 11px),repeating-linear-gradient(-45deg,transparent 0 5px,color-mix(in srgb,var(--gold) 55%,transparent) 5px 6.5px,transparent 6.5px 11px),var(--bg2)}
+.c-sicily{--bg:#141519;--bg2:#1a1c22;--panel:#1f222a;--line:#3a3f4c;--fg:#f2ead8;--muted:#b0a68f;--gold:#e3b54a;--gold-ink:#1b1405;--blood:#c0472f;--fjord:#4a8ac4;--moss:#8a9f52}
+.c-sicily .stripe{background:repeating-linear-gradient(90deg,var(--fjord) 0 14px,var(--gold) 14px 17px,var(--blood) 17px 31px,var(--gold) 31px 34px,var(--moss) 34px 48px,var(--gold) 48px 51px)}
+.c-turkey{--bg:#0b1522;--bg2:#0e1c2d;--panel:#12243a;--line:#284563;--fg:#f3ecdc;--muted:#a8b5bd;--gold:#d9b45c;--gold-ink:#1a1204;--blood:#d0503f;--fjord:#2fb0b0;--moss:#4f7fd0}
+.c-turkey .stripe{background:radial-gradient(circle at 50% 50%,var(--blood) 0 2px,transparent 2.5px) 0 0/16px 9px,repeating-linear-gradient(90deg,var(--moss) 0 16px,var(--fjord) 16px 32px)}
+.c-iceland{--bg:#0e151a;--bg2:#121c22;--panel:#16232b;--line:#2d4350;--fg:#ecefe8;--muted:#a7b8b4;--gold:#8fd3c1;--gold-ink:#06201a;--blood:#c8553a;--fjord:#6aa6d8;--moss:#93b06c}
+.c-iceland .stripe{height:12px;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6 Q6 0 12 6 T24 6' fill='none' stroke='%23c8553a' stroke-width='2'/%3E%3Cpath d='M0 6 Q6 12 12 6 T24 6' fill='none' stroke='%236aa6d8' stroke-width='2'/%3E%3C/svg%3E") repeat-x center/24px 12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="em-norway" viewBox="0 0 64 44"><path d="M4 26c8 10 48 10 56 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M4 26c-2-4-1-9 3-11M60 26c2-4 1-9-3-11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M32 4v26" stroke="currentColor" stroke-width="2.5"/><path d="M18 8h28l-3 14H21z" fill="currentColor" opacity=".85"/><path d="M24 8v14M32 8v14M40 8v14" stroke="var(--bg2)" stroke-width="1.6"/><g fill="currentColor"><circle cx="14" cy="29" r="2"/><circle cx="22" cy="31" r="2"/><circle cx="30" cy="31.5" r="2"/><circle cx="38" cy="31.5" r="2"/><circle cx="46" cy="31" r="2"/><circle cx="52" cy="29" r="2"/></g></symbol>
+<symbol id="em-iceland" viewBox="0 0 64 44"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 22) scale(1.05) translate(-32 -22)"><g transform="rotate(0 32 22)"><path d="M32 22V5M27 9l5-4 5 4M28 13h8"/></g><g transform="rotate(45 32 22)"><path d="M32 22V5M27 9l5-4 5 4M28 13h8"/></g><g transform="rotate(90 32 22)"><path d="M32 22V5M27 9l5-4 5 4M28 13h8"/></g><g transform="rotate(135 32 22)"><path d="M32 22V5M27 9l5-4 5 4M28 13h8"/></g><g transform="rotate(180 32 22)"><path d="M32 22V5M27 9l5-4 5 4M28 13h8"/></g><g transform="rotate(225 32 22)"><path d="M32 22V5M27 9l5-4 5 4M28 13h8"/></g><g transform="rotate(270 32 22)"><path d="M32 22V5M27 9l5-4 5 4M28 13h8"/></g><g transform="rotate(315 32 22)"><path d="M32 22V5M27 9l5-4 5 4M28 13h8"/></g><circle cx="32" cy="22" r="6"/></g><circle cx="32" cy="22" r="2.4" fill="currentColor"/></symbol>
+<symbol id="em-sicily" viewBox="0 0 64 44"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path id="trileg-s" d="M32 22V7l10-3"/><use href="#trileg-s" transform="rotate(120 32 22)"/><use href="#trileg-s" transform="rotate(240 32 22)"/></g><circle cx="32" cy="22" r="8" fill="currentColor" stroke="var(--bg2)" stroke-width="1.5"/><circle cx="32" cy="22" r="3" fill="var(--bg2)"/></symbol>
+<symbol id="em-turkey" viewBox="0 0 64 44"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 41h52"/><path d="M14 41V29a18 14 0 0 1 36 0v12"/><path d="M8 41V20M56 41V20M8 20l-2 4h4zM56 20l-2 4h4z"/><path d="M32 15V9"/><path d="M27 41v-8a5 5 0 0 1 10 0v8"/></g><path d="M35.5 3.2a4.6 4.6 0 1 0 0 6.6 3.6 3.6 0 1 1 0-6.6z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="wrap">
+  <div class="lat">Itinera · 2023 — 2027</div>
+  <h1>旅程總覽</h1>
+  <p>四段旅程，各有自己的行程、照片和每晚八點一集的歷史連載。</p>
+</header>
+
+<main class="wrap covers" id="covers"></main>
+
+<footer class="wrap">各旅程的行程與照片仍在原本的網站，這一頁只負責帶路。</footer>
+
+<script>
+/* One entry per trip site. `href` and `drama` are relative to this page. */
+const TRIPS=[
+  {key:'norway', href:'../',         title:'尋找維京人',       sub:'In Search of the Vikings · Norge',        place:'挪威',  start:'2027-06-08',end:'2027-06-20',serial:'冰與王冠',  drama:'../drama.json'},
+  {key:'sicily', href:'../sicily/',  title:'西西里的千年王座', sub:'The Thousand-Year Throne · Sicilia',      place:'西西里',start:'2026-06-17',end:'2026-06-28',serial:'石榴與王冠',drama:'../sicily/drama.json'},
+  {key:'turkey', href:'../turkey/',  title:'雙洲之門',         sub:'The Gate of Two Continents · Türkiye',    place:'土耳其',start:'2025-04-02',end:'2025-04-12',serial:'鬱金香與王冠',drama:'../turkey/drama.json'},
+  {key:'iceland',href:'../iceland/', title:'冰火之島',         sub:'Leitin að víkingunum · Ísland',           place:'冰島',  start:'2023-08-15',end:'2023-08-29',serial:'熔岩與王冠',drama:'../iceland/drama.json'}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const taipeiToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
+const dayNo=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5;
+const md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
+function status(t,today){
+  const len=dayNo(t.end)-dayNo(t.start)+1;
+  if(today<t.start)return{chip:'還有 '+(dayNo(t.start)-dayNo(today))+' 天出發',len,next:true};
+  if(today<=t.end)return{chip:'旅途中 · 第 '+(dayNo(today)-dayNo(t.start)+1)+' 天',len,next:true};
+  return{chip:'已完成',len,next:false};
+}
+const today=taipeiToday();
+const order=[...TRIPS].sort((a,b)=>b.start.localeCompare(a.start));
+let featured=false;
+const box=document.getElementById('covers');
+box.innerHTML=order.map(t=>{
+  const s=status(t,today),big=s.next&&!featured;if(big)featured=true;
+  return `<article class="cover c-${t.key}${big?' next':''}">
+  <div class="stripe"></div>
+  <div class="in">
+    <svg class="em" aria-hidden="true"><use href="#em-${t.key}"/></svg>
+    <div class="yr">${t.start.slice(0,4)}</div>
+    <h2><a href="${t.href}">${esc(t.title)}</a></h2>
+    <div class="sub">${esc(t.sub)}</div>
+    <div class="facts"><span class="chip">${esc(s.chip)}</span><span>${esc(t.place)} · ${md(t.start)}–${md(t.end)} · ${s.len} 天</span></div>
+    <a class="drama" href="${t.href}#drama"><b>《${esc(t.serial)}》</b><span id="ep-${t.key}">每晚八點一集</span></a>
+    <div class="go" aria-hidden="true">進入旅程 ›</div>
+  </div>
+</article>`}).join('');
+box.classList.toggle('lead',featured&&order.length%3===1);
+
+/* Latest episode already on air, read from each site's own episode file. On failure the default line stays. */
+TRIPS.forEach(async t=>{
+  try{
+    const r=await fetch(t.drama);if(!r.ok)return;
+    const eps=(await r.json()).filter(e=>e.ep>0&&(e.introduced||'')<=today);if(!eps.length)return;
+    const e=eps.reduce((a,b)=>b.ep>a.ep?b:a);
+    const name=String(e.title||'').replace(/^EP\s*\d+[\s\u3000：:·-]*/i,'');
+    document.getElementById('ep-'+t.key).textContent='最新 第 '+e.ep+' 集　'+name;
+  }catch(_){}
+});
+</script>
+</body>
+</html>
