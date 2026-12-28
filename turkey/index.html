@@ -274,6 +274,10 @@ dialog .df{padding:12px 18px;border-top:1px solid var(--line);display:flex;justi
 .err{color:var(--bad);font-family:var(--f-cjk);font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:var(--gold-ink);padding:8px 16px;border-radius:4px;font-family:var(--f-cjk);font-weight:700;z-index:50;box-shadow:var(--shadow)}
 footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);font-size:12px;text-align:center}
+.home-link{flex:none;display:flex}
+footer .trips{margin-top:10px;font-family:var(--f-cjk);font-size:13px;line-height:2}
+footer .trips a{color:var(--muted);white-space:nowrap;text-underline-offset:3px}
+footer .trips a:hover{color:var(--gold)}
 
 /* ---------- Today card ---------- */
 .today-list{display:grid;gap:0}
@@ -553,7 +557,7 @@ body{padding-bottom:64px}
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <svg aria-hidden="true"><use href="#i-ship"/></svg>
+      <a class="home-link" href="../trips/" title="旅程總覽" aria-label="旅程總覽"><svg aria-hidden="true"><use href="#i-ship"/></svg></a>
       <div class="grow">
         <h1>雙洲之門</h1>
         <div class="sub">The Gate of Two Continents · Türkiye</div>
@@ -803,7 +807,7 @@ body{padding-bottom:64px}
   </section>
 </main>
 
-<footer class="wrap"><span class="rune">ANATOLIA · TÜRKİYE · MMXXVI</span><br>雙洲之門 · 天氣資料 Open-Meteo · 地圖連結 Google Maps</footer>
+<footer class="wrap"><span class="rune">ANATOLIA · TÜRKİYE · MMXXVI</span><br>雙洲之門 · 天氣資料 Open-Meteo · 地圖連結 Google Maps<nav class="trips" aria-label="其他旅程">其他旅程：<a href="../">尋找維京人</a> · <a href="../sicily/">西西里的千年王座</a> · <a href="../iceland/">冰火之島</a> · <a href="../trips/">旅程總覽</a></nav></footer>
 
 <div class="music" id="music"><div class="music-player" id="musicPlayer" hidden><div id="ytBox"></div></div>
   <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" title="播放背景音樂"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">背景音樂</span></button></div>
