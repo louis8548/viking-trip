@@ -680,5 +680,55 @@
     "url": "https://www.nature.com/articles/s41588-017-0031-6"
    }
   ]
+ },
+ {
+  "id": "seydisfjordur-fjallkonan",
+  "introduced": "2026-12-29",
+  "airAt": "2026-12-28T23:00:00+08:00",
+  "places": [
+   "Seyðisfjörður",
+   "塞濟斯菲厄澤",
+   "塞濟斯菲厄澤彩虹教堂"
+  ],
+  "title": "山上的女人：塞濟斯菲厄澤高地上的五百二十六顆珠子",
+  "era": "約 950 年 · 2004 年發現 · 2019 年發表羊毛研究",
+  "summary": "8/20 晚上，我們住在塞濟斯菲厄澤。小鎮背後的高地上，有一個女人在小岩洞裡待了一千多年，身邊散著胸針和五百多顆珠子。沒有人知道她要去哪裡。",
+  "relation": "附近",
+  "lookFor": "找 8/20 傍晚在彩虹步道拍的照片，看看小鎮背後的山。她就在那片山後面的高地上，海拔大約七百公尺。",
+  "body": [
+   "8/20 傍晚，我們沿 93 號公路翻過山，下到塞濟斯菲厄澤，在藍色教堂前的彩虹步道拍了照，晚上就住在鎮上。小鎮三面是山。從鎮外的韋斯特達爾谷往上走，經過一層一層的瀑布，會走到一座一年裡大半時間都結著冰的小湖。",
+   "2004 年，有人在那一帶的小岩洞附近發現人骨。考古人員趕去搶救，在洞裡和洞口下方的溪水裡，一件一件撿回散落的東西：兩枚橢圓形胸針、一枚三葉形胸針、一枚圓胸針、一根環頭別針、一把刀，還有五百二十六顆珠子。年代大約是西元 950 年，冰島人的阿爾庭議會才開了二十年左右。",
+   "骨頭只剩一部分，保存得也不好。當地的介紹說，她死的時候大約三十歲。牙齒和骨頭會留下小時候飲食和水土的痕跡，研究人員化驗了其中的鍶，認為她很可能不是在冰島出生的。冰島人叫她 Fjallkonan，意思是「山上的女人」。",
+   "橢圓胸針通常成對，別在肩膀下方，扣住裙子的吊帶，兩枚中間掛上一串串珠子。這是當時北歐女人體面的打扮。她把這一身都帶上了山。",
+   "奇怪的是，那裡不像墳墓。研究她的學者認為，她多半不是被人葬在那裡的。那片高地在塞濟斯菲厄澤和今天的內陸小鎮埃伊爾斯塔濟之間，後來一直是翻山的路，十九世紀末還有人走那條路送信、運貨。她也許是趕路時遇上壞天氣，躲進岩洞，再也沒有出來。這只是推測，她為什麼上山，有沒有人同行，沒有留下答案。",
+   "2019 年，研究人員發表了另一件小事。溪裡撿到一截四公分長的鐵件，斷了兩頭，可能是胸針背後的扣針，上面黏著幾根快要爛光的毛。他們找來當地九種哺乳動物的毛，放在電子顯微鏡底下一一比對，結論是羊毛，而且像是冰島羊的毛。她生在別的地方，最後身上穿的，可能是這座島上的羊毛。",
+   "山下也有人住。2020 年起，考古隊在鎮上一座叫菲厄澤（Fjörður）的老農莊遺址，挖出維京時代的墳墓，有一座是船葬，旁邊有長矛和銀胸針。另一座墳裡的女人，也戴著一對橢圓胸針和十一顆玻璃珠。這些墳能保存下來，是因為 1150 年前後的一場山崩把它們蓋住了。山上的女人認不認識這些人家，沒有人能說。",
+   "《熔岩與王冠》第十三集裡，菲奧娜把家族的胸針押給一個海盜。在那個年代，胸針是首飾，也是一個女人的身分和家底。山上的女人沒有留下名字，她的胸針留下來了。"
+  ],
+  "images": [
+   {
+    "file": "Seyðisfjörður (up) from Vestdalsfoss. (4558850050).jpg",
+    "caption": "從韋斯特達爾谷的瀑布一帶看塞濟斯菲厄澤峽灣。8/20 晚上，我們就住在這座峽灣裡。",
+    "after": 0
+   }
+  ],
+  "sources": [
+   {
+    "title": "SEM analysis of an archaeological hair sample from East-Iceland（Journal of Archaeological Science: Reports, 2019）",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S2352409X1830498X"
+   },
+   {
+    "title": "Vestdalur（Visit Austurland）",
+    "url": "https://www.east.is/en/place/vestdalur"
+   },
+   {
+    "title": "Fjallkonan, Fjörður og efnismenning landnámsfólks í Seyðisfirði（Minjastofnun）",
+    "url": "https://www.minjastofnun.is/is/vidburdir/fjallkonan-fjordur-og-efnismenning-landnamsfolks-i-seydisfirdi"
+   },
+   {
+    "title": "Four settlement period graves found in Iceland（The History Blog）",
+    "url": "https://www.thehistoryblog.com/archives/62727"
+   }
+  ]
  }
 ]
