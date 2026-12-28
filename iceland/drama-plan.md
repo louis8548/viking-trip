@@ -5,8 +5,8 @@
 正本：Yi Ru 的 Google 文件（都在 Drive 資料夾「冰島」1P-iwQ6MnjAt-ORhQehDi2rjEbhllw2ae）
 - 共用總目錄：1jEAYwEwzljDiaNEt3_wG3xZ4hhW9Dh_oYmQqY4rc5OY（規則、八季架構、交接索引、各集索引、審查紀錄）
 - 第一季目錄：1RQE5mqfO_nbIXopYsFCCsssqDsAMZeKJubXc5R_1h1I
-- 第01週 EP001–005：1Udp2_YimSzil9KCQPBirq330cTUfdYkx3AIL2eBdy58
-- 第02週 EP006–012：1r3KdHkp2jI61lckxdfY7eldURlBNZbIRS08YNlI4H5M
+- 第01週 EP001–005：13EQaJbfmABAdw4FaEHbOVx43AKTQr0HsVct3jnYBjYk
+- 第02週 EP006–012：186B0z4QW95g2OvC5kaRiSIEY0gJA1-GRZ4JEllZZNLY
 - 第03週上 EP013–016：189f4_ssviswU1uAk0RSMT_qkq47QVRqc50umVOusFzQ；第03週下 EP017–019：1LzvIc2KqEbyvGGQBNxbPghk0_pRX4jyUlCr13gTD3yk
 - 第04週上 EP020–023：19lTTa0XgsB3lnwl0wbLYTWkR15K-n3WHrLdb7Jn5fBs；第04週下 EP024–026：1IlCHbZcheN5TI3cVI0XKBy4EyfFaqgFX5aRGufQdQns（12/23 改用冰島資料夾裡的這兩份；舊連結 1Vj5DGLk… 在另一個帳號，別再用）
 - 第05週上 EP027–028：1pXhcaNIR7mlgGcQADrt9EHXGQ47X2U9LYIFBhf24ENk；第05週下 EP029–030：1ILkNTENlOO247Lzw5osgxVlkxEkRKJfQYnWIK3e-Yrk（12/18 由另一帳號的稿併入；舊連結 1G7Yh… 不在 Yi Ru 的雲端，別再用）
