@@ -3,78 +3,78 @@
 網站：https://louis8548.github.io/viking-trip/turkey/ （「雙洲之門」，#drama 八點檔、#stories 歷史故事）
 資料：`turkey/drama.json`（八點檔，每集一筆）、`turkey/stories.json`（歷史故事，標示與行程景點的關聯）。
 
-## 正本（Yi Ru 的 Google 雲端資料夾「土耳其」1PbGitmwMqtakMJhGkaOIi_KLCA_-wBiL）
-- 共用總目錄：1jPjuO8rxkKUzfFuaDa5oLDHTueJajM0vkqMRh2v-lIs（規則、八季架構、人物、交接索引、各集索引、審查紀錄）
-- 寫作與維護原則（與三劇相同，含記憶點表）：1vES7vapp_8xX1ga036u9igAtyR3slaL4slMqq3K21y8（總目錄「五之一」連過去；改原則時本檔與該文件一起改）
-- 第一季目錄：19NEbABTiGFxUAeHYKwkKTZfizRQThsEyRat1jSLmruw
-- 第01週 EP001–007（12/21–12/27）：1rLcjat3alD4Ksw4OEYjHhTOMruRFRT1wsn6MEg7kZfo
-- 第02週 EP008–014（12/28–1/3）：1jlG_puhOfnE-nGYN3rI8wNDeM3mzMStgI3XIz1kxe14
-- 第03週 EP015–021（1/4–1/10）：1m4fuv4OXZFMAuOdhbeBqxEgD-zSMZmw0vlaBrd4vd8Q
-- 第04週（上）EP022–025（1/11–1/14）：1fCGvf7yM15mb1CGLvC8FSVAzF1rUF62Kw5I0tMVPl84
-- 第04週（下）EP026–028（1/15–1/17）：1Ql48zIVmstLGRnBS14ZhZbf7DITxqOJiMO0SMnu9nyg
-- 第05週（上）EP029–032（1/18–1/21）：1LA1WNE-NarccFv3C3gj2yPKg7QEbPlGg4Du3nZjtW_E
-- 第05週（下）EP033–035（1/22–1/24）：1_-ze156xNWcNDUiGY8dSape3m8vT-3nS9FysiJRStEw
-- 第二季目錄：1wcwk5HfEDp2MtoyK3cHa09PfsPujMZ4EbjFVczEgG2Y
-- 第06週（上）EP036–039（1/25–1/28）：1-BM05A3LGFLwzIpcXNZKnmYAUk8i5pvsXMIuWjlIHMM
-- 第06週（下）EP040–042（1/29–1/31）：1yXjB73ZUJi_XSOWJqlquonM7DC4CsPZdmKSWCKGBREg
-- 第07週（上）EP043–046（2/1–2/4）：12yaRq0MetQqcEc6VKmQ2v_jaNPXQLzvYxpc7ljei9WI
-- 第07週（下）EP047–049（2/5–2/7）：1LowDOd-2vAFwFzz0Xt9tHmK6IBJE9f0h4lGkwuRDD6Y
-- 第08週（上）EP050–053（2/8–2/11）：1BB85I7oKElI0cnA6vSopvgpH5vMXKoCvVCcuWvwBZZw
-- 第08週（下）EP054–056（2/12–2/14）：18mQ3ADLA-UEtwbrz0RgpFfNkrUfLmi5p1W_M_Qb6T1s
-- 第09週（上）EP057–060（2/15–2/18）：1ihb-AASVm_Oz9LhguKbB5PpSB2L_e85rVRgBCYLCIHU
-- 第09週（下）EP061–063（2/19–2/21）：1-ixkxTy6738AbQTgq4egeIY8rvADI57dbStgvo1lvOs
-- 第10週（上）EP064–067（2/22–2/25）：1uA1Bt5KQsTkYILoSByOoBc9p216CU8zbaGXOHSp3t-4
-- 第10週（下）EP068–070（2/26–2/28）：17BDg-KpbZMr0wdoYozWjQMDjMX45Hn3hoAJsvRzdWlo
-- 第三季目錄（EP071–101）：1aORD5VRXNUcVXSw_JTkL-sxfvLuGL37a89WWo_dIFD4
-- 第11週（上）EP071–074（3/1–3/4）：1A2H6RTjMOWno5FiF9hgQddSEiyHkYvwJVU1D6x6y-Eg
-- 第11週（下）EP075–077（3/5–3/7）：1A5bG-acVneRiaFm6lonzHLj1J7ACNnCWmN9kjHM4E4I
-- 第12週（上）EP078–081（3/8–3/11）：1OMvNhk5wvBI_0hBun2mKu4OLltkkFydKijaVDinzOxY
-- 第12週（下）EP082–084（3/12–3/14）：1fZeLmXo5sT56nLSDcnQynwqu5FkX2A607ZDo0xKUDek
-- 第13週（上）EP085–088（3/15–3/18）：10oSQndNesVSPrEVRcSIClayrEFWnG5beMpvq_djIRTg
-- 第13週（下）EP089–091（3/19–3/21）：1wIQcGf4l3xcfL1pfxGRRe-hStR99xzYd32jtgQbzeBY
-- 第14週（上）EP092–095（3/22–3/25）：1FULixvkUoN40f5dkeus5W3Y4qj_mTqc3Z_oAz4iub2A
-- 第14週（下）EP096–098（3/26–3/28）：1GaAvxXKSkZHmXvk0qkKAJS51qeug-EXyeeodrpv2Oms
-- 第15週（上）EP099–102（3/29–4/1）：1YuCQPVUasOWqweGlkgdZofmCA9AMWhQDNVZ7gi1HPEA（跨第三、四季，EP102 屬第四季）
-- 第四季目錄：1AfpAM8pMAvaqUqhbvKNeyZSjeE3swjcct_bg9UfIJSQ
-- 第15週（下）EP103–105（4/2–4/4）：1aXPMjr0Ej-MdJM6op2P_3xEYAOcl9joBfryM5iWuE10
-- 第16週（上）EP106–109（4/5–4/8）：1P-dUUse-TF8lfK03QwfH7o6atmYD_PV1n1oOjZ2aEkY
-- 第16週（下）EP110–112（4/9–4/11）：1DyqbLB1IQNOcPsny3wYSaYDMo6tyx8UB2ZntiAmVrvE
-- 第17週（上）EP113–116（4/12–4/15）：1OBR3fOi5eIfTDlwbUls6zcwbYoM3rkwj_c_YJExdRws
-- 第17週（下）EP117–119（4/16–4/18）：1FPB6tOjzXg2aHnXVB_KIjFxVTf4dxy0AF6IHvY9GhcI
-- 第18週（上）EP120–123（4/19–4/22）：1YopDX1okw6hW3-gK9pRe_zQf3p-9iuJ2nhvLQLPwspc
-- 第18週（下）EP124–126（4/23–4/25）：1Whu2qE5eXgZ8NtCWHnEopXtx2SVoQ_GFv-7xKhcpgKE
-- 第19週（上）EP127–130（4/26–4/29）：1tGd5KsDSwdChPCFwUMdGk9UsQmVvXPDHx7BJcTX6FXU
-- 第19週（下）EP131–133（4/30–5/2）：1O7ysDY48NPq4vhTUVH6ToQdYiS5i3HnXXJcaMiYwk_c
-- 第20週（上）EP134–137（5/3–5/6）：16xv9F7rtVNU2z2A1aPyYfaDnppSPNKXKYhnzxK-AwWo
-- 第五季目錄：17loiZTxV7mHE2AhfugDCHvQ6IuEZUmWZcyC6Ur3Bra4
-- 第20週（下）EP138–140（5/7–5/9）：1Xm4G5WqCPCVH54VI7xuoRPwU0FJ9B691sDyGzBnBXHM
-- 第21週（上）EP141–144（5/10–5/13）：1squAXywrI7uiFaEuugE0WCScW_ra8poPydam1vtWrRc
-- 第21週（下）EP145–147（5/14–5/16）：10CULfIVYoJZVr7KpMEKLFnpeTha-mbdwf7o_frkLFL8
-- 第22週（上）EP148–151（5/17–5/20）：1eicZYpKFXVsvA14r5f-2Cg4UiK2nYdAWjBYS9sP_qm8
-- 第22週（下）EP152–154（5/21–5/23）：1NGkEHcsqEiXiqAo7BVyEICuKFeMQwKvc-yubWX1FaBI
-- 第23週（上）EP155–158（5/24–5/27）：1_-OVy-JspT0YZi7xlKk4L_pWJR3AOFC0BSaKxy5lWNQ
-- 第23週（下）EP159–161（5/28–5/30）：11jeT3NDyFURFZkIGrOqNJkQg4D6M1cQXxE7gDp9FTQM
-- 第24週（上）EP162–165（5/31–6/3）：1HQuK2Uzw1mk6X3D5qv1YZtQdtVZZHt62A92v6YCLj_M
-- 第24週（下）EP166–168（6/4–6/6）：1quAsI7-XrziTNbJCvIPJbODwDUg-Gg_VIqBcSfhIfuQ
-- 第25週（上）EP169–172（6/7–6/10）：1S9OTkHRGpz88A1bci44iP4KOthUOpFjpQ9JzEEBkkC8
-- 第六季目錄：17S5heZ2U9hhQEf7kPeUzMLMJOBwzMfyJ1z4hs7bTJOQ
-- 第25週（下）EP173–175（6/11–6/13）：1OZgkiNEiIWLVoRTtw7qoypNpa2mocvusl2M3NhNm8Oc
-- 第26週（上）EP176–179（6/14–6/17）：1LsV1uhZwJJzEqu_BBMaSC79iBVgtdPFsVUZmyPTt__I
-- 第26週（下）EP180–182（6/18–6/20）：1Q2kMXGkmdeayhxMB4bITMgIpNPrIUugmKwndOiMSNYE
-- 第27週（上）EP183–186（6/21–6/24）：1LKINYy4bA43Nr5Q-3fq_3rUEsiSjp7rtH0AWY_SHFR8
-- 第27週（下）EP187–189（6/25–6/27）：1Y6C0qSVdhC1EkoFJ8B6VqoRTuZpoFd32iX76ef1lbQU
-- 第28週（上）EP190–193（6/28–7/1）：1bWJPj9dqfRr-kPoao-qMPMiD_yXsLRnJCc1SErvGNrM
-- 第28週（下）EP194–196（7/2–7/4）：1WktJ1WHxr2fD3HSY2-asdGMdqEOwiEBDBefBiZKwTWw
-- 第29週（上）EP197–200（7/5–7/8）：1Yeu64bqKNsKtJFGVX0Cj6J-qX6JwJggKJSi_XPSuUkc
-- 第29週（下）EP201–203（7/9–7/11）：1PS-6UB78FMoX7U1gQcg0HKjN_Pp4kX2LWEYb9uASKjI
-- 第30週（上）EP204–207（7/12–7/15）：1_43KvjHQo8w4LkrdZgKFam2qyC5DGDX7QodfdDvtnnI
-- 第七季目錄：1KOyBgey7BKDb5bVmG-RUtpgXA9ADbOSd2I7HjUinoBU
-- 第30週（下）EP208–210（7/16–7/18，EP208 屬第六季、EP209–210 屬第七季）：1biFL2yo-VupDlxtwK7SCOVqgczgX_GJWB7w-xSnWiCM
+## 正本（Yi Ru 的 Google 雲端資料夾「土耳其」1TKgN-wJZ1hq9TMVOX8p-FSqcIbWqyJgh）
+- 共用總目錄：1MyI1Oew4HMxhiYejGushXMSVqqKrgz4U_9Ue2X_n4mc（規則、八季架構、人物、交接索引、各集索引、審查紀錄）
+- 寫作與維護原則（與三劇相同，含記憶點表）：1na_PkqqdvwYyqRPBXbkGhtRecriZ3y2xu3aAms2r-2g（總目錄「五之一」連過去；改原則時本檔與該文件一起改）
+- 第一季目錄：16TCU5KHJn_LDqno50QnoyjFoU1xVP1-T6kyfSCfM164
+- 第01週 EP001–007（12/21–12/27）：1J6_8w49gHu8qK2-xK84PzQAA9GyaTcAO_oytpmbbYkw
+- 第02週 EP008–014（12/28–1/3）：1ZIf97Yq4YTPkllxbMVcpNYiXnDbZG-RGQPYMsBZzjHE
+- 第03週 EP015–021（1/4–1/10）：1y2vtW13AyhiszYpCPh1FNJLesZcFWfKaQTjM-4yHj-g
+- 第04週（上）EP022–025（1/11–1/14）：1uCltG2rFYgZtLQxcY6y61y9Lo4__k3vxszyi3fUkDO4
+- 第04週（下）EP026–028（1/15–1/17）：1T4l3EUm1FodaflHbR0xKxu56x4UVoQc79AV2MByPOQ8
+- 第05週（上）EP029–032（1/18–1/21）：1tQkaGq2VfWeF3-wRvYUPYisHdRIwCRhOK1aKtCZNs7o
+- 第05週（下）EP033–035（1/22–1/24）：18809bGDg7Kc4enbJctE28KhzH9CJiZ9ksp6aIMzn8wE
+- 第二季目錄：1Vyv_DcgcyAI2eynccCCt0zyUssmKSc6El2U2b4QrWM8
+- 第06週（上）EP036–039（1/25–1/28）：1lswjy3iDAsAofaYbZ81nCDTRaLMrthYrHf7v_-HybUs
+- 第06週（下）EP040–042（1/29–1/31）：1R_b0IHY0yqyq1xHLg79PCZTVVt8ATstNe4NDYVCxEp0
+- 第07週（上）EP043–046（2/1–2/4）：1aLNgjykjwxDRtHCfQpq4CMuSVNNLVT9IJ1uEyYKPe1E
+- 第07週（下）EP047–049（2/5–2/7）：1Tv_itOjojPIXI3_oU_cD4MZQmQbnskoxDEYB-q_brCY
+- 第08週（上）EP050–053（2/8–2/11）：1hl6C5QK3AQwU7o86dIyaNeAvoN5hFmqK5gvJ4ealoLc
+- 第08週（下）EP054–056（2/12–2/14）：1HhlP5poC0K77JzBA6p4Zakr3vJQsChlntD3mPnm0w4M
+- 第09週（上）EP057–060（2/15–2/18）：1fM7GhxVlC8KE87OaPAp_1gTejewiGZ7ZLsuOoVntD44
+- 第09週（下）EP061–063（2/19–2/21）：1oB9Z_4FxrM-PHZ3hbcV6ut9ELFt1KfYYNM7MY6eKlvY
+- 第10週（上）EP064–067（2/22–2/25）：1OBLmjGXHfBdLbk_cQ-b_dx-bE6j2sZh19yMS44n3iWc
+- 第10週（下）EP068–070（2/26–2/28）：1T5ZDkGVFddk4FBFbU7C16nOfPhry0QUnHRgLonsVATI
+- 第三季目錄（EP071–101）：1Qq5f6m3Exj1hN41FVfScTGFWy3bSE68b6PiZjemlE-A
+- 第11週（上）EP071–074（3/1–3/4）：1SzUtADGSsHU63AI7wky7x_vToTCkMWcXJ0P35VA-hRY
+- 第11週（下）EP075–077（3/5–3/7）：1PpvrI30X4VvVWvuOjkLDWCveH3gD4xZf6x2rZx5bPb0
+- 第12週（上）EP078–081（3/8–3/11）：1PdC-UBYdtTUFm_zDSDgC5NBdGoRUaKygelPq4pP_VtQ
+- 第12週（下）EP082–084（3/12–3/14）：1aY4N6cXou_HInPZQn4h76VTjF3UkjKTwd6JVj6Ziljc
+- 第13週（上）EP085–088（3/15–3/18）：1uyzIiHFxU728bTZcg5C4ISe_HDc5TKpmdX7caCkUJ6k
+- 第13週（下）EP089–091（3/19–3/21）：1xRIlKc7v9m0G6So8ddMWkoGGBobAhO-WVREZOuoiLUU
+- 第14週（上）EP092–095（3/22–3/25）：1cQP-vEnpluObi9aXERvMN_xvmDSEL-7VBR2x0bVlZzg
+- 第14週（下）EP096–098（3/26–3/28）：1-dqlTs9Ya2ns5RfV4t0RsTu-Mj30DM38NckUvQgDsp8
+- 第15週（上）EP099–102（3/29–4/1）：1l7ZbrN3EWaLBMEkbm8QI3OlqPzaRY2WKzH69IboD55U（跨第三、四季，EP102 屬第四季）
+- 第四季目錄：1XQ6K5Z6j55H1j92VOPkYAqb7Qio6vg9lntq6NU5x85U
+- 第15週（下）EP103–105（4/2–4/4）：1umDfwT098t0nceJX0rdU9Mz_EW7KvdS77hv8FjbEr_w
+- 第16週（上）EP106–109（4/5–4/8）：1KgYt_HqiRl1Leut93VCBxJA62LdCAW4cFH2Ye37_xAg
+- 第16週（下）EP110–112（4/9–4/11）：1DtmlD1jlkz6M1WQAkntnDIQxF4fCL83CGWi3g2p3DaE
+- 第17週（上）EP113–116（4/12–4/15）：1L3ekwHcD3tDIxFFSoG3SzKRIcCevUzY3AWMLCp8Qy6E
+- 第17週（下）EP117–119（4/16–4/18）：1GpzZlbK6Z5_S5ECnRspPyIwTzHT9peiM6PQaLldpRDw
+- 第18週（上）EP120–123（4/19–4/22）：179fLELNcYp1LlLluOw79kt7aEvtGSJjwC9lCEOfarto
+- 第18週（下）EP124–126（4/23–4/25）：1yQW2z43KDcezAyv05ZByrXkfE377sV8X48fwf-NsBlU
+- 第19週（上）EP127–130（4/26–4/29）：1qdGkSyNc0Qt9aE5Kykh77Anwz88Dghl7jeDToOsD_9A
+- 第19週（下）EP131–133（4/30–5/2）：1TnaxxAWZgVaymVcziUcrLnUxPs4-PZSTt-IUg1_ZUpA
+- 第20週（上）EP134–137（5/3–5/6）：1vBDe39Ww-wH95uMdwK0TWfp_VTMH01HSw85nQt4O6Oo
+- 第五季目錄：1zvwZ52F0lajOWEnHfm-rqUbyxrbiJaEjirNEaExepsc
+- 第20週（下）EP138–140（5/7–5/9）：1AOEPmMuNEXuN0QPY4q2Xh83dWCnEaeIZL0O0i_lho58
+- 第21週（上）EP141–144（5/10–5/13）：1u-xzSxtbfHV7h73tzEyEk-gHyBFLDkZVuriubLHp_2k
+- 第21週（下）EP145–147（5/14–5/16）：14e6BB2njOSlgKesK_YQuXn--LMJvNnGevomYBNbgU-Q
+- 第22週（上）EP148–151（5/17–5/20）：1UReJN6KsAgfOqmsKjbA1cdBd6U-ZbXKWU3ExZng2LOU
+- 第22週（下）EP152–154（5/21–5/23）：1grEMRLjcxhHaSp8Dktlw074VvAPkgOWjTtp8wfVI32A
+- 第23週（上）EP155–158（5/24–5/27）：17n0g1gRGvZAj32Jd_KDULnCntyZtHMTeB6ZSam5BrR4
+- 第23週（下）EP159–161（5/28–5/30）：1D5WT3fWiFSBU_uFIDQ4-Hu_VEJap9KmxU2SSauP3U34
+- 第24週（上）EP162–165（5/31–6/3）：1qQY4JtlJZFgSXIB3zzOLAuREhxb4fmFXAd8bzbhUf9o
+- 第24週（下）EP166–168（6/4–6/6）：1lhaNQ47mWJLQYH3xmUbh4B9jdz0rItT-VvNrcETLRnA
+- 第25週（上）EP169–172（6/7–6/10）：1GKeN4TUaGYl2hrTi1bfke8ErwLuPtsJDHXUDHE13of0
+- 第六季目錄：1lpYUDvrIv7UX26dmPlMxkJISzab0UFRV5goZf7Dp9AM
+- 第25週（下）EP173–175（6/11–6/13）：1GCcyr3rfbiD8t3J9kkFEVT3U_Nn5lRcm5e_xNZBywJA
+- 第26週（上）EP176–179（6/14–6/17）：1IDLfnCmHXl1WXf6W9oM1wlfLMoAu-EGLg83HjgSMWHw
+- 第26週（下）EP180–182（6/18–6/20）：1kdZ9qKnIcIato2A2TB9LMhHhYz0yb9L2rAwJzX5xIRM
+- 第27週（上）EP183–186（6/21–6/24）：1728F5ON7eZTxHorzkGWBsQ50TjZ9UsVIKRxtsZdco6Q
+- 第27週（下）EP187–189（6/25–6/27）：1-2jQiqKDGdaKvcRn-9o0YzOwjuQOeQd8XjJ07lPM_ms
+- 第28週（上）EP190–193（6/28–7/1）：1HQ8z9FFARkE2MI7pVguKcz1m5388HuPhwDy1P3Frd3o
+- 第28週（下）EP194–196（7/2–7/4）：1z3lcArLjZyegHae_hRA7RolPuFuKlJ8hZoTd_0eU_Lk
+- 第29週（上）EP197–200（7/5–7/8）：1Qa1BjWK_pgxytTwTOd830ezgerHfYfSabxfja8sfki4
+- 第29週（下）EP201–203（7/9–7/11）：1VVMsetIz4Hr6R5xBXg32ed59hnhzd6Z_JgXiO0y8UmI
+- 第30週（上）EP204–207（7/12–7/15）：1x_iMcOgTiSwhXpWnsJOrIP7YzZJY-yeJ7xhXXsL6GgQ
+- 第七季目錄：172Vk5rOmg-iyhfJL05TH7QUeJl4yEL6nbt_DW4hz9yo
+- 第30週（下）EP208–210（7/16–7/18，EP208 屬第六季、EP209–210 屬第七季）：14or6-nfFt33xLQBJ_G2c0ff6nfUyT6qWr2o5ER7bnh8
 - 權限：土耳其資料夾與其中文件都是「知道連結的任何人可編輯」（Yi Ru 2026-12-20「文件可以開放權限編輯」）；新文件放進資料夾即繼承。
 - 上／下冊（Yi Ru 2026-12-22：「共用文件 可參考 冰與王冠 形式（分上下）如果字數太多的話」「且開放編輯權限」）：上冊收週一到週四四集，下冊收週五到週日三集，兩冊開頭互相連結。第01–03週維持一份；第04週起分冊。第11週起一週七集寫滿約七萬五千字以上，建立時就直接分上、下兩份，放進土耳其資料夾並確認「知道連結的任何人可編輯」。
 - 找文件一律依集數對上面清單的 EP 範圍，不能只看週次：每天上架、檢視、備稿都讀寫該集所在的那一冊（例：EP025 在第04週上冊，1/15 的 EP026 在下冊）；每週一定稿、指令檔與數存稿時，「本週週文件」指上、下兩冊都要。某集在一冊裡找不到，先查另一冊，不可當成沒人交稿而重寫或另建文件。
 - 第31週起的週文件（第26–30週與第七季目錄已於 2026-12-26 依 Yi Ru「可先建立第21-30週正式冊」建好）：每週一建立（第八季起也要先建季目錄）（HTML 上傳成 Google 文件放進土耳其資料夾），連結補進季目錄、總目錄「九、文件連結」與這份清單。
-- 同一資料夾裡的 IMG_*.HEIC／JPG 是 Yi Ru 的旅遊照片，不要動。
+- 這個資料夾與裡面的文件是 2026-12-28 重新建立的，舊資料夾已被誤刪，舊 ID 全部失效。舊資料夾裡的旅遊照片沒有備份；日後若有 IMG_*.HEIC／JPG 放進來，是 Yi Ru 的旅遊照片，不要動。
 
 ## Yi Ru 的指示（2026-12-20）
 - 「把土耳其歷史（從神話到中古世紀到現代）用八點檔的劇情每日連載，我也會分享 ChatGPT、Gemini 的內容，請你綜合參考並補充詳細劇情，適時補充圖片，並每日 review 有無劇情 bug。」
@@ -457,6 +457,7 @@ Yi Ru 2026-12-20 在本專案重貼同一份清單（不重複、性行為過程
 - 每天 18:23 起：先從 EP001 起從頭檢視並修正，再於 20:00 前把當天一集放進 drama.json 並 push；加一則歷史故事；外部稿存量不足兩週時才補備稿到今天＋14 天（每晚最多補 2 集）；網站靜態檢查（node --check、JSON）每天做，本機 Playwright 檢查（每個分頁 1280 與 390 寬、?view= 唯讀與 &noalbum=1、共同編輯區塊）只在 turkey/ 有 drama.json、stories.json 以外的改動時與每週日做；回報。
 
 ## 上架與修正紀錄（新的寫在最上面）
+- 2026-12-28 23:00：雲端資料夾「土耳其」被誤刪且無法復原，依 Yi Ru「八點檔文件你可幫我重新建立」用備份重建 66 份文件，上面的 ID 清單全部換新，權限仍是知道連結的任何人可編輯。EP001–109 正文、大綱與總目錄都已放回；EP006 以網站版為準；EP023、EP031 的結尾與七份季目錄沒有原檔，依大綱和索引重寫或重組；EP078–080 直接換成整集改寫後的新稿；EP110 的外部稿沒有備份，目前只有大綱，標「稿件遺失待補」；EP111–210 是空白冊與大綱。網站已上架的集數沒有受影響。
 - 2026-12-28 21:40：精彩度檢視第三批，都是還沒上架的集數，只改週文件。EP016–035 與第二季 EP036–070 比對大綱、分場、開頭與結尾（未逐句通讀），水準整齊，只重寫 EP023、EP031 的結尾，因為兩集和前後集一樣，都收在卡珊卓聞到氣味或看見幻象。第三季與第四季開頭 EP071–105 比前兩季弱：形容詞堆得太多，開場多寫天氣風景，結尾一再用旁白把在場的人和手上的東西逐一點名。已重寫 EP075–079、082、083、085–096、098–101、104 的結尾，刪去 EP084 結尾一段旁白；EP101 第十八場整場改寫為〈那天有沒有下雨〉（十年後，三個人在河邊爭論火堆那天有沒有下雨，老臣桑達尼斯的回答）。主線、史實與下集預告未動。文字瘦身與開場改寫還沒做。寫稿時結尾停在一個動作或一句話，不要再逐一點名。舊版備份在專案檔案 turkey/backup/精彩度改寫前/第二至四季-20261228/。
 - 2026-12-28 深夜：精彩度改寫第二批，週文件與網站同時換上，主線未動。EP008（12,341 字）新增第六場〈磨平的骨頭〉：老管家發現特洛伊船上藏著矛頭，給伊尼亞斯一片羊踝骨，第十天早上國王問「客人有沒有不妥」以前要弄乾淨；伊尼亞斯辦不到，清晨把骨頭還給他；國王奔喪前終於問起，老管家看他哭腫的眼睛，只說「等您回來再說吧」。EP006 第六場改為〈空著的哨位〉：士兵呂科斯醉酒墜牆，帕里斯替他接骨、守了一夜，卻沒想起側門沒關，門是赫克托關的。EP001 普里阿摩斯喪父改為八歲，和 EP006 他的自述一致。後面的集數若提到老管家，照 EP008：他知道船上有矛頭，沒來得及告訴國王。舊版備份在專案檔案 turkey/backup/精彩度改寫前/。
 - 2026-12-28 21:30：精彩度改寫（Yi Ru 12/28：「如果不精彩都可以改寫」「其他王冠故事也可以再重新檢視」）。讀 EP001–015 後，最弱的是 EP002 與 EP001，兩集整集改寫，週文件與網站同時換上；EP003–007 未動，主線、結局與伏筆未變。EP001（15,245 字）新增：赫卡柏託腓尼基船長漢諾送走孩子、阿爾刻開價要第一張矮凳、赫克托肯讓而得伊福玻斯踢翻、赫卡柏為保赫克托舉報那條船、金項鍊鎖進內庫舊匣。EP002（約 14,400 字）新增：帕里斯貪圖喝采害米倫受傷、色雷斯王子科提斯與白馬「雪堆」、摻鉛的銅害隊長提蒙失去一隻眼、赫克托替弟弟遮掩、矛頭上的商行記號與舊匣子。科提斯、提蒙、米倫、漢諾後面的集數若要再用，照這兩集的寫法。舊版備份在專案檔案 turkey/backup/精彩度改寫前/ 與 Google 文件「備份 2026-12-28｜鬱金香與王冠 第01週（精彩度改寫前）」。
