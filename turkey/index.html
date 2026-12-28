@@ -782,7 +782,7 @@ body{padding-bottom:64px}
       <div class="page-head"><h2>鬱金香與王冠 <span class="en">THE TULIP AND THE CROWN</span></h2>
         <div class="row"><button class="chip" data-dorder="asc" aria-pressed="false">從第一集</button><button class="chip" data-dorder="desc" aria-pressed="false">最新在上</button></div>
       </div>
-      <p class="story-intro">原創土耳其歷史八點檔《鬱金香與王冠》，每天晚上八點一集，從特洛伊城下的神話一路演到土耳其共和國，八季八個時代：特洛伊、赫梯、呂底亞、拜占庭、塞爾柱、鄂圖曼崛起、後宮與共和。2026/12/21 首播，2027/9/30 大結局，共八季 284 集。劇中很多地方，都是我們這趟旅程走過的景點。</p>
+      <p class="story-intro">原創土耳其歷史八點檔《鬱金香與王冠》，每天晚上八點一集，從特洛伊城下的神話一路演到土耳其共和國，八季八個時代：特洛伊、西臺、呂底亞、拜占庭、塞爾柱、鄂圖曼崛起、後宮與共和。2026/12/21 首播，2027/9/30 大結局，共八季 284 集。劇中很多地方，都是我們這趟旅程走過的景點。</p>
       <div id="dResume"></div>
       <div class="arcs" id="dArcs"></div>
       <div class="ep-list" id="dList"></div>
@@ -1741,8 +1741,8 @@ async function loadStories(){if(location.protocol==='file:'||/claude|claudeuserc
 
 /* ======================= 土耳其八點檔 serial ======================= */
 const DRAMA_TOTAL=284;
-const DRAMA_ARCS=['特洛伊','赫梯','呂底亞','拜占庭','塞爾柱','鄂圖曼崛起','後宮','共和'];
-const DRAMA_ARC_LABEL={'特洛伊':'第一季 特洛伊的女兒','赫梯':'第二季 雷神之后','呂底亞':'第三季 黃金與神諭','拜占庭':'第四季 紫袍之城','塞爾柱':'第五季 新月與草原','鄂圖曼崛起':'第六季 征服者','後宮':'第七季 鬱金香後宮','共和':'第八季 黎明共和'};
+const DRAMA_ARCS=['特洛伊','西臺','呂底亞','拜占庭','塞爾柱','鄂圖曼崛起','後宮','共和'];
+const DRAMA_ARC_LABEL={'特洛伊':'第一季 特洛伊的女兒','西臺':'第二季 雷神之后','呂底亞':'第三季 黃金與神諭','拜占庭':'第四季 紫袍之城','塞爾柱':'第五季 新月與草原','鄂圖曼崛起':'第六季 征服者','後宮':'第七季 鬱金香後宮','共和':'第八季 黎明共和'};
 const DRAMA_TAG=e=>e.ep===0?'序章':`EP${String(e.ep||'').padStart(3,'0')}${e.code?' · '+e.code:''} / ${DRAMA_TOTAL}`;
 /* Leave this empty: episodes live in drama.json and are read only when the 八點檔 tab is opened. */
 const DRAMA_FALLBACK=[];
