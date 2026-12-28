@@ -26,10 +26,10 @@
   - 第16週上 EP090–093：1Bo9fUiDbAP8VYAZFR503RmCEJ2nZA7a65JIL5f84dv0；第16週下 EP094–096：1ETd9V9ZmuaBP1M-bZCzGzvXsfHZRxYsPJ0xNisnB2Hk
 - 第17週 EP097–098：1uzHCbELtl3WPS5EGRqE1pfmNWvOlb-f449DgD8zQHEI
 - EP063–100 初稿由 Claude 依 Yi Ru 12/22 指示寫好（例外，不影響「Claude 不撰新稿」的規矩）；ChatGPT／Gemini 從 EP101（2027-03-26，第18週）接寫。
-- 第18週 EP099–103（S4）：1zzwRyIP4X8lmv9UDV_0OHFflLyB7Ehx40AVIRAt5cps；第19週：1EPDuuMEgoxY2hOQegS_HWXLTfRJvGGdVq1iUirIASA0；第20週 EP111–117：1eykSO_MmaLHOKvbk1iyAqkj4PczUQGp6aEqlcjHASI8
+- 第18週 EP099–103（S4）：1zzwRyIP4X8lmv9UDV_0OHFflLyB7Ehx40AVIRAt5cps；第19週：1XFy0yVN0sgnRZrLy-S3VuWpbp5x6dIXistfPqolH3N8；第20週 EP111–117：1R0Mxrl2x2GvgJeCaQJ7JHhnFN6k5-0Gpif5tov7dB60
 - 第21–30週（Yi Ru 12/26 要求先開；都開放編輯，每集先放「（待撰寫）」標題，寫稿時補集名，不要另開）。七集的週與季終週都分上／下；跨季的週依季分開：
 - 第四季（目錄同上）
-  - 第21週（上） EP118–121（4/12–4/15）：1deZvAEItd_V0GiLeiiQE-gvqjfV0A6-10hI9tGGA09U
+  - 第21週（上） EP118–121（4/12–4/15）：1InMpbzflhb87-sGxi6E2ShcudUE09eVqIhYm9qu-LMY
   - 第21週（下） EP122–124（4/16–4/18）：10kdDVv2EmEgSHr2JJbO_FgcsrKb-v6G-59KGaJ1ugaM
   - 第22週（上） EP125–128（4/19–4/22）：1vsdC23RPUFHW2qUMfdLt7il6gojPfWJoC6JgWu3gQDc
   - 第22週（下） EP129–130（4/23–4/24，季終）：1PAPbwDeTaBKAaGW1ck0JbEqDR9Wh8UdFR230CZgzBKk
