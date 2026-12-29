@@ -427,5 +427,44 @@
     "url": "https://www.bsa.ac.uk/?p=12561"
    }
   ]
+ },
+ {
+  "id": "topkapi-selim-seal",
+  "introduced": "2026-12-31",
+  "places": [
+   "Topkapi Palace",
+   "托普卡匹"
+  ],
+  "title": "托普卡匹：沒有人換得掉的印",
+  "era": "十六世紀至 1924 年 · 伊斯坦堡",
+  "summary": "今天劇中，赫克托和弟弟在庫房門上各按一枚印，少了一個人就打不開。托普卡匹宮的寶庫也有一枚封門的印，主人過世四百年，還在用。",
+  "relation": "我們 4 月 11 日上午走進這座皇宮",
+  "body": [
+   "1517 年，鄂圖曼蘇丹塞利姆一世打下埃及。土耳其人叫他「亞武茲」，意思是嚴厲的人。他帶回大批戰利品，托普卡匹宮的寶庫從來沒有這樣滿過。",
+   "相傳他為這座寶庫留下一句話。各家記載的字句不太一樣，大意是：我用黃金裝滿了它，後代子孫若有人能再把它裝滿，哪怕裝的是銅，就換用他自己的印來封門；做不到，就繼續用我的。",
+   "塞利姆在 1520 年過世，在位只有八年。繼位的兒子是蘇萊曼，後人稱他「大帝」，帝國在他手上走到最強盛的時候。寶庫門上，蓋的仍舊是父親的印。",
+   "這扇門開起來很麻煩。蘇丹可以自己進去，蘇丹不在場，就得有四十個人一起才准進門。新蘇丹登基要去看寶庫，由總管先驗過封印，確定是塞利姆的那一枚，才在眾人面前把門打開。",
+   "印一代一代蓋下去，帝國卻慢慢缺錢了。十九世紀，蘇丹阿卜杜勒邁吉德讓英國大使進宮看寶物，後來的蘇丹又做了玻璃櫃。原先不准人看的東西，漸漸成了請客人來看的東西。",
+   "1924 年 4 月 3 日，托普卡匹宮改成博物館，這時已經沒有蘇丹了。據說直到帝國的最後一天，封門用的都是塞利姆的印。四百年裡有二十幾位蘇丹，沒有人換上自己的。是真的沒有人裝得滿，還是沒有人敢說自己裝滿了，史書沒有寫。"
+  ],
+  "lookFor": "我們 4 月 11 日上午十一點多在托普卡匹宮，接著去了聖索菲亞。寶庫在第三庭院，如果照片裡有這個院子，可以找找看。",
+  "sources": [
+   {
+    "title": "Topkapı's Treasures（AramcoWorld，塞利姆的遺言與封印）",
+    "url": "https://archive.aramcoworld.com/issue/199501/topkapi.s.treasures.htm"
+   },
+   {
+    "title": "Discovering Ottoman treasures at Topkapı Palace（Daily Sabah）",
+    "url": "https://www.dailysabah.com/feature/2014/11/27/discovering-ottoman-treasures-at-topkapi-palace"
+   },
+   {
+    "title": "Imperial Treasury（Bilkent University，四十人入庫的規矩）",
+    "url": "https://www.ee.bilkent.edu.tr/~history/topkapi3.html"
+   },
+   {
+    "title": "Topkapı Sarayı Müzesi（TDV 伊斯蘭百科，土耳其文）",
+    "url": "https://islamansiklopedisi.org.tr/topkapi-sarayi-muzesi"
+   }
+  ]
  }
 ]
