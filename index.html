@@ -2096,11 +2096,11 @@ const DRAMA_ARC_LABEL={'神話':'第一季 神話','維京時代':'第二季 維
 /* Leave this empty: episodes live in drama.json and are read only when the 八點檔 tab is opened. */
 const DRAMA_FALLBACK=[];
 let DRAMA=DRAMA_FALLBACK, dramaLoad='';
-/* 番外（drama-extras.json）：不給集數、不算進總集數，排在同一天的正篇之後，日期（台北）未到不顯示 */
+/* 番外（drama-extras.json）：不給集數、不算進總集數，排在同一天的正篇之後，日期（台北）未到不顯示；提早上架時加 published 寫公開日 */
 let DRAMA_EXTRAS=[];
 const taipeiToday=()=>new Date(Date.now()+8*36e5).toISOString().slice(0,10);
 function withExtras(eps){const out=[...eps];
-  DRAMA_EXTRAS.filter(x=>(x.introduced||'')<=taipeiToday()).sort((a,b)=>a.introduced<b.introduced?-1:1).forEach(x=>{
+  DRAMA_EXTRAS.filter(x=>(x.published||x.introduced||'')<=taipeiToday()).sort((a,b)=>a.introduced<b.introduced?-1:1).forEach(x=>{
     let i=out.length;while(i>0&&(out[i-1].introduced||'')>x.introduced)i--;out.splice(i,0,{...x,isExtra:true})});
   return out}
 /* Reading progress stays on this device: pos[id]=[scene, how far down 0-1], done[id]=1, last=id. */
