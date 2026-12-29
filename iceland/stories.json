@@ -852,5 +852,66 @@
     "url": "https://guidetoiceland.is/connect-with-locals/regina/klaustur"
    }
   ]
+ },
+ {
+  "id": "kirkjugolf-basalt-floor",
+  "introduced": "2027-01-01",
+  "airAt": "2026-12-29T16:30:00+08:00",
+  "places": [
+   "N1 Skaftárskáli, Kirkjubæjarklaustur",
+   "N1 Skaftárskáli 加油",
+   "Kirkjubæjarklaustur"
+  ],
+  "title": "沒有教堂的地板：教堂鎮外的六角石板",
+  "era": "約 1900 年 · 約 1940 年 · 1987 年 · 2008 年",
+  "summary": "教堂鎮外的草地上，有一片拼得整整齊齊的六角石板，當地人叫它「教堂的地板」。大約 1940 年，有人往下挖了三、四公尺，想弄清楚是誰鋪的。",
+  "relation": "附近",
+  "lookFor": "8/19 我們只在鎮上加油，沒有走到這片石板。它就在加油站東北邊的草地上，離鎮上幾百公尺。可以先翻同一天在斯瓦蒂瀑布拍的照片，瀑布兩邊掛著的黑色石柱，也是這樣裂出來的。",
+  "body": [
+   "8/19 上午，我們在教堂鎮的 N1 加油站加了油，就往東去斯卡夫塔山了。當時不知道，離加油站幾百公尺的草地上，有一片石頭地板。",
+   "那片地板大約八十平方公尺，比一間教室大一點。石板多半是五角形或六角形，一塊貼著一塊，中間只留一條細縫。冰島人叫它 Kirkjugólf，意思就是「教堂的地板」。",
+   "這個名字很容易讓人相信。《定居之書》說，這一帶最早住過愛爾蘭修士，後來又有修女院。所以從前很多人認為，修道院就蓋在這片石板上，牆和屋頂沒了，只剩下地板。後來才弄清楚，修道院的位置還要再往西南一點。",
+   "到了 1940 年前後，有人決定挖開來看。他們把旁邊的土清掉，順著石板往下挖。石板沒有底。它的下面還是同一塊石頭，直直地往地裡伸。挖到三、四公尺，地下水冒了出來，石頭還是沒有到底。",
+   "原來那不是石板，是石柱。人站在上面，看到的只是柱子的頂端。",
+   "石柱是熔岩自己裂出來的。熔岩流到這裡停住，慢慢變冷，體積跟著縮小，表面就裂開了，像乾掉的泥地。裂縫一路往裡面走，把整層熔岩切成一根一根的柱子。冷得越慢，柱子越粗。",
+   "石柱本來埋在裡面。後來冰河從上面磨過去，海浪又來沖。旁邊的山壁當年是海邊的懸崖，浪就打在這裡。柱子的頂端磨平了，看起來就像有人鋪過。",
+   "這種裂法，在廚房裡也做得出來。玉米粉和水各一半，倒進杯子裡攪勻，放在燈下照著，最多一個星期就乾透。把它掰開，裡面是一根一根幾公釐寬的小柱子。十九世紀的人就知道這件事。2008 年，多倫多大學的莫里斯（Stephen Morris）和同事發表論文，解釋了玉米粉的柱子為什麼比熔岩的細一千倍。熔岩散掉的是熱，玉米粉散掉的是水，快慢不同，粗細就不同。",
+   "1987 年，這片石板列為受保護的自然紀念物。它現在看起來比從前小一點。大約 1960 年以前，東邊那一頭露出來的比較多。後來附近施工，土推到了石板上，地面據估計高了將近一公尺。",
+   "《熔岩與王冠》1/1 晚上那一集，就叫〈教堂的地板〉。劇裡把這片石板搬到了海邊的高地上，修士走到那裡，第一句話也是問：這是誰鋪的？"
+  ],
+  "images": [
+   {
+    "file": "Kirkjugólf natural church floor (14602803368).jpg",
+    "caption": "教堂鎮外的「教堂地板」，2014 年 7 月拍攝。",
+    "after": 1
+   },
+   {
+    "file": "Basalt pavement, Kirkjubær (Síða). (4558214347).jpg",
+    "caption": "大約 1900 年的同一片石板，收在豪厄爾（Frederick W. W. Howell）的冰島照片集裡。",
+    "after": 3
+   }
+  ],
+  "sources": [
+   {
+    "title": "教堂地板保護計畫 2022–2031（冰島環境局，冰島文 PDF）",
+    "url": "https://ust.is/library/sida/Nattura/Kirkjug%c3%b3lf_stjv.%c3%a1%c3%a6tlun_2022-2031.pdf"
+   },
+   {
+    "title": "Kirkjugólf（Katla UNESCO Global Geopark）",
+    "url": "https://www.katlageopark.com/geosites/mainly-geology/kirkjugolf/"
+   },
+   {
+    "title": "Kirkjugólf（Visit South Iceland）",
+    "url": "https://south.is/en/place/kirkjugolf"
+   },
+   {
+    "title": "Cracking the Giant's Causeway（多倫多大學，玉米粉實驗）",
+    "url": "https://www.physics.utoronto.ca/~nonlin/PNASpress/PNASpress.html"
+   },
+   {
+    "title": "Goehring、Mahadevan、Morris 2008 年論文（PNAS）",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615021"
+   }
+  ]
  }
 ]
