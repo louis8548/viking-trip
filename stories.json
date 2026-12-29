@@ -1165,6 +1165,54 @@
         "url": "https://en.wikipedia.org/wiki/Vallavik_Tunnel",
         "title": "Wikipedia · Vallavik Tunnel"
       }
-    ]
+    ],
+    "image": {
+      "file": "Hardanger Bridge.jpg",
+      "caption": "哈丹格大橋橫跨哈丹格峽灣，兩端直接接進山裡的隧道"
+    }
+  },
+  {
+    "id": "myrdal-gravhals-1902",
+    "introduced": "2026-12-31",
+    "title": "米達爾車站：兩頭各挖了好幾年的山洞，在山肚子裡只差四公分",
+    "era": "1895–1909 年",
+    "summary": "米達爾車站在海拔約 867 公尺的山上，沒有公路通得到，是卑爾根線和弗洛姆線交會的地方。車站西邊的格拉夫哈爾斯隧道長約 5.3 公里，1895 年從西口用人力開鑿，1902 年 7 月 4 日東西兩段在山裡接通，左右只差 4 公分、上下只差 5 公分。",
+    "body": [
+      "米達爾（Myrdal）是一個沒有公路通得到的車站。它在海拔約 867 公尺的山上，1908 年啟用，是卑爾根線和弗洛姆線交會的地方：奧斯陸和卑爾根之間的火車在這裡停靠，旅客換搭弗洛姆線的小火車，一路往下開到松恩峽灣邊的弗洛姆。車站夾在兩個山洞中間，西邊那一個，就是當年卑爾根線最難打通的格拉夫哈爾斯隧道（Gravhalstunnelen）。",
+      "這條隧道長約 5.3 公里，從烏普賽特（Uppsete）穿過山脊通到米達爾。1895 年，工人先從西口動工，靠人力握著鋼釺、掄著大錘，一下一下把洞敲進岩石裡；1897 年改用機器鑽孔，速度提高到一天大約 2 公尺。東口到 1899 年才開工，一開始就用機器鑽。接下這段工程的承包商，之前還在巴拿馬運河的工地上做過事。",
+      "兩邊各自往山裡挖了好幾年，誰也看不見誰，只能靠山外的測量去算方向。1902 年 7 月 4 日，東西兩段終於在山肚子裡接通。卑爾根的報紙記下了結果：兩段隧道對接的時候，左右只差 4 公分，上下只差 5 公分。",
+      "1908 年，沃斯到山上的這一段先通車，米達爾車站也跟著啟用。1909 年 11 月 27 日，卑爾根線的正式通車列車從當時還叫克里斯蒂安尼亞的奧斯陸開出，哈康七世國王在沃斯的典禮上宣布全線開通，12 月 1 日開始有固定班次。當年為了把材料運上山而修的工程便道，從弗洛姆經米達爾、芬瑟一路通到豪加斯特爾，如今成了單車客愛騎的「工人之路」（Rallarvegen）。"
+    ],
+    "places": [
+      "米達爾車站",
+      "Myrdal stasjon",
+      "Myrdal",
+      "格拉夫哈爾斯隧道",
+      "Gravhalstunnelen",
+      "卑爾根線",
+      "Bergensbanen",
+      "工人之路",
+      "Rallarvegen"
+    ],
+    "relation": "6/12 上午 9:15 從弗洛姆搭弗洛姆鐵路上山，12:00 到米達爾車站，13:51 再搭下山。",
+    "lookFor": "站在米達爾月台上，先找車站的海拔標示，再往西看：卑爾根線的鐵軌一頭鑽進山壁，那就是格拉夫哈爾斯隧道的東口。想一想，1902 年的人在這座山的兩頭各自往裡挖，最後只差 4 公分。月台旁那條往下坡走的碎石路，就是當年的工程便道，現在常有人騎單車從這裡往弗洛姆衝下去。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Myrdal_Station",
+        "title": "Wikipedia · Myrdal Station"
+      },
+      {
+        "url": "https://lokalhistoriewiki.no/wiki/Bergensbanen_-_planlegging,_utbygging_og_tidlig_drift",
+        "title": "Lokalhistoriewiki · Bergensbanen：規劃、興建與早期營運"
+      },
+      {
+        "url": "https://snl.no/Bergensbanen",
+        "title": "Store norske leksikon · Bergensbanen"
+      }
+    ],
+    "image": {
+      "file": "Myrdal Station with Flåmsbana train.jpg",
+      "caption": "米達爾車站月台與弗洛姆線列車，車站位在海拔約 867 公尺的山上"
+    }
   }
 ]
