@@ -1193,5 +1193,58 @@
     "url": "https://www.enjoysicilia.it/en/trapani-isole-egadi/isole-egadi/ex-stabilimento-florio-favignana/"
    }
   ]
+ },
+ {
+  "id": "agrigento-concordia-wrong-name",
+  "introduced": "2026-12-31",
+  "places": [
+   "協和神廟",
+   "神殿之谷・協和神廟",
+   "Temple of Concordia, Agrigento"
+  ],
+  "title": "掛錯名字的神廟：阿格里真托的協和神廟",
+  "era": "西元前五世紀至 1788 年 · 阿格里真托",
+  "summary": "6/23 我們走到神殿之谷最完整的那座神廟前面。大家都叫它協和神廟，可是這個名字是四百多年前按一塊不相干的石碑叫錯的。",
+  "relation": "我們在這裡",
+  "lookFor": "從柱子中間往裡面看長牆：牆上那一排圓拱門不是希臘人開的，是六世紀末改成教堂的時候鑿出來的。",
+  "body": [
+   "6/23 我們在神殿之谷，走到協和神廟前面。三十四根柱子一根不少，連上面的石梁和兩頭的三角牆都還在。它大約在西元前 440 到 430 年之間蓋好，在這一帶的希臘神廟裡，就數它保存得最完整。",
+   "可是「協和」這個名字，其實是叫錯的。十六世紀，西西里的修士學者法澤洛在附近看到一塊拉丁文石碑，上面寫著獻給「阿格里真托人的協和」，他就把這個名字安在神廟頭上。後來的學者發現，那塊碑是羅馬時代的東西，比神廟晚了將近五百年，跟它沒有關係。",
+   "神廟裡原來拜的是誰，到今天還沒有定論。有人猜是雙胞胎神卡斯托耳和波路克斯，也有人猜是赫拉克勒斯。大家知道名字叫錯了，也找不到對的那一個，只好一直叫下去。",
+   "它能站到今天，靠的是另外一次改名。傳說六世紀末，主教格列高利把住在廟裡的兩個惡魔趕走，一個叫埃貝爾，一個叫拉普斯，然後把神廟改成教堂，獻給聖彼得和聖保羅。別的神廟被人拆去當石料，這一座因為一直有人在用，留了下來。",
+   "改建的辦法很聰明。希臘神廟的柱子在外面，牆在裡面，工匠就把柱子中間的空隙用石頭砌起來，當成教堂的外牆，再在裡面的長牆上鑿出十二個圓拱門，讓人可以走進走出。原本只給神住的房子，就這樣變成大家一起做禮拜的地方。",
+   "教堂後來也有個好笑的外號，叫「蕪菁的聖格列高利」。據說是惡魔拉普斯的名字叫久了，聽起來像義大利文的蕪菁。1748 年教堂停用，1788 年托雷穆扎親王主持整修，把柱子中間的牆拆掉，神廟才又變回希臘的樣子。那些圓拱門沒有補起來，一直留到現在。",
+   "今天的連載裡，也有一個名字決定了一塊地的命運。底冊第三板第十一行，寫著涅菈母親的名字，那行字寫得一點也沒有錯，卻被人註銷了，很多年沒有人提起。神廟正好相反，掛著一個錯的名字，人人都叫得出來。"
+  ],
+  "images": [
+   {
+    "file": "Temple of Concordia, Agrigento.jpg",
+    "caption": "阿格里真托的協和神廟。",
+    "after": 0
+   },
+   {
+    "file": "Agrigento-Tempio della Concordia01.JPG",
+    "caption": "協和神廟，柱子和三角牆大致完整。",
+    "after": 4
+   }
+  ],
+  "sources": [
+   {
+    "title": "神殿之谷考古公園：協和神廟（英文）",
+    "url": "https://www.lavalledeitempli.it/en/itineraries/temples-valley/concordia-temple/"
+   },
+   {
+    "title": "Smart Education UNESCO Sicilia：協和之名的誤認（英文）",
+    "url": "https://www.smarteducationunescosicilia.it/?p=3842"
+   },
+   {
+    "title": "Laudator Temporis Acti：埃貝爾與拉普斯的家（英文）",
+    "url": "https://laudatortemporisacti.blogspot.com/2022/07/home-of-eber-and-raps.html"
+   },
+   {
+    "title": "Arte.it：協和神廟（義大利文）",
+    "url": "https://www.arte.it/luogo/tempio-della-concordia-5933"
+   }
+  ]
  }
 ]
