@@ -1140,5 +1140,58 @@
     "url": "https://fondoambiente.it/luoghi/chiesa-di-san-giuseppe-dei-teatini"
    }
   ]
+ },
+ {
+  "id": "favignana-pilgrim-flask-tuna-tins",
+  "introduced": "2026-12-30",
+  "places": [
+   "法維尼亞納島",
+   "Favignana",
+   "法維尼亞納"
+  ],
+  "title": "沉在海裡六百年的一瓶酒：法維尼亞納的錫瓶與鮪魚罐頭",
+  "era": "十四世紀與十九世紀 · 法維尼亞納島",
+  "summary": "6/25 出海停過的 Bue Marino，水底下找到過一只中世紀的錫瓶，封得好好的，酒還在裡面。它現在放在島上的老鮪魚工廠，那裡從前做的，正好也是把東西封起來的生意。",
+  "relation": "我們經過這裡",
+  "lookFor": "從港口看老鮪魚工廠：島上淡黃色石頭蓋的廠房，後面立著三根高煙囪。錫瓶放在裡面的文物展廳，館裡另外還有從前替罐頭灌橄欖油的「油之屋」。",
+  "body": [
+   "6/25 我們搭船出海，行程上有一站叫 Bue Marino。那裡從前是採石場，岸邊的石頭切得方方正正，底下的水藍得發亮。就在這片水底，有人撈起過一只錫合金做的扁瓶子，大家叫它「朝聖者的瓶子」。",
+   "法維尼亞納鎮公所的介紹說，它大約是十四世紀的東西，也有人寫成十五世紀。真正讓人吃驚的是瓶子裡面：它找到的時候封得好好的，當年的酒還在。瓶子的主人是誰，沒有人知道，他沒喝完的酒卻留了六百年左右。",
+   "這只瓶子現在放在港口邊的老鮪魚工廠，今天那裡是博物館。這個地方選得很巧，因為這座工廠從前靠的也是一樣的本事：把東西封起來，不讓它壞。",
+   "每年春末，鮪魚群從島邊游過，漁夫用一層一層的網把牠們圍進來。1870 年代，巴勒摩的企業家伊尼亞齊奧・弗洛里奧買下整個埃加迪群島，把原本的小廠房擴建成一座大工廠。魚切開以後，放進二十四口大鍋裡煮，瀝乾，再裝進鐵罐。",
+   "裝好的罐頭送到「油之屋」，灌滿橄欖油，才封上蓋子。從前鮪魚多半用鹽醃，改用油封，就不必那麼鹹了。1891 到 1892 年，巴勒摩舉辦全國博覽會，弗洛里奧家端出一種新罐頭，附一把小鑰匙，插進去捲一捲，蓋子就開了。",
+   "可惜會做罐頭的人，沒辦法把好日子也封進去。二十世紀初，弗洛里奧家的事業垮了，工廠在 1930 年代換了主人，撐到 1970 年代才停工。空了二十多年以後，廠房由西西里大區買下來整修，2009 年完工，變成今天的博物館。",
+   "今天的連載裡，蜜拉也用一把麥子、一塊蠟，把一只歪肚子的瓶子封起來，丟進浪裡給船主看。那是小說。可是在真正的西西里海底，確實有一只瓶子做到了同樣的事，而且等了六百年，才等到有人來開。"
+  ],
+  "images": [
+   {
+    "file": "Tonnara Florio favignana.JPG",
+    "caption": "法維尼亞納島的弗洛里奧鮪魚工廠，今天是博物館。",
+    "after": 2
+   },
+   {
+    "file": "Florio's Tonnara in Favignana.jpg",
+    "caption": "弗洛里奧家的鮪魚工廠。",
+    "after": 4
+   }
+  ],
+  "sources": [
+   {
+    "title": "法維尼亞納鎮公所：前弗洛里奧鮪魚工廠（義大利文）",
+    "url": "https://www.comune.favignana.tp.it/it/vivere/ex-stabilimento-florio-delle-tonnare-di-favignana-e-marettimo"
+   },
+   {
+    "title": "Mareonline：法維尼亞納鮪魚工廠博物館（義大利文）",
+    "url": "https://www.mareonline.it/la-tonnara-di-favignana-ora-e-un-museo-dove-pescare-i-racconti-del-mare/"
+   },
+   {
+    "title": "西西里大區文化資產局：工廠導覽手冊（義大利文 PDF）",
+    "url": "https://www2.regione.sicilia.it/beniculturali/SoprinTP/SBCA_Trapani/stabilimentoFlorio/depliant_tonnara_tutto_web7.pdf"
+   },
+   {
+    "title": "Enjoy Sicilia：前弗洛里奧工廠（英文）",
+    "url": "https://www.enjoysicilia.it/en/trapani-isole-egadi/isole-egadi/ex-stabilimento-florio-favignana/"
+   }
+  ]
  }
 ]

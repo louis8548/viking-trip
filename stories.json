@@ -1121,5 +1121,50 @@
       "file": "Voss Church (Voss kirke kyrkje, Vangskyrkja), medieval stone church 1277, Vossevangen, Norway, snow, etc. DSC00492.jpg",
       "caption": "沃斯萬恩的石頭教堂和八角形木塔（挪威沃斯，雪天攝）"
     }
+  },
+  {
+    "id": "hardanger-bridge-2013",
+    "introduced": "2026-12-30",
+    "title": "哈丹格大橋：渡輪來回開了將近八十年，一座橋從山洞裡伸出來接手",
+    "era": "1934 年；2006–2013 年",
+    "summary": "哈丹格峽灣上的哈丹格大橋在 2013 年 8 月 17 日通車，主跨 1,310 公尺，是挪威跨距最長的吊橋。它取代的是從 1934 年開到 2013 年、單程約 12 分鐘的布魯拉維克—布里姆內斯渡輪。橋的兩頭都直接鑽進山裡，北岸的車子還要在山洞裡的圓環轉彎。",
+    "body": [
+      "在大橋出現以前，要從哈丹格峽灣南岸過到北岸的烏爾維克、格蘭溫，或繼續往奧斯陸方向開，都得在布魯拉維克（Bruravik）和布里姆內斯（Brimnes）之間排隊等渡輪。這條渡輪線從 1934 年開航，一趟大約 12 分鐘，前後換過好幾代船，一直開到 2013 年夏天。對住在峽灣兩岸的人來說，班表就是生活的一部分：錯過一班，就得在碼頭邊多等一陣。",
+      "挪威國會在 2006 年 2 月通過蓋橋，2009 年 2 月動工，由挪威公路署設計，丹麥營造公司 MT Højgaard 承建，預算約 23 億挪威克朗，其中一半以上要靠過橋費和省下來的渡輪補貼來還。橋全長 1,380 公尺，兩座橋塔高約 200 公尺，中間的主跨 1,310 公尺，是挪威跨距最長的吊橋，也名列世界上跨距最長的吊橋之一。2013 年 8 月 17 日，大橋通車，渡輪也就此停航。",
+      "這座橋的兩端都沒有落在平地上。南端直接鑽進約 1.2 公里長的布隧道（Bu），北端接上 1985 年就開通的瓦拉維克隧道（Vallavik），而接上去的地方，是在山裡挖出來的一個圓環。車子開過峽灣，一頭鑽進山洞，在黑暗裡繞個圓環，再選往烏爾維克或格蘭溫的方向。橋上除了兩條車道，還另外隔出一條給行人和腳踏車走的道。",
+      "橋面離海面約 55 公尺，這個高度也帶來一個代價：最大型的郵輪從此開不進哈丹格峽灣最裡面的水域。一座橋讓兩岸的人不必再等船，卻也替峽灣深處擋下了一部分訪客。"
+    ],
+    "places": [
+      "哈丹格大橋",
+      "Hardangerbrua",
+      "Hardanger Bridge",
+      "哈丹格大橋觀景台",
+      "瓦拉維克隧道",
+      "Vallaviktunnelen",
+      "布魯拉維克",
+      "Bruravik",
+      "布里姆內斯",
+      "Brimnes"
+    ],
+    "relation": "6/11 下午約 15:10，走完 Fv7 果園公路後停哈丹格大橋觀景台，接著往沃林格大瀑布。",
+    "lookFor": "站在觀景台上，先找橋的兩頭：它們不是落在岸上，而是直接消失在山壁裡。再看兩座約 200 公尺高的橋塔和垂下來的主纜，估一估橋面離水面有多高。開車過橋時，北岸進了隧道沒多久就會遇到山洞裡的圓環，記得看清楚往哪個出口。",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Hardanger_Bridge",
+        "title": "Wikipedia · Hardanger Bridge"
+      },
+      {
+        "url": "https://snl.no/Hardangerbrua",
+        "title": "Store norske leksikon · Hardangerbrua"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Bruravik%E2%80%93Brimnes_Ferry",
+        "title": "Wikipedia · Bruravik–Brimnes Ferry"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Vallavik_Tunnel",
+        "title": "Wikipedia · Vallavik Tunnel"
+      }
+    ]
   }
 ]
